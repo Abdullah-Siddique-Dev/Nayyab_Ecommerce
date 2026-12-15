@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Maxi",
+    "url_key": "maxi",
+    "status": 1,
+    "description": [],
+    "meta_title": "Maxi",
+    "meta_description": "Maxi"
+  },
+  {
+    "name": "Midi",
+    "url_key": "midi",
+    "status": 1,
+    "description": [],
+    "meta_title": "Midi",
+    "meta_description": "Midi"
+  },
+  {
+    "name": "Short",
+    "url_key": "knee",
+    "status": 1,
+    "description": [],
+    "meta_title": "Knee length",
+    "meta_description": "Knee length"
+  },
+  {
+    "name": "Mini",
+    "url_key": "mini",
+    "status": 0,
+    "description": [],
+    "meta_title": "Mini",
+    "meta_description": "Mini"
+  },
+  {
+    "name": "Women",
+    "url_key": "women",
+    "status": 0,
+    "description": [],
+    "meta_title": "Women",
+    "meta_description": "Women"
+  },
+  {
+    "name": "Men",
+    "url_key": "men",
+    "status": 0,
+    "description": [],
+    "meta_title": "Men",
+    "meta_description": "Men"
+  },
+  {
+    "name": "Kids",
+    "url_key": "kids",
+    "status": 0,
+    "description": [],
+    "meta_title": "Kids",
+    "meta_description": "Kids"
+  },
+  {
+    "name": "Dress",
+    "url_key": "dress",
+    "status": 0,
+    "description": [],
+    "meta_title": "Dress",
+    "meta_description": "Dress"
+  },
+  {
+    "name": "Bag",
+    "url_key": "bag",
+    "status": 0,
+    "description": [],
+    "meta_title": "Bag",
+    "meta_description": "Bag"
+  }
+]

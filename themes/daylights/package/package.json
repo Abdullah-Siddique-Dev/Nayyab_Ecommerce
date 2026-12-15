@@ -1,0 +1,22 @@
+{
+  "name": "@evershop-theme/daylight",
+  "version": "0.1.0",
+  "description": "Daylight — a quiet women's-apparel theme for EverShop",
+  "type": "module",
+  "private": true,
+  "files": [
+    "dist",
+    "src",
+    "public",
+    "seed",
+    "scripts",
+    "theme.json",
+    "layouts.json",
+    "tsconfig.json",
+    "tsconfig.build.json",
+    "DESIGN.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json --noCheck && node ./scripts/copy-assets.mjs"
+  }
+}

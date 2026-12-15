@@ -1,0 +1,141 @@
+/* ============================================================================
+ * Daylight — theme Tailwind v4 entry.
+ *
+ * Replaces core's modules/base/pages/frontStore/all/tailwind.css, so it is the
+ * complete v4 entry: the `@import 'tailwindcss'`, the plugins, the `@theme`
+ * mapping (so `bg-primary` and friends resolve) and the `:root` tokens.
+ *
+ * The look is a quiet women's-apparel storefront: white ground, one muted sage
+ * accent, hairlines instead of fills, square corners, light type. Natural
+ * daylight, concrete and linen. The accent does exactly three jobs — the primary
+ * action, the active state, and a pale tint for the footer band — and appears
+ * nowhere else.
+ *
+ * Every pairing was measured in sRGB. Ratios are against white (--paper).
+ *
+ *   --ink        #2e302f   13.29:1   headings, body, outlines
+ *   --ink-soft   #5c5f5e    6.45:1   prices, captions, secondary text
+ *   --sage       #647b6e    4.57:1   primary fill (white text on it: 4.57:1)
+ *   --sage-deep  #4f6558    6.30:1   hover, links
+ *
+ * Footer band (--sage-tint #e7eeea): ink 11.28:1, ink-soft 5.48:1, sage-deep
+ * 5.34:1. Product ground (--panel #eff0ed): ink 11.62:1, ink-soft 5.64:1.
+ * `--hairline` (1.38:1) is decoration only and never carries text.
+ * ========================================================================== */
+@import 'tailwindcss';
+@plugin "@tailwindcss/typography";
+@import 'tw-animate-css';
+@import './shadcn.css';
+@import './fonts.css';
+
+/* Kept class-based so the `dark:` utilities inside ui/* stay inert. */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-divider: var(--divider);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* Nothing in this storefront is rounded. The whole scale collapses onto one
+   * token, so a fork can bring rounding back from a single place. */
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
+  --radius-4xl: var(--radius);
+}
+
+:root {
+  /* --- Raw scale --------------------------------------------------------- */
+  --paper:      #ffffff;   /* the ground */
+  --ink:        #2e302f;   /* headings, body, button outlines */
+  --ink-soft:   #5c5f5e;   /* prices, captions, the rule under a label */
+  --sage:       #647b6e;   /* the one accent */
+  --sage-deep:  #4f6558;   /* hover and links */
+  --sage-tint:  #e7eeea;   /* the footer band, quiet surfaces */
+  --panel:      #eff0ed;   /* the ground a product photograph sits on */
+  --hairline:   #d9dcda;   /* card edges, dividers */
+
+  /* --- Semantic tokens (the shadcn contract) ----------------------------- */
+  --background:           var(--paper);
+  --foreground:           var(--ink);
+  --card:                 var(--paper);
+  --card-foreground:      var(--ink);
+  --popover:              var(--paper);
+  --popover-foreground:   var(--ink);
+  /* The accent fills the primary action and nothing else. */
+  --primary:              var(--sage);
+  --primary-foreground:   #ffffff;
+  --secondary:            var(--sage-tint);
+  --secondary-foreground: var(--ink);
+  --muted:                var(--sage-tint);
+  --muted-foreground:     var(--ink-soft);
+  --accent:               var(--sage-tint);
+  --accent-foreground:    var(--ink);
+  /* Deliberately a warm red, not sage: an error must never read as the accent. */
+  --destructive:          #a4423f;
+  --border:               var(--hairline);
+  --divider:              var(--hairline);
+  /* Field outlines are the signature of this look: one dark pixel. */
+  --input:                var(--ink-soft);
+  --ring:                 var(--sage);
+
+  --chart-1: var(--ink);
+  --chart-2: var(--sage);
+  --chart-3: var(--ink-soft);
+  --chart-4: #9aa59f;
+  --chart-5: var(--hairline);
+
+  /* Account sidebar */
+  --sidebar:                    var(--sage-tint);
+  --sidebar-foreground:         var(--ink);
+  --sidebar-primary:            var(--sage);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent:             var(--paper);
+  --sidebar-accent-foreground:  var(--ink);
+  --sidebar-border:             var(--hairline);
+  --sidebar-ring:               var(--sage);
+
+  /* Type: ONE family. See fonts.css. */
+  --font-sans:  'Josefin Sans', 'Josefin Sans Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:  ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+
+  --radius: 0px;
+}
+
+::selection {
+  background: var(--sage-tint);
+  color: var(--ink);
+}

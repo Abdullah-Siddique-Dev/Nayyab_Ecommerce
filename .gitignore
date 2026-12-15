@@ -1,0 +1,5 @@
+node_modules/
+.evershop/
+.env
+*.log
+.DS_Store

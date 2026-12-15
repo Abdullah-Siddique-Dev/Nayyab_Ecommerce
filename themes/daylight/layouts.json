@@ -1,0 +1,4 @@
+{
+  "all/SearchBox": { "areaId": "headerMiddleLeft", "sortOrder": 10 },
+  "productView/ProductDescription": { "areaId": "productPageMiddleLeft", "sortOrder": 20 }
+}

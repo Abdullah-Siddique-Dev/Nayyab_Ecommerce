@@ -1,0 +1,3840 @@
+[
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-SLP-BLK",
+    "name": "Silk slip dress",
+    "url_key": "silk-slip-black",
+    "price": 320,
+    "weight": 260,
+    "meta_title": "Silk slip dress | Daylight",
+    "meta_description": "Cut on the bias from a heavy silk satin, with a cowl that sits where you put it and stays there.",
+    "meta_keywords": "silk, slip, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_slp_blk",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_slp_blk",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_slp_blk_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Cut on the bias from a heavy silk satin, with a cowl that sits where you put it and stays there."
+                  }
+                },
+                {
+                  "id": "drs_slp_blk_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_slp_blk_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A four-ply silk satin from a mill outside Como, 19 momme, which is heavy for a slip and the reason it hangs rather than floats. It is dyed in the piece, so the colour sits in the fibre instead of on it."
+                  }
+                },
+                {
+                  "id": "drs_slp_blk_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_slp_blk_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "It skims. Cutting at forty-five degrees to the weave lets the cloth give in every direction, so it follows the body without gripping it. Take the smaller size if you are between two; the bias gives where a straight cut would not."
+                  }
+                },
+                {
+                  "id": "drs_slp_blk_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_slp_blk_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Bias cut, French seams throughout",
+                      "Unlined",
+                      "Adjustable strap, 2cm of travel",
+                      "Hem falls 8cm from the floor on a 170cm model"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_slp_blk_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_slp_blk_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Dry clean. Silk satin will water-mark, and a mark on the bias never quite presses out."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "variant_group": "silk-slip",
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Black"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "category": "maxi",
+    "collections": [
+      "all",
+      "homepage"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/silk-slip-black-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/silk-slip-black-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/silk-slip-black-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-SLP-BEI",
+    "name": "Silk slip dress",
+    "url_key": "silk-slip-beige",
+    "price": 320,
+    "weight": 260,
+    "meta_title": "Silk slip dress | Daylight",
+    "meta_description": "Cut on the bias from a heavy silk satin, with a cowl that sits where you put it and stays there.",
+    "meta_keywords": "silk, slip, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_slp_bei",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_slp_bei",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_slp_bei_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Cut on the bias from a heavy silk satin, with a cowl that sits where you put it and stays there."
+                  }
+                },
+                {
+                  "id": "drs_slp_bei_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_slp_bei_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A four-ply silk satin from a mill outside Como, 19 momme, which is heavy for a slip and the reason it hangs rather than floats. It is dyed in the piece, so the colour sits in the fibre instead of on it."
+                  }
+                },
+                {
+                  "id": "drs_slp_bei_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_slp_bei_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "It skims. Cutting at forty-five degrees to the weave lets the cloth give in every direction, so it follows the body without gripping it. Take the smaller size if you are between two; the bias gives where a straight cut would not."
+                  }
+                },
+                {
+                  "id": "drs_slp_bei_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_slp_bei_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Bias cut, French seams throughout",
+                      "Unlined",
+                      "Adjustable strap, 2cm of travel",
+                      "Hem falls 8cm from the floor on a 170cm model"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_slp_bei_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_slp_bei_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Dry clean. Silk satin will water-mark, and a mark on the bias never quite presses out."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "variant_group": "silk-slip",
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Beige"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "category": "maxi",
+    "collections": [
+      "all",
+      "homepage"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/silk-slip-beige-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/silk-slip-beige-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/silk-slip-beige-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-COL-NVY",
+    "name": "Crepe column dress",
+    "url_key": "crepe-column-navy",
+    "price": 280,
+    "weight": 430,
+    "meta_title": "Crepe column dress | Daylight",
+    "meta_description": "A triple-ply crepe that holds its line rather than following every movement.",
+    "meta_keywords": "crepe, column, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_col_nvy",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_col_nvy",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_col_nvy_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A triple-ply crepe that holds its line rather than following every movement."
+                  }
+                },
+                {
+                  "id": "drs_col_nvy_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_col_nvy_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Woven in Italy from a tightly twisted yarn, which is what gives crepe its grain and its weight. At 280gsm it is closer to a suiting than a dress cloth, and it does not crease sitting down."
+                  }
+                },
+                {
+                  "id": "drs_col_nvy_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_col_nvy_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Cut straight from the shoulder with a squared neck set wide enough to sit on the bone rather than slide off it. True to size. The skirt is narrow but vented at the back so you can walk properly."
+                  }
+                },
+                {
+                  "id": "drs_col_nvy_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_col_nvy_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Squared neckline, 18cm across",
+                      "Concealed zip at the centre back",
+                      "Fully lined in silk habotai",
+                      "12cm vent"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_col_nvy_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_col_nvy_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Dry clean. Press on the reverse with a cloth between, because crepe shines under a hot iron."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Navy"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "variant_group": "crepe-column",
+    "category": "maxi",
+    "collections": [
+      "all",
+      "homepage"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/crepe-column-navy-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/crepe-column-navy-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/crepe-column-navy-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-COL-WHT",
+    "name": "Crepe column dress",
+    "url_key": "crepe-column-white",
+    "price": 280,
+    "weight": 430,
+    "meta_title": "Crepe column dress | Daylight",
+    "meta_description": "A triple-ply crepe that holds its line rather than following every movement.",
+    "meta_keywords": "crepe, column, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_col_wht",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_col_wht",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_col_wht_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A triple-ply crepe that holds its line rather than following every movement."
+                  }
+                },
+                {
+                  "id": "drs_col_wht_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_col_wht_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Woven in Italy from a tightly twisted yarn, which is what gives crepe its grain and its weight. At 280gsm it is closer to a suiting than a dress cloth, and it does not crease sitting down."
+                  }
+                },
+                {
+                  "id": "drs_col_wht_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_col_wht_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Cut straight from the shoulder with a squared neck set wide enough to sit on the bone rather than slide off it. True to size. The skirt is narrow but vented at the back so you can walk properly."
+                  }
+                },
+                {
+                  "id": "drs_col_wht_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_col_wht_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Squared neckline, 18cm across",
+                      "Concealed zip at the centre back",
+                      "Fully lined in silk habotai",
+                      "12cm vent"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_col_wht_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_col_wht_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Dry clean. Press on the reverse with a cloth between, because crepe shines under a hot iron."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "White"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "variant_group": "crepe-column",
+    "category": "maxi",
+    "collections": [
+      "all",
+      "homepage"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/crepe-column-white-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/crepe-column-white-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/crepe-column-white-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-SAT-GRN",
+    "name": "Bias satin dress",
+    "url_key": "bias-satin-green",
+    "price": 245,
+    "weight": 300,
+    "meta_title": "Bias satin dress | Daylight",
+    "meta_description": "Silk satin cut at forty-five degrees, so it moves with the body instead of over it.",
+    "meta_keywords": "bias, satin, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_sat_grn",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_sat_grn",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_sat_grn_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Silk satin cut at forty-five degrees, so it moves with the body instead of over it."
+                  }
+                },
+                {
+                  "id": "drs_sat_grn_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_sat_grn_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A lighter satin than the slip, 16 momme, chosen because a midi length needs to swing. The face is polished and the reverse is matte, and we use both: the facings are turned so the matte side shows."
+                  }
+                },
+                {
+                  "id": "drs_sat_grn_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_sat_grn_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Unlined, with French seams throughout, because a lining would kill the drape. Cut generously through the hip. If you are between sizes take the smaller."
+                  }
+                },
+                {
+                  "id": "drs_sat_grn_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_sat_grn_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Bias cut",
+                      "V neckline, self-bound",
+                      "Invisible side zip",
+                      "Falls mid-calf on a 170cm model"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_sat_grn_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_sat_grn_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Dry clean only. Hang it rather than fold it; satin takes a crease and keeps it."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Green"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "variant_group": "bias-satin",
+    "category": "midi",
+    "collections": [
+      "all",
+      "homepage"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/bias-satin-green-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/bias-satin-green-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/bias-satin-green-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-SAT-NVY",
+    "name": "Bias satin dress",
+    "url_key": "bias-satin-navy",
+    "price": 245,
+    "weight": 300,
+    "meta_title": "Bias satin dress | Daylight",
+    "meta_description": "Silk satin cut at forty-five degrees, so it moves with the body instead of over it.",
+    "meta_keywords": "bias, satin, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_sat_nvy",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_sat_nvy",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_sat_nvy_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Silk satin cut at forty-five degrees, so it moves with the body instead of over it."
+                  }
+                },
+                {
+                  "id": "drs_sat_nvy_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_sat_nvy_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A lighter satin than the slip, 16 momme, chosen because a midi length needs to swing. The face is polished and the reverse is matte, and we use both: the facings are turned so the matte side shows."
+                  }
+                },
+                {
+                  "id": "drs_sat_nvy_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_sat_nvy_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Unlined, with French seams throughout, because a lining would kill the drape. Cut generously through the hip. If you are between sizes take the smaller."
+                  }
+                },
+                {
+                  "id": "drs_sat_nvy_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_sat_nvy_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Bias cut",
+                      "V neckline, self-bound",
+                      "Invisible side zip",
+                      "Falls mid-calf on a 170cm model"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_sat_nvy_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_sat_nvy_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Dry clean only. Hang it rather than fold it; satin takes a crease and keeps it."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Navy"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "variant_group": "bias-satin",
+    "category": "midi",
+    "collections": [
+      "all",
+      "homepage"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/bias-satin-navy-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/bias-satin-navy-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/bias-satin-navy-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-LBD-BLK",
+    "name": "The little black dress",
+    "url_key": "little-black-dress",
+    "price": 190,
+    "weight": 420,
+    "meta_title": "The little black dress | Daylight",
+    "meta_description": "Heavy crepe, boat neck, and a hem that lands just below the knee on most people.",
+    "meta_keywords": "little, black, dress, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_lbd_blk",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_lbd_blk",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_lbd_blk_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Heavy crepe, boat neck, and a hem that lands just below the knee on most people."
+                  }
+                },
+                {
+                  "id": "drs_lbd_blk_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_lbd_blk_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "The same Italian crepe as the column dress, cut in a lighter weight at 240gsm so it moves more. Piece-dyed black, which holds its depth through a hundred wears where a surface dye would go grey."
+                  }
+                },
+                {
+                  "id": "drs_lbd_blk_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_lbd_blk_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Darted front and back so it follows the body without clinging. The boat neck is cut to sit on the collarbone. It has been re-cut four times in eleven years, and the armhole moved twice."
+                  }
+                },
+                {
+                  "id": "drs_lbd_blk_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_lbd_blk_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Boat neckline",
+                      "Bust and waist darts",
+                      "Concealed back zip",
+                      "Fully lined"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_lbd_blk_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_lbd_blk_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Dry clean. It will outlast the rest of your wardrobe if you let it rest between wears."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Black"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "category": "knee",
+    "collections": [
+      "all",
+      "homepage"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/little-black-dress-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/little-black-dress-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/little-black-dress-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-PRT-BLU",
+    "name": "Printed viscose dress",
+    "url_key": "printed-viscose-blue",
+    "price": 150,
+    "weight": 310,
+    "meta_title": "Printed viscose dress | Daylight",
+    "meta_description": "Printed viscose with a bias skirt, so it moves without clinging.",
+    "meta_keywords": "printed, viscose, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_prt_blu",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_prt_blu",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_prt_blu_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Printed viscose with a bias skirt, so it moves without clinging."
+                  }
+                },
+                {
+                  "id": "drs_prt_blu_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_prt_blu_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "The print is drawn in the studio and screened by hand in short runs. The ground is a mid-weight viscose twill, which takes the dye deeply and drapes without being limp."
+                  }
+                },
+                {
+                  "id": "drs_prt_blu_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_prt_blu_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Fitted through the bodice, bias from the waist down. Short sleeves set slightly dropped. True to size."
+                  }
+                },
+                {
+                  "id": "drs_prt_blu_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_prt_blu_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Bias-cut skirt",
+                      "V neckline",
+                      "Side zip",
+                      "Falls mid-calf"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_prt_blu_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_prt_blu_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Cold machine wash, line dry in the shade. Do not tumble."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Blue"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "variant_group": "printed-viscose",
+    "category": "midi",
+    "collections": [
+      "all",
+      "homepage"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/printed-viscose-blue-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/printed-viscose-blue-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/printed-viscose-blue-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-PRT-PNK",
+    "name": "Printed viscose dress",
+    "url_key": "printed-viscose-pink",
+    "price": 150,
+    "weight": 310,
+    "meta_title": "Printed viscose dress | Daylight",
+    "meta_description": "Printed viscose with a bias skirt, so it moves without clinging.",
+    "meta_keywords": "printed, viscose, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_prt_pnk",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_prt_pnk",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_prt_pnk_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Printed viscose with a bias skirt, so it moves without clinging."
+                  }
+                },
+                {
+                  "id": "drs_prt_pnk_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_prt_pnk_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "The print is drawn in the studio and screened by hand in short runs. The ground is a mid-weight viscose twill, which takes the dye deeply and drapes without being limp."
+                  }
+                },
+                {
+                  "id": "drs_prt_pnk_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_prt_pnk_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Fitted through the bodice, bias from the waist down. Short sleeves set slightly dropped. True to size."
+                  }
+                },
+                {
+                  "id": "drs_prt_pnk_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_prt_pnk_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Bias-cut skirt",
+                      "V neckline",
+                      "Side zip",
+                      "Falls mid-calf"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_prt_pnk_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_prt_pnk_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Cold machine wash, line dry in the shade. Do not tumble."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Pink"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "variant_group": "printed-viscose",
+    "category": "midi",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/printed-viscose-pink-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/printed-viscose-pink-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/printed-viscose-pink-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-TEA-PNK",
+    "name": "Floral tea dress",
+    "url_key": "floral-tea-pink",
+    "price": 165,
+    "weight": 340,
+    "meta_title": "Floral tea dress | Daylight",
+    "meta_description": "A tea dress in printed viscose, gathered at the waist and cut full through the skirt.",
+    "meta_keywords": "floral, tea, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_tea_pnk",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_tea_pnk",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_tea_pnk_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A tea dress in printed viscose, gathered at the waist and cut full through the skirt."
+                  }
+                },
+                {
+                  "id": "drs_tea_pnk_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_tea_pnk_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Viscose from beech pulp, printed in the studio and screened in forty-metre runs. No two batches line up exactly, which is what hand screening does and why we do it."
+                  }
+                },
+                {
+                  "id": "drs_tea_pnk_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_tea_pnk_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Gathered rather than darted, so it fits a range of bodies without alteration. Long sleeves with a narrow cuff, which is why it works from March. The skirt takes four metres."
+                  }
+                },
+                {
+                  "id": "drs_tea_pnk_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_tea_pnk_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Self-covered buttons to the waist",
+                      "Elasticated cuff",
+                      "Side seam pockets",
+                      "Falls mid-calf"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_tea_pnk_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_tea_pnk_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Cold machine wash on a delicate cycle, line dry in the shade. Viscose loses its drape in a hot machine and never gets it back."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Pink"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "variant_group": "floral-tea",
+    "category": "midi",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/floral-tea-pink-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/floral-tea-pink-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/floral-tea-pink-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-TEA-WHT",
+    "name": "Floral tea dress",
+    "url_key": "floral-tea-white",
+    "price": 165,
+    "weight": 340,
+    "meta_title": "Floral tea dress | Daylight",
+    "meta_description": "A tea dress in printed viscose, gathered at the waist and cut full through the skirt.",
+    "meta_keywords": "floral, tea, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_tea_wht",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_tea_wht",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_tea_wht_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A tea dress in printed viscose, gathered at the waist and cut full through the skirt."
+                  }
+                },
+                {
+                  "id": "drs_tea_wht_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_tea_wht_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Viscose from beech pulp, printed in the studio and screened in forty-metre runs. No two batches line up exactly, which is what hand screening does and why we do it."
+                  }
+                },
+                {
+                  "id": "drs_tea_wht_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_tea_wht_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Gathered rather than darted, so it fits a range of bodies without alteration. Long sleeves with a narrow cuff, which is why it works from March. The skirt takes four metres."
+                  }
+                },
+                {
+                  "id": "drs_tea_wht_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_tea_wht_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Self-covered buttons to the waist",
+                      "Elasticated cuff",
+                      "Side seam pockets",
+                      "Falls mid-calf"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_tea_wht_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_tea_wht_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Cold machine wash on a delicate cycle, line dry in the shade. Viscose loses its drape in a hot machine and never gets it back."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "White"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "variant_group": "floral-tea",
+    "category": "midi",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/floral-tea-white-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/floral-tea-white-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/floral-tea-white-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-SHT-WHT",
+    "name": "Linen shirt dress",
+    "url_key": "linen-shirt-dress-white",
+    "price": 175,
+    "weight": 380,
+    "meta_title": "Linen shirt dress | Daylight",
+    "meta_description": "European flax, washed twice before cutting, with a camp collar and a self belt.",
+    "meta_keywords": "linen, shirt, dress, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_sht_wht",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_sht_wht",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_sht_wht_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "European flax, washed twice before cutting, with a camp collar and a self belt."
+                  }
+                },
+                {
+                  "id": "drs_sht_wht_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_sht_wht_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Flax grown in Normandy, woven and washed in Ireland. We wash it twice before it is cut, which is why it feels like something you have owned for two years on the first wearing, and why it will not shrink away from you."
+                  }
+                },
+                {
+                  "id": "drs_sht_wht_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_sht_wht_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Cut straight and worn either open over something or closed with the belt. Roomy through the body on purpose. Take your usual size."
+                  }
+                },
+                {
+                  "id": "drs_sht_wht_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_sht_wht_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Camp collar",
+                      "Button through to the hem",
+                      "Self belt with a covered buckle",
+                      "Side seam pockets"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_sht_wht_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_sht_wht_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Machine wash cool. It creases. Linen that does not crease has a resin on it, and a resin is not linen. Two hours on a hanger in a steamy bathroom takes care of most of it."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "variant_group": "linen-shirt-dress",
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "White"
+      },
+      {
+        "attribute_code": "size",
+        "value": "M"
+      }
+    ],
+    "category": "midi",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/linen-shirt-dress-white-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/linen-shirt-dress-white-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/linen-shirt-dress-white-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-SHT-BEI",
+    "name": "Linen shirt dress",
+    "url_key": "linen-shirt-dress-beige",
+    "price": 175,
+    "weight": 380,
+    "meta_title": "Linen shirt dress | Daylight",
+    "meta_description": "European flax, washed twice before cutting, with a camp collar and a self belt.",
+    "meta_keywords": "linen, shirt, dress, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_sht_bei",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_sht_bei",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_sht_bei_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "European flax, washed twice before cutting, with a camp collar and a self belt."
+                  }
+                },
+                {
+                  "id": "drs_sht_bei_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_sht_bei_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Flax grown in Normandy, woven and washed in Ireland. We wash it twice before it is cut, which is why it feels like something you have owned for two years on the first wearing, and why it will not shrink away from you."
+                  }
+                },
+                {
+                  "id": "drs_sht_bei_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_sht_bei_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Cut straight and worn either open over something or closed with the belt. Roomy through the body on purpose. Take your usual size."
+                  }
+                },
+                {
+                  "id": "drs_sht_bei_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_sht_bei_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Camp collar",
+                      "Button through to the hem",
+                      "Self belt with a covered buckle",
+                      "Side seam pockets"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_sht_bei_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_sht_bei_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Machine wash cool. It creases. Linen that does not crease has a resin on it, and a resin is not linen. Two hours on a hanger in a steamy bathroom takes care of most of it."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "variant_group": "linen-shirt-dress",
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Beige"
+      },
+      {
+        "attribute_code": "size",
+        "value": "M"
+      }
+    ],
+    "category": "midi",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/linen-shirt-dress-beige-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/linen-shirt-dress-beige-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/linen-shirt-dress-beige-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-SMK-WHT",
+    "name": "Cotton smock dress",
+    "url_key": "cotton-smock",
+    "price": 130,
+    "weight": 330,
+    "meta_title": "Cotton smock dress | Daylight",
+    "meta_description": "Crisp cotton poplin, gathered from a square yoke, with deep patch pockets.",
+    "meta_keywords": "cotton, smock, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_smk_wht",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_smk_wht",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_smk_wht_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Crisp cotton poplin, gathered from a square yoke, with deep patch pockets."
+                  }
+                },
+                {
+                  "id": "drs_smk_wht_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_smk_wht_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A 120-thread poplin woven in Portugal, mercerised so it holds its crispness through washing. It is the plainest cloth in the collection and the one that shows the most if the sewing is careless."
+                  }
+                },
+                {
+                  "id": "drs_smk_wht_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_smk_wht_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Cut wide on purpose, with no waist at all. It is the dress for the hottest week of the year and it should not touch you anywhere."
+                  }
+                },
+                {
+                  "id": "drs_smk_wht_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_smk_wht_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Square yoke, gathered front and back",
+                      "Two deep patch pockets",
+                      "Short set-in sleeve",
+                      "Falls just below the knee"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_smk_wht_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_smk_wht_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Machine wash warm. Iron while damp if you want it sharp, or do not, which is what most of us do."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "White"
+      },
+      {
+        "attribute_code": "size",
+        "value": "M"
+      }
+    ],
+    "category": "knee",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/cotton-smock-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/cotton-smock-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/cotton-smock-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-WRP-BLK",
+    "name": "Jersey wrap dress",
+    "url_key": "jersey-wrap-black",
+    "price": 160,
+    "weight": 350,
+    "meta_title": "Jersey wrap dress | Daylight",
+    "meta_description": "A true wrap in heavy viscose jersey, tied rather than fastened, so it fits a range of bodies.",
+    "meta_keywords": "jersey, wrap, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_wrp_blk",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_wrp_blk",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_wrp_blk_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A true wrap in heavy viscose jersey, tied rather than fastened, so it fits a range of bodies."
+                  }
+                },
+                {
+                  "id": "drs_wrp_blk_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_wrp_blk_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A 280gsm viscose jersey knitted in Italy. Heavy enough that the skirt hangs straight instead of riding up, which is the failure mode of every cheap wrap dress."
+                  }
+                },
+                {
+                  "id": "drs_wrp_blk_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_wrp_blk_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "It is a real wrap, not a mock one, so the crossover adjusts. Long sleeves, slightly fitted. Take your usual size."
+                  }
+                },
+                {
+                  "id": "drs_wrp_blk_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_wrp_blk_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "True wrap with an inner tie",
+                      "Self belt",
+                      "Long sleeve, set-in",
+                      "Falls mid-calf"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_wrp_blk_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_wrp_blk_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Machine wash cool, line dry flat. Jersey stretches on a hanger when wet."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "variant_group": "jersey-wrap",
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Black"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "category": "midi",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/jersey-wrap-black-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/jersey-wrap-black-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/jersey-wrap-black-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-WRP-NVY",
+    "name": "Jersey wrap dress",
+    "url_key": "jersey-wrap-navy",
+    "price": 160,
+    "weight": 350,
+    "meta_title": "Jersey wrap dress | Daylight",
+    "meta_description": "A true wrap in heavy viscose jersey, tied rather than fastened, so it fits a range of bodies.",
+    "meta_keywords": "jersey, wrap, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_wrp_nvy",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_wrp_nvy",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_wrp_nvy_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A true wrap in heavy viscose jersey, tied rather than fastened, so it fits a range of bodies."
+                  }
+                },
+                {
+                  "id": "drs_wrp_nvy_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_wrp_nvy_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A 280gsm viscose jersey knitted in Italy. Heavy enough that the skirt hangs straight instead of riding up, which is the failure mode of every cheap wrap dress."
+                  }
+                },
+                {
+                  "id": "drs_wrp_nvy_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_wrp_nvy_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "It is a real wrap, not a mock one, so the crossover adjusts. Long sleeves, slightly fitted. Take your usual size."
+                  }
+                },
+                {
+                  "id": "drs_wrp_nvy_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_wrp_nvy_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "True wrap with an inner tie",
+                      "Self belt",
+                      "Long sleeve, set-in",
+                      "Falls mid-calf"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_wrp_nvy_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_wrp_nvy_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Machine wash cool, line dry flat. Jersey stretches on a hanger when wet."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "variant_group": "jersey-wrap",
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Navy"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "category": "midi",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/jersey-wrap-navy-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/jersey-wrap-navy-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/jersey-wrap-navy-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-RIB-GRY",
+    "name": "Ribbed knit dress",
+    "url_key": "ribbed-knit-gray",
+    "price": 185,
+    "weight": 400,
+    "meta_title": "Ribbed knit dress | Daylight",
+    "meta_description": "A 2x2 rib in fine merino, knitted in one piece from the hem up.",
+    "meta_keywords": "ribbed, knit, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_rib_gry",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_rib_gry",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_rib_gry_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A 2x2 rib in fine merino, knitted in one piece from the hem up."
+                  }
+                },
+                {
+                  "id": "drs_rib_gry_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_rib_gry_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Merino yarn spun in Biella, knitted on a fine gauge so the rib is close rather than chunky. Knitted in the round to the armhole, so there is no side seam to twist."
+                  }
+                },
+                {
+                  "id": "drs_rib_gry_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_rib_gry_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "It holds its shape through a day of sitting, which is the whole test for a knitted dress. Close fitting, so size up if you want it easy."
+                  }
+                },
+                {
+                  "id": "drs_rib_gry_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_rib_gry_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "2x2 rib throughout",
+                      "Crew neck, fully fashioned",
+                      "No side seams",
+                      "Falls mid-calf"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_rib_gry_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_rib_gry_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Hand wash cool or use a wool cycle. Dry flat. Never hang a knitted dress wet."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Gray"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "variant_group": "ribbed-knit",
+    "category": "midi",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/ribbed-knit-gray-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/ribbed-knit-gray-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/ribbed-knit-gray-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-RIB-BLK",
+    "name": "Ribbed knit dress",
+    "url_key": "ribbed-knit-black",
+    "price": 185,
+    "weight": 400,
+    "meta_title": "Ribbed knit dress | Daylight",
+    "meta_description": "A 2x2 rib in fine merino, knitted in one piece from the hem up.",
+    "meta_keywords": "ribbed, knit, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_rib_blk",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_rib_blk",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_rib_blk_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A 2x2 rib in fine merino, knitted in one piece from the hem up."
+                  }
+                },
+                {
+                  "id": "drs_rib_blk_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_rib_blk_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Merino yarn spun in Biella, knitted on a fine gauge so the rib is close rather than chunky. Knitted in the round to the armhole, so there is no side seam to twist."
+                  }
+                },
+                {
+                  "id": "drs_rib_blk_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_rib_blk_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "It holds its shape through a day of sitting, which is the whole test for a knitted dress. Close fitting, so size up if you want it easy."
+                  }
+                },
+                {
+                  "id": "drs_rib_blk_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_rib_blk_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "2x2 rib throughout",
+                      "Crew neck, fully fashioned",
+                      "No side seams",
+                      "Falls mid-calf"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_rib_blk_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_rib_blk_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Hand wash cool or use a wool cycle. Dry flat. Never hang a knitted dress wet."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Black"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "variant_group": "ribbed-knit",
+    "category": "midi",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/ribbed-knit-black-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/ribbed-knit-black-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/ribbed-knit-black-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-SHF-GRY",
+    "name": "Wool shift dress",
+    "url_key": "wool-shift",
+    "price": 240,
+    "weight": 480,
+    "meta_title": "Wool shift dress | Daylight",
+    "meta_description": "A flannel shift with a full lining and a vent at the back.",
+    "meta_keywords": "wool, shift, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_shf_gry",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_shf_gry",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_shf_gry_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A flannel shift with a full lining and a vent at the back."
+                  }
+                },
+                {
+                  "id": "drs_shf_gry_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_shf_gry_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A 340gsm wool flannel milled in Yorkshire and rested for a fortnight before cutting, because wool straight off the loom keeps moving and a dress cut early twists at the hem."
+                  }
+                },
+                {
+                  "id": "drs_shf_gry_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_shf_gry_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Darted front and back so it follows the body without gripping. Sleeveless, cut to take a knit underneath in winter. True to size."
+                  }
+                },
+                {
+                  "id": "drs_shf_gry_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_shf_gry_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Fully lined in viscose",
+                      "Bust and waist darts",
+                      "Concealed back zip",
+                      "14cm back vent"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_shf_gry_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_shf_gry_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Dry clean. Brush it after wearing and it will need cleaning half as often."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Gray"
+      },
+      {
+        "attribute_code": "size",
+        "value": "M"
+      }
+    ],
+    "category": "knee",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/wool-shift-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/wool-shift-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/wool-shift-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-PIN-GRN",
+    "name": "Tweed pinafore",
+    "url_key": "tweed-pinafore",
+    "price": 225,
+    "weight": 520,
+    "meta_title": "Tweed pinafore | Daylight",
+    "meta_description": "Yorkshire tweed, cut as a pinafore with a squared neck and two deep pockets.",
+    "meta_keywords": "tweed, pinafore, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_pin_grn",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_pin_grn",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_pin_grn_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Yorkshire tweed, cut as a pinafore with a squared neck and two deep pockets."
+                  }
+                },
+                {
+                  "id": "drs_pin_grn_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_pin_grn_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A 450gsm tweed from a mill that has been weaving on the same site since 1837. Woven from a four-colour yarn, so the green reads differently in daylight and lamplight."
+                  }
+                },
+                {
+                  "id": "drs_pin_grn_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_pin_grn_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Made to go over a knit from October, and over nothing in between, so it is cut with room through the body. Take your usual size."
+                  }
+                },
+                {
+                  "id": "drs_pin_grn_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_pin_grn_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Squared neckline",
+                      "Two deep patch pockets",
+                      "Unlined, bound seams",
+                      "Falls just below the knee"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_pin_grn_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_pin_grn_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Dry clean, rarely. Tweed cleans itself if you brush it and hang it somewhere with air."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Green"
+      },
+      {
+        "attribute_code": "size",
+        "value": "M"
+      }
+    ],
+    "category": "knee",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/tweed-pinafore-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/tweed-pinafore-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/tweed-pinafore-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-DNM-BLU",
+    "name": "Denim shirt dress",
+    "url_key": "denim-shirt-dress-blue",
+    "price": 170,
+    "weight": 560,
+    "meta_title": "Denim shirt dress | Daylight",
+    "meta_description": "10oz denim, washed once, with a button placket to the hem and a shirt collar.",
+    "meta_keywords": "denim, shirt, dress, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_dnm_blu",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_dnm_blu",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_dnm_blu_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "10oz denim, washed once, with a button placket to the hem and a shirt collar."
+                  }
+                },
+                {
+                  "id": "drs_dnm_blu_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_dnm_blu_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Selvedge denim from a single Japanese mill, washed once so it fits from the first wearing rather than the tenth. It will fade where you fold, which is the point."
+                  }
+                },
+                {
+                  "id": "drs_dnm_blu_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_dnm_blu_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Cut straight with a self belt to take it in. Long sleeves with a proper cuff. Take your usual size; denim gives about a centimetre in the first month."
+                  }
+                },
+                {
+                  "id": "drs_dnm_blu_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_dnm_blu_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Shirt collar, button placket to the hem",
+                      "Copper rivets set by hand",
+                      "Chest and side pockets",
+                      "Self belt"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_dnm_blu_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_dnm_blu_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Machine wash cold, inside out, on its own for the first three washes. Line dry."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Blue"
+      },
+      {
+        "attribute_code": "size",
+        "value": "M"
+      }
+    ],
+    "variant_group": "denim-shirt-dress",
+    "category": "knee",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/denim-shirt-dress-blue-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/denim-shirt-dress-blue-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/denim-shirt-dress-blue-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-DNM-BLK",
+    "name": "Denim shirt dress",
+    "url_key": "denim-shirt-dress-black",
+    "price": 170,
+    "weight": 560,
+    "meta_title": "Denim shirt dress | Daylight",
+    "meta_description": "10oz denim, washed once, with a button placket to the hem and a shirt collar.",
+    "meta_keywords": "denim, shirt, dress, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_dnm_blk",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_dnm_blk",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_dnm_blk_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "10oz denim, washed once, with a button placket to the hem and a shirt collar."
+                  }
+                },
+                {
+                  "id": "drs_dnm_blk_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_dnm_blk_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Selvedge denim from a single Japanese mill, washed once so it fits from the first wearing rather than the tenth. It will fade where you fold, which is the point."
+                  }
+                },
+                {
+                  "id": "drs_dnm_blk_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_dnm_blk_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Cut straight with a self belt to take it in. Long sleeves with a proper cuff. Take your usual size; denim gives about a centimetre in the first month."
+                  }
+                },
+                {
+                  "id": "drs_dnm_blk_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_dnm_blk_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Shirt collar, button placket to the hem",
+                      "Copper rivets set by hand",
+                      "Chest and side pockets",
+                      "Self belt"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_dnm_blk_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_dnm_blk_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Machine wash cold, inside out, on its own for the first three washes. Line dry."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Black"
+      },
+      {
+        "attribute_code": "size",
+        "value": "M"
+      }
+    ],
+    "variant_group": "denim-shirt-dress",
+    "category": "knee",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/denim-shirt-dress-black-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/denim-shirt-dress-black-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/denim-shirt-dress-black-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-MIN-RED",
+    "name": "Cotton mini dress",
+    "url_key": "cotton-mini",
+    "price": 120,
+    "weight": 260,
+    "meta_title": "Cotton mini dress | Daylight",
+    "meta_description": "Heavy cotton jersey in a plain A-line, with a turned hem and no fastening.",
+    "meta_keywords": "cotton, mini, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_min_red",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_min_red",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_min_red_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Heavy cotton jersey in a plain A-line, with a turned hem and no fastening."
+                  }
+                },
+                {
+                  "id": "drs_min_red_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_min_red_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A 260gsm loopback cotton knitted in Portugal, tubular so there is no side seam to twist in the wash. It is the same cloth as our tee, cut longer."
+                  }
+                },
+                {
+                  "id": "drs_min_red_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_min_red_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Pull on, no zip, no buttons. Cut A-line from a high armhole. The simplest thing we make and the one that gets worn the most."
+                  }
+                },
+                {
+                  "id": "drs_min_red_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_min_red_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Tubular knit, no side seams",
+                      "Crew neck, ribbed",
+                      "Turned and twin-needled hem",
+                      "Falls above the knee"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_min_red_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_min_red_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Machine wash warm, tumble low. It is a cotton dress and it does not need looking after."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Red"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "category": "knee",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/cotton-mini-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/cotton-mini-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/cotton-mini-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-PLT-YEL",
+    "name": "Pleated midi dress",
+    "url_key": "pleated-midi",
+    "price": 195,
+    "weight": 320,
+    "meta_title": "Pleated midi dress | Daylight",
+    "meta_description": "Sunray pleating set by hand, so the skirt opens when you move and closes when you stop.",
+    "meta_keywords": "pleated, midi, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_plt_yel",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_plt_yel",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_plt_yel_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Sunray pleating set by hand, so the skirt opens when you move and closes when you stop."
+                  }
+                },
+                {
+                  "id": "drs_plt_yel_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_plt_yel_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A light viscose crepe, pleated by a specialist who has been doing it for thirty years. Sunray means the pleats are narrow at the waist and wide at the hem, which is why it moves the way it does."
+                  }
+                },
+                {
+                  "id": "drs_plt_yel_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_plt_yel_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "A halter neck that ties rather than a fixed one, so the drop adjusts. Fitted at the waist, full from there down. True to size."
+                  }
+                },
+                {
+                  "id": "drs_plt_yel_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_plt_yel_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Hand-set sunray pleating",
+                      "Tie halter neck",
+                      "Concealed side zip",
+                      "Falls mid-calf"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_plt_yel_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_plt_yel_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Dry clean only. Never press the pleats; they are heat-set and an iron will flatten them permanently."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Yellow"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "category": "midi",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/pleated-midi-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/pleated-midi-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/pleated-midi-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-VEL-RED",
+    "name": "Velvet evening dress",
+    "url_key": "velvet-evening-red",
+    "price": 340,
+    "weight": 610,
+    "meta_title": "Velvet evening dress | Daylight",
+    "meta_description": "Silk velvet with a deep V and a narrow sleeve, cut long enough to sit on the floor.",
+    "meta_keywords": "velvet, evening, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_vel_red",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_vel_red",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_vel_red_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Silk velvet with a deep V and a narrow sleeve, cut long enough to sit on the floor."
+                  }
+                },
+                {
+                  "id": "drs_vel_red_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_vel_red_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Silk-backed viscose velvet woven in Italy, which has the depth of silk velvet and enough weight to hang. The pile runs downwards, so the colour is richest when you look along it."
+                  }
+                },
+                {
+                  "id": "drs_vel_red_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_vel_red_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Cut close through the body and narrow in the sleeve. The neckline is deep and stays put because the shoulder is cut narrow. Take your usual size."
+                  }
+                },
+                {
+                  "id": "drs_vel_red_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_vel_red_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Silk-backed velvet",
+                      "Deep V neckline",
+                      "Narrow set-in sleeve",
+                      "Falls to the floor on a 170cm model"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_vel_red_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_vel_red_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Dry clean only, and tell them it is velvet. Never fold it. Marks lift out on a hanger overnight, which is the nature of a cut pile."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Red"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "variant_group": "velvet-evening",
+    "category": "maxi",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/velvet-evening-red-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/velvet-evening-red-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/velvet-evening-red-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-VEL-GRN",
+    "name": "Velvet evening dress",
+    "url_key": "velvet-evening-green",
+    "price": 340,
+    "weight": 610,
+    "meta_title": "Velvet evening dress | Daylight",
+    "meta_description": "Silk velvet with a deep V and a narrow sleeve, cut long enough to sit on the floor.",
+    "meta_keywords": "velvet, evening, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_vel_grn",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_vel_grn",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_vel_grn_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Silk velvet with a deep V and a narrow sleeve, cut long enough to sit on the floor."
+                  }
+                },
+                {
+                  "id": "drs_vel_grn_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_vel_grn_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Silk-backed viscose velvet woven in Italy, which has the depth of silk velvet and enough weight to hang. The pile runs downwards, so the colour is richest when you look along it."
+                  }
+                },
+                {
+                  "id": "drs_vel_grn_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_vel_grn_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Cut close through the body and narrow in the sleeve. The neckline is deep and stays put because the shoulder is cut narrow. Take your usual size."
+                  }
+                },
+                {
+                  "id": "drs_vel_grn_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_vel_grn_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Silk-backed velvet",
+                      "Deep V neckline",
+                      "Narrow set-in sleeve",
+                      "Falls to the floor on a 170cm model"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_vel_grn_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_vel_grn_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Dry clean only, and tell them it is velvet. Never fold it. Marks lift out on a hanger overnight, which is the nature of a cut pile."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Green"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "variant_group": "velvet-evening",
+    "category": "maxi",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/velvet-evening-green-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/velvet-evening-green-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/velvet-evening-green-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-HLT-WHT",
+    "name": "Halter maxi dress",
+    "url_key": "halter-maxi-white",
+    "price": 210,
+    "weight": 300,
+    "meta_title": "Halter maxi dress | Daylight",
+    "meta_description": "Cotton poplin, halter necked, with a full skirt cut from six panels.",
+    "meta_keywords": "halter, maxi, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_hlt_wht",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_hlt_wht",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_hlt_wht_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Cotton poplin, halter necked, with a full skirt cut from six panels."
+                  }
+                },
+                {
+                  "id": "drs_hlt_wht_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_hlt_wht_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "The same Portuguese poplin as the smock, mercerised and washed. Crisp enough to hold the skirt out without a petticoat."
+                  }
+                },
+                {
+                  "id": "drs_hlt_wht_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_hlt_wht_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Fitted through the bodice with a tie at the neck. Six panels in the skirt, which is a metre more cloth than four and the reason it falls properly."
+                  }
+                },
+                {
+                  "id": "drs_hlt_wht_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_hlt_wht_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Tie halter neck",
+                      "Six-panel skirt",
+                      "Concealed side zip",
+                      "Falls to the ankle"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_hlt_wht_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_hlt_wht_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Machine wash warm. Iron while damp. It is a summer dress and makes no argument for being anything else."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "White"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "variant_group": "halter-maxi",
+    "category": "maxi",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/halter-maxi-white-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/halter-maxi-white-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/halter-maxi-white-3.webp",
+        "isMain": false
+      }
+    ]
+  },
+  {
+    "type": "simple",
+    "visibility": true,
+    "status": true,
+    "sku": "DRS-HLT-BLU",
+    "name": "Halter maxi dress",
+    "url_key": "halter-maxi-blue",
+    "price": 210,
+    "weight": 300,
+    "meta_title": "Halter maxi dress | Daylight",
+    "meta_description": "Cotton poplin, halter necked, with a full skirt cut from six panels.",
+    "meta_keywords": "halter, maxi, dress, daylight",
+    "description": [
+      {
+        "id": "r__drs_hlt_blu",
+        "size": 1,
+        "className": "md:grid-cols-1",
+        "columns": [
+          {
+            "id": "c__drs_hlt_blu",
+            "size": 1,
+            "data": {
+              "time": 1729900000000,
+              "version": "2.31.0",
+              "blocks": [
+                {
+                  "id": "drs_hlt_blu_lead",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Cotton poplin, halter necked, with a full skirt cut from six panels."
+                  }
+                },
+                {
+                  "id": "drs_hlt_blu_hc",
+                  "type": "header",
+                  "data": {
+                    "text": "The cloth",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_hlt_blu_c",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "The same Portuguese poplin as the smock, mercerised and washed. Crisp enough to hold the skirt out without a petticoat."
+                  }
+                },
+                {
+                  "id": "drs_hlt_blu_hf",
+                  "type": "header",
+                  "data": {
+                    "text": "The fit",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_hlt_blu_f",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Fitted through the bodice with a tie at the neck. Six panels in the skirt, which is a metre more cloth than four and the reason it falls properly."
+                  }
+                },
+                {
+                  "id": "drs_hlt_blu_hd",
+                  "type": "header",
+                  "data": {
+                    "text": "Details",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_hlt_blu_d",
+                  "type": "list",
+                  "data": {
+                    "style": "unordered",
+                    "items": [
+                      "Tie halter neck",
+                      "Six-panel skirt",
+                      "Concealed side zip",
+                      "Falls to the ankle"
+                    ]
+                  }
+                },
+                {
+                  "id": "drs_hlt_blu_hk",
+                  "type": "header",
+                  "data": {
+                    "text": "Care",
+                    "level": 3
+                  }
+                },
+                {
+                  "id": "drs_hlt_blu_k",
+                  "type": "paragraph",
+                  "data": {
+                    "text": "Machine wash warm. Iron while damp. It is a summer dress and makes no argument for being anything else."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "qty": 18,
+    "manage_stock": true,
+    "stock_availability": true,
+    "attributes": [
+      {
+        "attribute_code": "color",
+        "value": "Blue"
+      },
+      {
+        "attribute_code": "size",
+        "value": "S"
+      }
+    ],
+    "variant_group": "halter-maxi",
+    "category": "maxi",
+    "collections": [
+      "all"
+    ],
+    "images": [
+      {
+        "url": "demo/catalog/halter-maxi-blue-1.webp",
+        "isMain": true
+      },
+      {
+        "url": "demo/catalog/halter-maxi-blue-2.webp",
+        "isMain": false
+      },
+      {
+        "url": "demo/catalog/halter-maxi-blue-3.webp",
+        "isMain": false
+      }
+    ]
+  }
+]

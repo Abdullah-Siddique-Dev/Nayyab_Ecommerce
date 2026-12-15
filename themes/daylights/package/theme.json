@@ -1,0 +1,507 @@
+{
+  "theme_name": "Daylight",
+  "version": "0.1.2",
+  "widgets": [
+    {
+      "uuid": "68390b60-6845-4b78-9062-f8fc66d19dda",
+      "type": "basic_menu",
+      "name": "Header menu",
+      "settings": {
+        "menus": [
+          {
+            "id": "m-shop",
+            "url": "/products",
+            "name": "Shop",
+            "type": "custom",
+            "newTab": false,
+            "nofollow": false,
+            "noReferrer": false
+          },
+          {
+            "id": "m-about",
+            "url": "urn:evershop:promotion:landing_page:0ead2db6-957f-4788-87ff-058ea1f84b3c",
+            "name": "About",
+            "type": "custom",
+            "newTab": false,
+            "nofollow": false,
+            "noReferrer": false
+          },
+          {
+            "id": "m-journal",
+            "url": "/blog",
+            "name": "Journal",
+            "type": "custom",
+            "newTab": false,
+            "nofollow": false,
+            "noReferrer": false
+          },
+          {
+            "id": "m-contact",
+            "url": "urn:evershop:promotion:landing_page:a86f3cb2-2b9e-497f-a989-38aac740d9a3",
+            "name": "Contact",
+            "type": "custom",
+            "newTab": false,
+            "nofollow": false,
+            "noReferrer": false
+          }
+        ],
+        "isMain": true
+      }
+    },
+    {
+      "uuid": "373be667-e21c-4ba6-8249-9fa1377dfe03",
+      "type": "footer_menu",
+      "name": "Footer links",
+      "settings": {
+        "columns": [
+          {
+            "id": "col-explore",
+            "title": "Explore",
+            "links": [
+              {
+                "id": "l-shop-all",
+                "url": "/products",
+                "label": "Shop all",
+                "newTab": false
+              },
+              {
+                "id": "l-about",
+                "url": "urn:evershop:promotion:landing_page:0ead2db6-957f-4788-87ff-058ea1f84b3c",
+                "label": "About",
+                "newTab": false
+              },
+              {
+                "id": "l-journal",
+                "url": "/blog",
+                "label": "Journal",
+                "newTab": false
+              },
+              {
+                "id": "l-contact",
+                "url": "urn:evershop:promotion:landing_page:a86f3cb2-2b9e-497f-a989-38aac740d9a3",
+                "label": "Contact",
+                "newTab": false
+              }
+            ]
+          },
+          {
+            "id": "col-help",
+            "title": "Help",
+            "links": [
+              {
+                "id": "l-shipping",
+                "url": "urn:evershop:promotion:landing_page:1225637f-829f-4cea-826c-a8b67d40e39c",
+                "label": "Shipping",
+                "newTab": false
+              },
+              {
+                "id": "l-returns",
+                "url": "urn:evershop:promotion:landing_page:f2a5c6c8-9b63-4176-8b69-c539cb3c691c",
+                "label": "Returns",
+                "newTab": false
+              },
+              {
+                "id": "l-size-guide",
+                "url": "urn:evershop:promotion:landing_page:f2fc6742-5703-4371-8b60-23b737507ba7",
+                "label": "Size guide",
+                "newTab": false
+              },
+              {
+                "id": "l-our-materials",
+                "url": "urn:evershop:promotion:landing_page:63990607-be41-4280-be49-068557021d68",
+                "label": "Our materials",
+                "newTab": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "uuid": "8ae7b80e-31c2-4a9a-a8c9-bcc7b6246691",
+      "type": "simple_slider",
+      "name": "Hero",
+      "settings": {
+        "slides": [
+          {
+            "id": "s1",
+            "image": "theme-asset:demo/hero-1.jpg",
+            "width": 2252,
+            "height": 1212,
+            "mobileImage": "theme-asset:demo/hero-m-1.jpg",
+            "mobileWidth": 1080,
+            "mobileHeight": 1350,
+            "eyebrow": null,
+            "headline": null,
+            "subText": null,
+            "buttonText": null,
+            "buttonLink": "/products",
+            "buttonStyle": "default",
+            "button2Text": null,
+            "button2Link": null,
+            "button2Style": null,
+            "contentPosition": "ml",
+            "overlayTint": "none",
+            "overlayOpacity": 0,
+            "wholeSlideLink": true,
+            "hidden": false
+          },
+          {
+            "id": "s2",
+            "image": "theme-asset:demo/hero-2.jpg",
+            "width": 2252,
+            "height": 1212,
+            "mobileImage": "theme-asset:demo/hero-m-2.jpg",
+            "mobileWidth": 1080,
+            "mobileHeight": 1350,
+            "eyebrow": null,
+            "headline": null,
+            "subText": null,
+            "buttonText": null,
+            "buttonLink": "/products",
+            "buttonStyle": "default",
+            "button2Text": null,
+            "button2Link": null,
+            "button2Style": null,
+            "contentPosition": "ml",
+            "overlayTint": "none",
+            "overlayOpacity": 0,
+            "wholeSlideLink": true,
+            "hidden": false
+          },
+          {
+            "id": "s3",
+            "image": "theme-asset:demo/hero-3.jpg",
+            "width": 2252,
+            "height": 1212,
+            "mobileImage": "theme-asset:demo/hero-m-3.jpg",
+            "mobileWidth": 1080,
+            "mobileHeight": 1350,
+            "eyebrow": null,
+            "headline": null,
+            "subText": null,
+            "buttonText": null,
+            "buttonLink": "/products",
+            "buttonStyle": "default",
+            "button2Text": null,
+            "button2Link": null,
+            "button2Style": null,
+            "contentPosition": "ml",
+            "overlayTint": "none",
+            "overlayOpacity": 0,
+            "wholeSlideLink": true,
+            "hidden": false
+          },
+          {
+            "id": "s4",
+            "image": "theme-asset:demo/hero-4.jpg",
+            "width": 2252,
+            "height": 1212,
+            "mobileImage": "theme-asset:demo/hero-m-4.jpg",
+            "mobileWidth": 1080,
+            "mobileHeight": 1350,
+            "eyebrow": null,
+            "headline": null,
+            "subText": null,
+            "buttonText": null,
+            "buttonLink": "/products",
+            "buttonStyle": "default",
+            "button2Text": null,
+            "button2Link": null,
+            "button2Style": null,
+            "contentPosition": "ml",
+            "overlayTint": "none",
+            "overlayOpacity": 0,
+            "wholeSlideLink": true,
+            "hidden": false
+          }
+        ],
+        "autoplay": true,
+        "autoplaySpeed": 6500,
+        "arrows": false,
+        "dots": true,
+        "transition": "fade",
+        "transitionSpeed": 700,
+        "pauseOnHover": true,
+        "pauseOnInteraction": true,
+        "arrowsStyle": "hidden",
+        "dotsStyle": "dots",
+        "aspectRatio": "auto",
+        "defaultContentPosition": "ml",
+        "defaultOverlayTint": "none",
+        "defaultOverlayOpacity": 0
+      }
+    },
+    {
+      "uuid": "430910f1-86c0-46cb-bdf8-ac309854e8bd",
+      "type": "collection_products",
+      "name": "Featured items",
+      "settings": {
+        "count": 6,
+        "heading": "Featured items",
+        "subText": "",
+        "collection": "__evershop_newest_products__",
+        "countPerRow": 3,
+        "viewAllLink": "/products",
+        "viewAllLabel": "Shop all"
+      }
+    },
+    {
+      "uuid": "71621649-da4f-4080-9d0b-d0151714baae",
+      "type": "featured_blogs",
+      "name": "From the journal",
+      "settings": {
+        "eyebrow": "",
+        "heading": "From the journal",
+        "subText": "Notes on cloth, cut and care.",
+        "count": 3,
+        "columns": 3
+      }
+    },
+    {
+      "uuid": "97eb8899-6859-47de-bd70-03b25c476c39",
+      "type": "contact_form",
+      "name": "Contact form",
+      "settings": {
+        "title": "Write to us",
+        "subtitle": "Sizing, a delivery, or a question about a dress. We reply within one working day.",
+        "showPhone": false,
+        "consentText": "",
+        "showSubject": true,
+        "submitLabel": "Send",
+        "consentEnabled": false,
+        "successMessage": "Thank you. We will be in touch within one working day."
+      }
+    },
+    {
+      "uuid": "8954d6e6-6508-47af-b40a-6ce3cb74a9e5",
+      "type": "text_block",
+      "name": "Behind the brand",
+      "settings": {
+        "text": "[{\"id\":\"r-about\",\"size\":1,\"className\":\"md:grid-cols-1\",\"columns\":[{\"id\":\"c-about\",\"size\":1,\"className\":\"md:col-span-1\",\"data\":{\"time\":1780000000000,\"version\":\"2.31.1\",\"blocks\":[{\"id\":\"429096ef-d034-4dfe-ac4f-8cfa48c77095\",\"type\":\"paragraph\",\"data\":{\"text\":\"Daylight is a small dress label for ordinary days.\"}},{\"id\":\"45b6d878-3d3e-429e-97e5-0ce367a19b1c\",\"type\":\"paragraph\",\"data\":{\"text\":\"We make dresses you can wear to work, to a wedding or to the market: simple shapes in cloth that looks better after the tenth wash than the first. Linen, cotton, silk and wool, and not much else.\"}},{\"id\":\"549f27fc-041a-4d22-a01f-7d0324fda51f\",\"type\":\"paragraph\",\"data\":{\"text\":\"Each season is a handful of shapes in a handful of colours. We photograph them in plain light, on a plain floor, so what you see is what arrives.\"}},{\"id\":\"04866bc0-cd10-4e92-8096-2121fdf86364\",\"type\":\"header\",\"data\":{\"text\":\"How we work\",\"level\":3}},{\"id\":\"f21a6a61-718e-410a-9602-bcbfa4a32c06\",\"type\":\"paragraph\",\"data\":{\"text\":\"Every dress is cut and sewn in small runs. When a cloth sells out, it sells out; we would rather have a gap on the rail than a substitute on it.\"}}]}}]}]",
+        "className": ""
+      }
+    },
+    {
+      "uuid": "6a4d1b58-41fa-4cc8-82b6-d6114a0d0c93",
+      "type": "text_block",
+      "name": "Our materials",
+      "settings": {
+        "text": "[{\"id\":\"r__page_our_materials\",\"size\":1,\"className\":\"md:grid-cols-1\",\"columns\":[{\"id\":\"c__page_our_materials\",\"size\":1,\"data\":{\"time\":1729900000000,\"version\":\"2.31.0\",\"blocks\":[{\"id\":\"page_our_materials_h\",\"type\":\"header\",\"data\":{\"text\":\"Where the cloth comes from\",\"level\":2}},{\"id\":\"page_our_materials_b1\",\"type\":\"header\",\"data\":{\"text\":\"Wool\",\"level\":3}},{\"id\":\"page_our_materials_b2\",\"type\":\"paragraph\",\"data\":{\"text\":\"Melton and flannel from a Yorkshire mill that has been weaving on the same site since 1837. Merino yarn spun in Biella.\"}},{\"id\":\"page_our_materials_b3\",\"type\":\"header\",\"data\":{\"text\":\"Linen\",\"level\":3}},{\"id\":\"page_our_materials_b4\",\"type\":\"paragraph\",\"data\":{\"text\":\"European flax, grown in Normandy and Belgium, woven and washed in Ireland. Washed once before cutting so the shrinkage happens to us, not to you.\"}},{\"id\":\"page_our_materials_b5\",\"type\":\"header\",\"data\":{\"text\":\"Cotton\",\"level\":3}},{\"id\":\"page_our_materials_b6\",\"type\":\"paragraph\",\"data\":{\"text\":\"Long-staple cotton knitted in Portugal and woven in Japan. The jersey is knitted in the round, which costs more and lasts longer.\"}},{\"id\":\"page_our_materials_b7\",\"type\":\"header\",\"data\":{\"text\":\"Leather\",\"level\":3}},{\"id\":\"page_our_materials_b8\",\"type\":\"paragraph\",\"data\":{\"text\":\"Vegetable-tanned hides from a tannery in Tuscany, finished without chrome. It takes three months instead of three days.\"}}]}}]}]",
+        "className": ""
+      }
+    },
+    {
+      "uuid": "82aff173-58a7-4bd3-90a4-9a599ec05a79",
+      "type": "text_block",
+      "name": "Shipping",
+      "settings": {
+        "text": "[{\"id\":\"r__page_shipping\",\"size\":1,\"className\":\"md:grid-cols-1\",\"columns\":[{\"id\":\"c__page_shipping\",\"size\":1,\"data\":{\"time\":1729900000000,\"version\":\"2.31.0\",\"blocks\":[{\"id\":\"page_shipping_h\",\"type\":\"header\",\"data\":{\"text\":\"How your order travels\",\"level\":2}},{\"id\":\"page_shipping_b1\",\"type\":\"paragraph\",\"data\":{\"text\":\"Orders leave the studio within two working days, Monday to Friday.\"}},{\"id\":\"page_shipping_b2\",\"type\":\"header\",\"data\":{\"text\":\"Where we ship\",\"level\":3}},{\"id\":\"page_shipping_b3\",\"type\":\"list\",\"data\":{\"style\":\"unordered\",\"items\":[\"United Kingdom — 2 working days, free over £100\",\"Europe — 3 to 5 working days, duties paid at checkout\",\"United States and Canada — 5 to 7 working days, duties paid at checkout\",\"Rest of the world — 7 to 12 working days\"]}},{\"id\":\"page_shipping_b4\",\"type\":\"paragraph\",\"data\":{\"text\":\"Duties are always paid at checkout, never at the door. Everything ships in a box we can reuse, with no plastic in it.\"}}]}}]}]",
+        "className": ""
+      }
+    },
+    {
+      "uuid": "4ebe1833-131a-4545-a590-4f066088dcff",
+      "type": "text_block",
+      "name": "Returns",
+      "settings": {
+        "text": "[{\"id\":\"r__page_returns\",\"size\":1,\"className\":\"md:grid-cols-1\",\"columns\":[{\"id\":\"c__page_returns\",\"size\":1,\"data\":{\"time\":1729900000000,\"version\":\"2.31.0\",\"blocks\":[{\"id\":\"page_returns_h\",\"type\":\"header\",\"data\":{\"text\":\"Thirty days, unworn\",\"level\":2}},{\"id\":\"page_returns_b1\",\"type\":\"paragraph\",\"data\":{\"text\":\"Send anything back unworn within thirty days and we refund it to the original payment method within five working days of it arriving.\"}},{\"id\":\"page_returns_b2\",\"type\":\"paragraph\",\"data\":{\"text\":\"Return postage is free in the UK and EU. Elsewhere it is on you, which we would rather say plainly than hide in the price.\"}},{\"id\":\"page_returns_b3\",\"type\":\"header\",\"data\":{\"text\":\"Faults are not returns\",\"level\":3}},{\"id\":\"page_returns_b4\",\"type\":\"paragraph\",\"data\":{\"text\":\"If a seam failed or a button pulled through, write to us whatever the date. That is a fault, and we fix or replace it.\"}}]}}]}]",
+        "className": ""
+      }
+    },
+    {
+      "uuid": "b770aecd-6888-4206-97e8-c9fda01be483",
+      "type": "text_block",
+      "name": "Size guide",
+      "settings": {
+        "text": "[{\"id\":\"r__page_size_guide\",\"size\":1,\"className\":\"md:grid-cols-1\",\"columns\":[{\"id\":\"c__page_size_guide\",\"size\":1,\"data\":{\"time\":1729900000000,\"version\":\"2.31.0\",\"blocks\":[{\"id\":\"page_size_guide_h\",\"type\":\"header\",\"data\":{\"text\":\"Finding your size\",\"level\":2}},{\"id\":\"page_size_guide_b1\",\"type\":\"paragraph\",\"data\":{\"text\":\"Our sizes run true. They are cut for a body rather than a mannequin, which mostly shows in the armhole and the waist.\"}},{\"id\":\"page_size_guide_b2\",\"type\":\"header\",\"data\":{\"text\":\"If you are between sizes\",\"level\":3}},{\"id\":\"page_size_guide_b3\",\"type\":\"list\",\"data\":{\"style\":\"unordered\",\"items\":[\"Knitwear — take the smaller size, it relaxes with wear\",\"Outerwear — take the larger size, you will want a knit underneath\",\"Shirting — take your usual size, the body is cut straight\",\"Shoes — take your usual size, the court last runs narrow\"]}},{\"id\":\"page_size_guide_b4\",\"type\":\"paragraph\",\"data\":{\"text\":\"Every product page lists the measurements of the sample, flat, in centimetres. Compare those with a garment you already own and like.\"}}]}}]}]",
+        "className": ""
+      }
+    }
+  ],
+  "placements": [
+    {
+      "uuid": "455bb701-a134-40bf-96a4-55b6a13ace74",
+      "widget_instance_uuid": "68390b60-6845-4b78-9062-f8fc66d19dda",
+      "route": "all",
+      "area": "headerBottom",
+      "sort_order": 10
+    },
+    {
+      "uuid": "3139337e-979a-4ddb-882e-0e57816f8102",
+      "widget_instance_uuid": "373be667-e21c-4ba6-8249-9fa1377dfe03",
+      "route": "all",
+      "area": "footerMiddleLeft",
+      "sort_order": 10
+    },
+    {
+      "uuid": "08cc8332-0410-4e9f-a599-f0a8f05d2e30",
+      "widget_instance_uuid": "8ae7b80e-31c2-4a9a-a8c9-bcc7b6246691",
+      "route": "homepage",
+      "area": "content",
+      "sort_order": 10
+    },
+    {
+      "uuid": "aa0aace1-059c-4ebe-b771-2cf54042bf64",
+      "widget_instance_uuid": "430910f1-86c0-46cb-bdf8-ac309854e8bd",
+      "route": "homepage",
+      "area": "content",
+      "sort_order": 20
+    },
+    {
+      "uuid": "e47706a1-5657-4eaf-8b49-30ab1aa04a71",
+      "widget_instance_uuid": "71621649-da4f-4080-9d0b-d0151714baae",
+      "route": "homepage",
+      "area": "content",
+      "sort_order": 30
+    }
+  ],
+  "landingPages": [
+    {
+      "uuid": "a86f3cb2-2b9e-497f-a989-38aac740d9a3",
+      "name": "Contact",
+      "description": "Questions about sizing, an order or a dress.",
+      "meta_title": "Contact | Daylight",
+      "meta_description": "Write to us about sizing, a delivery, or a question about a dress.",
+      "status": true,
+      "placements": [
+        {
+          "uuid": "4b04f474-bbbb-482d-a4c0-552c06090ed5",
+          "widget_instance_uuid": "97eb8899-6859-47de-bd70-03b25c476c39",
+          "area": "landing_page_content",
+          "sort_order": 10
+        }
+      ]
+    },
+    {
+      "uuid": "0ead2db6-957f-4788-87ff-058ea1f84b3c",
+      "name": "Behind the brand",
+      "description": "A small dress label for ordinary days: linen, cotton, silk and wool, cut simply and photographed in plain light.",
+      "meta_title": "Behind the brand | Daylight",
+      "meta_description": "A small dress label for ordinary days: linen, cotton, silk and wool, cut simply and photographed in plain light.",
+      "status": true,
+      "placements": [
+        {
+          "uuid": "4c265d64-3d36-4977-bdf2-ff6a25bb05a7",
+          "widget_instance_uuid": "8954d6e6-6508-47af-b40a-6ce3cb74a9e5",
+          "area": "landing_page_content",
+          "sort_order": 10
+        }
+      ]
+    },
+    {
+      "uuid": "63990607-be41-4280-be49-068557021d68",
+      "name": "Our materials",
+      "description": "Daylight",
+      "meta_title": "Our materials | Daylight",
+      "meta_description": "Daylight",
+      "status": true,
+      "placements": [
+        {
+          "uuid": "93d2aa80-e804-46ce-a0dc-4e42d24d9508",
+          "widget_instance_uuid": "6a4d1b58-41fa-4cc8-82b6-d6114a0d0c93",
+          "area": "landing_page_content",
+          "sort_order": 10
+        }
+      ]
+    },
+    {
+      "uuid": "1225637f-829f-4cea-826c-a8b67d40e39c",
+      "name": "Shipping",
+      "description": "Orders leave the studio within two working days, Monday to Friday.",
+      "meta_title": "Shipping | Daylight",
+      "meta_description": "Orders leave the studio within two working days, Monday to Friday.",
+      "status": true,
+      "placements": [
+        {
+          "uuid": "3e6467af-83a8-4654-8bb2-75990b832d0c",
+          "widget_instance_uuid": "82aff173-58a7-4bd3-90a4-9a599ec05a79",
+          "area": "landing_page_content",
+          "sort_order": 10
+        }
+      ]
+    },
+    {
+      "uuid": "f2a5c6c8-9b63-4176-8b69-c539cb3c691c",
+      "name": "Returns",
+      "description": "Send anything back unworn within thirty days and we refund it to the original payment method within five working days of it arriving.",
+      "meta_title": "Returns | Daylight",
+      "meta_description": "Send anything back unworn within thirty days and we refund it to the original payment method within five working days of it arriving.",
+      "status": true,
+      "placements": [
+        {
+          "uuid": "473319e3-baec-478c-b65a-706b216feafa",
+          "widget_instance_uuid": "4ebe1833-131a-4545-a590-4f066088dcff",
+          "area": "landing_page_content",
+          "sort_order": 10
+        }
+      ]
+    },
+    {
+      "uuid": "f2fc6742-5703-4371-8b60-23b737507ba7",
+      "name": "Size guide",
+      "description": "Our sizes run true. They are cut for a body rather than a mannequin, which mostly shows in the armhole and the waist.",
+      "meta_title": "Size guide | Daylight",
+      "meta_description": "Our sizes run true. They are cut for a body rather than a mannequin, which mostly shows in the armhole and the waist.",
+      "status": true,
+      "placements": [
+        {
+          "uuid": "bbd7e575-099f-4b4f-8be9-c377d5fb1594",
+          "widget_instance_uuid": "b770aecd-6888-4206-97e8-c9fda01be483",
+          "area": "landing_page_content",
+          "sort_order": 10
+        }
+      ]
+    }
+  ],
+  "metafieldDefinitions": [
+    {
+      "ownerType": "shop",
+      "namespace": "daylight",
+      "key": "returns",
+      "name": "Returns policy (product page)",
+      "type": "long_text",
+      "visibleToCustomer": true,
+      "appearance": {
+        "placeholder": "How long customers have to return an item, and what it costs them."
+      }
+    },
+    {
+      "ownerType": "shop",
+      "namespace": "daylight",
+      "key": "shipping",
+      "name": "Shipping info (product page)",
+      "type": "long_text",
+      "visibleToCustomer": true,
+      "appearance": {
+        "placeholder": "When orders leave, how long they take, and where you ship."
+      }
+    }
+  ],
+  "assets": [
+    {
+      "path": "demo/hero-1.jpg"
+    },
+    {
+      "path": "demo/hero-m-1.jpg"
+    },
+    {
+      "path": "demo/hero-2.jpg"
+    },
+    {
+      "path": "demo/hero-m-2.jpg"
+    },
+    {
+      "path": "demo/hero-3.jpg"
+    },
+    {
+      "path": "demo/hero-m-3.jpg"
+    },
+    {
+      "path": "demo/hero-4.jpg"
+    },
+    {
+      "path": "demo/hero-m-4.jpg"
+    }
+  ]
+}

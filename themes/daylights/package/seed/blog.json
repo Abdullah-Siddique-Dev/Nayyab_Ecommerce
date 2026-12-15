@@ -1,0 +1,205 @@
+{
+  "categories": [
+    {
+      "name": "Craft",
+      "url_key": "craft",
+      "comment_policy": "open",
+      "status": 1,
+      "short_description": "How the clothes are made, and by whom."
+    },
+    {
+      "name": "Care",
+      "url_key": "care",
+      "comment_policy": "open",
+      "status": 1,
+      "short_description": "Washing, mending and making things last."
+    }
+  ],
+  "tags": [
+    {
+      "name": "Silk",
+      "url_key": "silk"
+    },
+    {
+      "name": "Linen",
+      "url_key": "linen"
+    },
+    {
+      "name": "Making",
+      "url_key": "making"
+    },
+    {
+      "name": "Care",
+      "url_key": "care"
+    }
+  ],
+  "posts": [
+    {
+      "name": "Why we cut on the bias",
+      "url_key": "why-we-cut-on-the-bias",
+      "status": 1,
+      "category": "Craft",
+      "tags": [
+        "Silk",
+        "Making"
+      ],
+      "short_description": "A third more cloth, twice the skill, and the only way a dress moves properly.",
+      "meta_title": "Why we cut on the bias | Daylight journal",
+      "meta_description": "A third more cloth, twice the skill, and the only way a dress moves properly.",
+      "content": [
+        {
+          "id": "r__post_why_we_cut_on_the_bias",
+          "size": 1,
+          "className": "md:grid-cols-1",
+          "columns": [
+            {
+              "id": "c__post_why_we_cut_on_the_bias",
+              "size": 1,
+              "data": {
+                "time": 1729900000000,
+                "version": "2.31.0",
+                "blocks": [
+                  {
+                    "id": "post_why_we_cut_on_the_bias_h",
+                    "type": "header",
+                    "data": {
+                      "text": "Why we cut on the bias",
+                      "level": 2
+                    }
+                  },
+                  {
+                    "id": "post_why_we_cut_on_the_bias_b1",
+                    "type": "paragraph",
+                    "data": {
+                      "text": "Cutting at forty-five degrees to the weave lets cloth stretch in every direction at once. That is what makes a slip dress fall the way it does."
+                    }
+                  },
+                  {
+                    "id": "post_why_we_cut_on_the_bias_b2",
+                    "type": "paragraph",
+                    "data": {
+                      "text": "It also means every panel has to be hung for two days before it is sewn, because bias-cut cloth keeps growing. Skip that and the hem drops unevenly a week after it is sold."
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "comments": [],
+      "thumbnail": "demo/catalog/why-we-cut-on-the-bias-journal.jpg"
+    },
+    {
+      "name": "Living with linen",
+      "url_key": "living-with-linen",
+      "status": 1,
+      "category": "Care",
+      "tags": [
+        "Linen",
+        "Care"
+      ],
+      "short_description": "It creases. Here is what that actually means and what to do about it.",
+      "meta_title": "Living with linen | Daylight journal",
+      "meta_description": "It creases. Here is what that actually means and what to do about it.",
+      "content": [
+        {
+          "id": "r__post_living_with_linen",
+          "size": 1,
+          "className": "md:grid-cols-1",
+          "columns": [
+            {
+              "id": "c__post_living_with_linen",
+              "size": 1,
+              "data": {
+                "time": 1729900000000,
+                "version": "2.31.0",
+                "blocks": [
+                  {
+                    "id": "post_living_with_linen_h",
+                    "type": "header",
+                    "data": {
+                      "text": "Living with linen",
+                      "level": 2
+                    }
+                  },
+                  {
+                    "id": "post_living_with_linen_b1",
+                    "type": "paragraph",
+                    "data": {
+                      "text": "Flax fibre is stiff when new, which is why we wash every metre twice before cutting."
+                    }
+                  },
+                  {
+                    "id": "post_living_with_linen_b2",
+                    "type": "paragraph",
+                    "data": {
+                      "text": "There is a finish that stops linen creasing. It is a resin, it coats the fibre, and the cloth stops breathing. We are not putting it on a summer dress."
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "comments": [],
+      "thumbnail": "demo/catalog/living-with-linen-journal.jpg"
+    },
+    {
+      "name": "The dress we never stopped making",
+      "url_key": "the-dress-we-never-stopped-making",
+      "status": 1,
+      "category": "Craft",
+      "tags": [
+        "Making"
+      ],
+      "short_description": "Eleven years, four re-cuts, one pattern.",
+      "meta_title": "The dress we never stopped making | Daylight journal",
+      "meta_description": "Eleven years, four re-cuts, one pattern.",
+      "content": [
+        {
+          "id": "r__post_the_dress_we_never_stopped_making",
+          "size": 1,
+          "className": "md:grid-cols-1",
+          "columns": [
+            {
+              "id": "c__post_the_dress_we_never_stopped_making",
+              "size": 1,
+              "data": {
+                "time": 1729900000000,
+                "version": "2.31.0",
+                "blocks": [
+                  {
+                    "id": "post_the_dress_we_never_stopped_making_h",
+                    "type": "header",
+                    "data": {
+                      "text": "The dress we never stopped making",
+                      "level": 2
+                    }
+                  },
+                  {
+                    "id": "post_the_dress_we_never_stopped_making_b1",
+                    "type": "paragraph",
+                    "data": {
+                      "text": "The little black dress has been in every collection we have made, and the pattern has changed four times."
+                    }
+                  },
+                  {
+                    "id": "post_the_dress_we_never_stopped_making_b2",
+                    "type": "paragraph",
+                    "data": {
+                      "text": "The armhole moved twice, the hem once, and the neckline once. None of it is visible unless you own both."
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "comments": [],
+      "thumbnail": "demo/catalog/the-dress-we-never-stopped-making-journal.jpg"
+    }
+  ]
+}

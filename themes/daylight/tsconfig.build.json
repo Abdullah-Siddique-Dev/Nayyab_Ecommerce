@@ -1,0 +1,12 @@
+{
+  "$comment": "Build config. Two deliberate overrides. `paths: {}` drops the editor's `@components/*` -> core/src mapping: with it, tsc pulls core's tree into the program and emits .js/.d.ts NEXT TO CORE'S SOURCES (it cannot place them under this theme's rootDir), which then makes swc compile two inputs into one dist file and corrupt it. `--noCheck` in the build script skips type-checking, which those unresolved aliases would otherwise fail and which core's lossy .d.ts fail anyway. Type safety lives in the editor, through tsconfig.json.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {},
+    "declaration": false,
+    "sourceMap": false
+  },
+  "include": [
+    "src"
+  ]
+}
