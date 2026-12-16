@@ -923,8 +923,21 @@ a {
 }
 
 @media (max-width: 767px) {
+  body {
+    overflow-x: hidden;
+  }
+
+  .header__middle {
+    gap: 0.5rem;
+  }
+
+  .header__middle__center {
+    padding-top: 0.25rem;
+  }
+
   .daylight-logo {
-    font-size: 1.9rem;
+    font-size: 1.35rem;
+    white-space: nowrap;
   }
 
   .header__bottom {
