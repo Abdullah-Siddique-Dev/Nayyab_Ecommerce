@@ -79,12 +79,12 @@
 
 :root {
   /* --- Raw scale --------------------------------------------------------- */
-  --paper:      #ffffff;   /* the ground */
-  --ink:        #2e302f;   /* headings, body, button outlines */
-  --ink-soft:   #5c5f5e;   /* prices, captions, the rule under a label */
-  --sage:       #647b6e;   /* the one accent */
-  --sage-deep:  #4f6558;   /* hover and links */
-  --sage-tint:  #e7eeea;   /* the footer band, quiet surfaces */
+  --paper:      #f7f5f0;   /* warm cream ground */
+  --ink:        #1e1e1b;   /* deep charcoal headings & body */
+  --ink-soft:   #6e6a63;   /* muted stone captions & prices */
+  --sage:       #7d8471;   /* muted olive primary accent */
+  --sage-deep:  #636a58;   /* hover and links */
+  --sage-tint:  #eae6dd;   /* warm stone surface & footer band */
   --panel:      #eff0ed;   /* the ground a product photograph sits on */
   --hairline:   #d9dcda;   /* card edges, dividers */
 
@@ -129,7 +129,8 @@
   --sidebar-ring:               var(--sage);
 
   /* Type: ONE family. See fonts.css. */
-  --font-sans:  'Josefin Sans', 'Josefin Sans Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans:  'Inter', 'Josefin Sans', 'Josefin Sans Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-mono:  ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 
   --radius: 0px;

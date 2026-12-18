@@ -11,16 +11,12 @@ import React from 'react';
  * `crossOrigin` is required even for a same-origin file: without it the preload
  * is treated as a different request from the one the CSS makes, and the browser
  * downloads the file twice.
- */ export default function FontPreload() {
-    return /*#__PURE__*/ React.createElement("link", {
-        rel: "preload",
-        as: "font",
-        type: "font/woff2",
-        href: "/fonts/josefin-sans-latin.woff2",
-        crossOrigin: "anonymous"
-    });
+ */
+export default function FontPreload() {
+    return (React.createElement("link", { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/josefin-sans-latin.woff2", crossOrigin: "anonymous" }));
 }
-/* Keep comments outside the object below; see Logo.tsx. */ export const layout = {
+/* Keep comments outside the object below; see Logo.tsx. */
+export const layout = {
     areaId: 'head',
     sortOrder: 0
 };
