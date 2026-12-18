@@ -8,7 +8,7 @@
       {
         "name": "sample",
         "resolve": "extensions/sample",
-        "enabled": true
+        "enabled": false
       }
     ],
     "theme": "daylight"
