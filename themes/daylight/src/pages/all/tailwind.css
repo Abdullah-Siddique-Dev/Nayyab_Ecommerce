@@ -1,26 +1,10 @@
 /* ============================================================================
- * Daylight — theme Tailwind v4 entry.
+ * Theme Tailwind v4 entry. Replaces core's tailwind.css, so it is the complete
+ * entry: the import, plugins, the @theme mapping and the :root tokens.
  *
- * Replaces core's modules/base/pages/frontStore/all/tailwind.css, so it is the
- * complete v4 entry: the `@import 'tailwindcss'`, the plugins, the `@theme`
- * mapping (so `bg-primary` and friends resolve) and the `:root` tokens.
- *
- * The look is a quiet women's-apparel storefront: white ground, one muted sage
- * accent, hairlines instead of fills, square corners, light type. Natural
- * daylight, concrete and linen. The accent does exactly three jobs — the primary
- * action, the active state, and a pale tint for the footer band — and appears
- * nowhere else.
- *
- * Every pairing was measured in sRGB. Ratios are against white (--paper).
- *
- *   --ink        #2e302f   13.29:1   headings, body, outlines
- *   --ink-soft   #5c5f5e    6.45:1   prices, captions, secondary text
- *   --sage       #647b6e    4.57:1   primary fill (white text on it: 4.57:1)
- *   --sage-deep  #4f6558    6.30:1   hover, links
- *
- * Footer band (--sage-tint #e7eeea): ink 11.28:1, ink-soft 5.48:1, sage-deep
- * 5.34:1. Product ground (--panel #eff0ed): ink 11.62:1, ink-soft 5.64:1.
- * `--hairline` (1.38:1) is decoration only and never carries text.
+ * Look: an editorial atelier. Ivory ground, near-black ink, one oxblood accent
+ * that does one job (the primary action), a gold hairline for ornament, a dark
+ * footer. Square corners throughout. Contrast ratios are noted per token.
  * ========================================================================== */
 @import 'tailwindcss';
 @plugin "@tailwindcss/typography";
@@ -79,14 +63,17 @@
 
 :root {
   /* --- Raw scale --------------------------------------------------------- */
-  --paper:      #f7f5f0;   /* warm cream ground */
-  --ink:        #1e1e1b;   /* deep charcoal headings & body */
-  --ink-soft:   #6e6a63;   /* muted stone captions & prices */
-  --sage:       #7d8471;   /* muted olive primary accent */
-  --sage-deep:  #636a58;   /* hover and links */
-  --sage-tint:  #eae6dd;   /* warm stone surface & footer band */
-  --panel:      #eff0ed;   /* the ground a product photograph sits on */
-  --hairline:   #d9dcda;   /* card edges, dividers */
+  --paper:       #f7f3ec;   /* ivory ground */
+  --paper-2:     #efe8dc;   /* sand: the ground a product photograph sits on */
+  --stone:       #e4dacb;   /* quiet surfaces, hover fills */
+  --ink:         #1d1a16;   /* headings, body, outlines (15.7:1 on paper) */
+  --ink-soft:    #6b635a;   /* captions, prices, secondary (5.3:1 on paper, 4.9:1 on sand) */
+  --oxblood:    #5b1f24;   /* oxblood: the primary action (white on it 12.6:1) */
+  --oxblood-deep: #451519;   /* hover */
+  --gold:        #a8834b;   /* fine rules and marks only, never text on paper (3.2:1); OK as text on night (5.0:1) */
+  --hairline:    #ddd3c4;   /* dividers, card edges: decoration only */
+  --night:       #1d1a16;   /* footer ground */
+  --night-text:  #ece4d6;   /* footer text (13.7:1 on night) */
 
   /* --- Semantic tokens (the shadcn contract) ----------------------------- */
   --background:           var(--paper);
@@ -95,48 +82,45 @@
   --card-foreground:      var(--ink);
   --popover:              var(--paper);
   --popover-foreground:   var(--ink);
-  /* The accent fills the primary action and nothing else. */
-  --primary:              var(--sage);
+  --primary:              var(--oxblood);
   --primary-foreground:   #ffffff;
-  --secondary:            var(--sage-tint);
+  --secondary:            var(--paper-2);
   --secondary-foreground: var(--ink);
-  --muted:                var(--sage-tint);
+  --muted:                var(--paper-2);
   --muted-foreground:     var(--ink-soft);
-  --accent:               var(--sage-tint);
+  --accent:               var(--stone);   /* shadcn hover surface, not the brand accent */
   --accent-foreground:    var(--ink);
-  /* Deliberately a warm red, not sage: an error must never read as the accent. */
-  --destructive:          #a4423f;
+  --destructive:          #a3392f;
   --border:               var(--hairline);
   --divider:              var(--hairline);
-  /* Field outlines are the signature of this look: one dark pixel. */
-  --input:                var(--ink-soft);
-  --ring:                 var(--sage);
+  --input:                #b9ad9c;
+  --ring:                 var(--ink);
 
   --chart-1: var(--ink);
-  --chart-2: var(--sage);
+  --chart-2: var(--oxblood);
   --chart-3: var(--ink-soft);
-  --chart-4: #9aa59f;
+  --chart-4: var(--gold);
   --chart-5: var(--hairline);
 
   /* Account sidebar */
-  --sidebar:                    var(--sage-tint);
+  --sidebar:                    var(--paper-2);
   --sidebar-foreground:         var(--ink);
-  --sidebar-primary:            var(--sage);
+  --sidebar-primary:            var(--oxblood);
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent:             var(--paper);
   --sidebar-accent-foreground:  var(--ink);
   --sidebar-border:             var(--hairline);
-  --sidebar-ring:               var(--sage);
+  --sidebar-ring:               var(--ink);
 
-  /* Type: ONE family. See fonts.css. */
-  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
-  --font-sans:  'Inter', 'Josefin Sans', 'Josefin Sans Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  /* Type. See fonts.css. */
+  --font-serif: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, serif;
+  --font-sans:  'Jost', 'Jost Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-mono:  ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
 
   --radius: 0px;
 }
 
 ::selection {
-  background: var(--sage-tint);
+  background: var(--stone);
   color: var(--ink);
 }

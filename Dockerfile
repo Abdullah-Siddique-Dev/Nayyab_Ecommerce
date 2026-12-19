@@ -7,6 +7,8 @@ RUN npm ci
 
 COPY . .
 
+# Compile theme and extension src -> dist (production reads dist only), then bundle.
+RUN npm run build:theme
 RUN npm run build
 
 ENV NODE_ENV=production

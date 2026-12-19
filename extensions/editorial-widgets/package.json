@@ -1,0 +1,10 @@
+{
+  "name": "editorial-widgets",
+  "version": "1.0.0",
+  "description": "Editorial page-builder widgets: hero, tabbed product showcase, editorial tiles.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json --noCheck"
+  }
+}

@@ -7,7 +7,8 @@
     "setup": "evershop install",
     "start": "evershop start",
     "build": "evershop build",
-    "dev": "evershop dev"
+    "dev": "evershop dev",
+    "build:theme": "npm --prefix themes/daylight run build && npm --prefix extensions/editorial-widgets run build"
   },
   "dependencies": {
     "@evershop/evershop": "2.4.0"

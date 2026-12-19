@@ -1,6 +1,6 @@
 {
   "theme_name": "Daylight",
-  "version": "0.1.2",
+  "version": "0.2.2",
   "widgets": [
     {
       "uuid": "68390b60-6845-4b78-9062-f8fc66d19dda",
@@ -20,7 +20,7 @@
           {
             "id": "m-about",
             "url": "urn:evershop:promotion:landing_page:0ead2db6-957f-4788-87ff-058ea1f84b3c",
-            "name": "About",
+            "name": "Our story",
             "type": "custom",
             "newTab": false,
             "nofollow": false,
@@ -118,142 +118,13 @@
       }
     },
     {
-      "uuid": "8ae7b80e-31c2-4a9a-a8c9-bcc7b6246691",
-      "type": "simple_slider",
-      "name": "Hero",
-      "settings": {
-        "slides": [
-          {
-            "id": "s1",
-            "image": "theme-asset:demo/hero-1.jpg",
-            "width": 2252,
-            "height": 1212,
-            "mobileImage": "theme-asset:demo/hero-m-1.jpg",
-            "mobileWidth": 1080,
-            "mobileHeight": 1350,
-            "eyebrow": null,
-            "headline": null,
-            "subText": null,
-            "buttonText": null,
-            "buttonLink": "/products",
-            "buttonStyle": "default",
-            "button2Text": null,
-            "button2Link": null,
-            "button2Style": null,
-            "contentPosition": "ml",
-            "overlayTint": "none",
-            "overlayOpacity": 0,
-            "wholeSlideLink": true,
-            "hidden": false
-          },
-          {
-            "id": "s2",
-            "image": "theme-asset:demo/hero-2.jpg",
-            "width": 2252,
-            "height": 1212,
-            "mobileImage": "theme-asset:demo/hero-m-2.jpg",
-            "mobileWidth": 1080,
-            "mobileHeight": 1350,
-            "eyebrow": null,
-            "headline": null,
-            "subText": null,
-            "buttonText": null,
-            "buttonLink": "/products",
-            "buttonStyle": "default",
-            "button2Text": null,
-            "button2Link": null,
-            "button2Style": null,
-            "contentPosition": "ml",
-            "overlayTint": "none",
-            "overlayOpacity": 0,
-            "wholeSlideLink": true,
-            "hidden": false
-          },
-          {
-            "id": "s3",
-            "image": "theme-asset:demo/hero-3.jpg",
-            "width": 2252,
-            "height": 1212,
-            "mobileImage": "theme-asset:demo/hero-m-3.jpg",
-            "mobileWidth": 1080,
-            "mobileHeight": 1350,
-            "eyebrow": null,
-            "headline": null,
-            "subText": null,
-            "buttonText": null,
-            "buttonLink": "/products",
-            "buttonStyle": "default",
-            "button2Text": null,
-            "button2Link": null,
-            "button2Style": null,
-            "contentPosition": "ml",
-            "overlayTint": "none",
-            "overlayOpacity": 0,
-            "wholeSlideLink": true,
-            "hidden": false
-          },
-          {
-            "id": "s4",
-            "image": "theme-asset:demo/hero-4.jpg",
-            "width": 2252,
-            "height": 1212,
-            "mobileImage": "theme-asset:demo/hero-m-4.jpg",
-            "mobileWidth": 1080,
-            "mobileHeight": 1350,
-            "eyebrow": null,
-            "headline": null,
-            "subText": null,
-            "buttonText": null,
-            "buttonLink": "/products",
-            "buttonStyle": "default",
-            "button2Text": null,
-            "button2Link": null,
-            "button2Style": null,
-            "contentPosition": "ml",
-            "overlayTint": "none",
-            "overlayOpacity": 0,
-            "wholeSlideLink": true,
-            "hidden": false
-          }
-        ],
-        "autoplay": true,
-        "autoplaySpeed": 6500,
-        "arrows": false,
-        "dots": true,
-        "transition": "fade",
-        "transitionSpeed": 700,
-        "pauseOnHover": true,
-        "pauseOnInteraction": true,
-        "arrowsStyle": "hidden",
-        "dotsStyle": "dots",
-        "aspectRatio": "auto",
-        "defaultContentPosition": "ml",
-        "defaultOverlayTint": "none",
-        "defaultOverlayOpacity": 0
-      }
-    },
-    {
-      "uuid": "430910f1-86c0-46cb-bdf8-ac309854e8bd",
-      "type": "collection_products",
-      "name": "Featured items",
-      "settings": {
-        "count": 6,
-        "heading": "Featured items",
-        "subText": "",
-        "collection": "__evershop_newest_products__",
-        "countPerRow": 3,
-        "viewAllLink": "/products",
-        "viewAllLabel": "Shop all"
-      }
-    },
-    {
       "uuid": "71621649-da4f-4080-9d0b-d0151714baae",
       "type": "featured_blogs",
       "name": "From the journal",
       "settings": {
         "eyebrow": "",
         "heading": "From the journal",
-        "subText": "Notes on cloth, cut and care.",
+        "subText": "Notes on cloth, craft and the women who wear it.",
         "count": 3,
         "columns": 3
       }
@@ -317,6 +188,232 @@
         "text": "[{\"id\":\"r__page_size_guide\",\"size\":1,\"className\":\"md:grid-cols-1\",\"columns\":[{\"id\":\"c__page_size_guide\",\"size\":1,\"data\":{\"time\":1729900000000,\"version\":\"2.31.0\",\"blocks\":[{\"id\":\"page_size_guide_h\",\"type\":\"header\",\"data\":{\"text\":\"Finding your size\",\"level\":2}},{\"id\":\"page_size_guide_b1\",\"type\":\"paragraph\",\"data\":{\"text\":\"Our sizes run true. They are cut for a body rather than a mannequin, which mostly shows in the armhole and the waist.\"}},{\"id\":\"page_size_guide_b2\",\"type\":\"header\",\"data\":{\"text\":\"If you are between sizes\",\"level\":3}},{\"id\":\"page_size_guide_b3\",\"type\":\"list\",\"data\":{\"style\":\"unordered\",\"items\":[\"Knitwear — take the smaller size, it relaxes with wear\",\"Outerwear — take the larger size, you will want a knit underneath\",\"Shirting — take your usual size, the body is cut straight\",\"Shoes — take your usual size, the court last runs narrow\"]}},{\"id\":\"page_size_guide_b4\",\"type\":\"paragraph\",\"data\":{\"text\":\"Every product page lists the measurements of the sample, flat, in centimetres. Compare those with a garment you already own and like.\"}}]}}]}]",
         "className": ""
       }
+    },
+    {
+      "uuid": "3f1c2a64-0d6b-4b2e-9a51-6e7c1d2b8a01",
+      "type": "announcement_bar",
+      "name": "Announcement bar",
+      "settings": {
+        "backgroundColor": "#1d1a16",
+        "textColor": "#ece4d6",
+        "delay": 5000,
+        "announcements": [
+          {
+            "id": "a1",
+            "content": "The summer lawn edit is here",
+            "link": "/products"
+          },
+          {
+            "id": "a2",
+            "content": "Unstitched, pret and festive, all in one place",
+            "link": null
+          }
+        ]
+      }
+    },
+    {
+      "uuid": "7a2e9b10-5c4d-4f3a-8e21-0b6d9c4f1a11",
+      "type": "editorial_hero",
+      "name": "Editorial hero",
+      "settings": {
+        "autoplay": true,
+        "autoplaySpeed": 7000,
+        "slides": [
+          {
+            "id": "es1",
+            "image": "theme-asset:demo/hero-1.jpg",
+            "width": 2252,
+            "height": 1212,
+            "mobileImage": "theme-asset:demo/hero-m-1.jpg",
+            "mobileWidth": 1080,
+            "mobileHeight": 1350,
+            "eyebrow": "The summer edit",
+            "headline": "Lawn for\nlong days",
+            "subText": "Breathable printed lawn, cut into easy three-piece suits for the heat.",
+            "buttonText": "Shop the edit",
+            "buttonLink": "/products",
+            "buttonStyle": "default",
+            "button2Text": "Our story",
+            "button2Link": "urn:evershop:promotion:landing_page:0ead2db6-957f-4788-87ff-058ea1f84b3c",
+            "button2Style": null,
+            "contentPosition": "ml",
+            "overlayTint": "none",
+            "overlayOpacity": 0,
+            "wholeSlideLink": false,
+            "hidden": false
+          },
+          {
+            "id": "es2",
+            "image": "theme-asset:demo/hero-3.jpg",
+            "width": 2252,
+            "height": 1212,
+            "mobileImage": "theme-asset:demo/hero-m-3.jpg",
+            "mobileWidth": 1080,
+            "mobileHeight": 1350,
+            "eyebrow": "Festive pret",
+            "headline": "Dressed for\nevery mehndi",
+            "subText": "Hand-finished embroidery on chiffon and organza, ready to wear tonight.",
+            "buttonText": "Shop festive",
+            "buttonLink": "/products",
+            "buttonStyle": "default",
+            "button2Text": null,
+            "button2Link": null,
+            "button2Style": null,
+            "contentPosition": "ml",
+            "overlayTint": "none",
+            "overlayOpacity": 0,
+            "wholeSlideLink": false,
+            "hidden": false
+          },
+          {
+            "id": "es3",
+            "image": "theme-asset:demo/hero-2.jpg",
+            "width": 2252,
+            "height": 1212,
+            "mobileImage": "theme-asset:demo/hero-m-2.jpg",
+            "mobileWidth": 1080,
+            "mobileHeight": 1350,
+            "eyebrow": "Everyday kurtas",
+            "headline": "Quiet pieces,\nworn daily",
+            "subText": "Cotton and khaddar in colours that sit well with everything you own.",
+            "buttonText": "Shop kurtas",
+            "buttonLink": "/products",
+            "buttonStyle": "default",
+            "button2Text": null,
+            "button2Link": null,
+            "button2Style": null,
+            "contentPosition": "ml",
+            "overlayTint": "none",
+            "overlayOpacity": 0,
+            "wholeSlideLink": false,
+            "hidden": false
+          }
+        ]
+      }
+    },
+    {
+      "uuid": "b51d0c7e-2a8f-4e19-9c63-4f7a2e1d8b21",
+      "type": "editorial_product_tabs",
+      "name": "Product tabs",
+      "settings": {
+        "productCount": 4,
+        "countPerRow": 4,
+        "divider": false,
+        "collections": [
+          {
+            "id": "t1",
+            "title": "New in",
+            "subText": "",
+            "source": "__evershop_newest_products__",
+            "viewAllLink": "/products",
+            "viewAllLabel": "View all new in"
+          },
+          {
+            "id": "t2",
+            "title": "The edit",
+            "subText": "",
+            "source": "homepage",
+            "viewAllLink": "/products",
+            "viewAllLabel": "View the edit"
+          },
+          {
+            "id": "t3",
+            "title": "Everything",
+            "subText": "",
+            "source": "all",
+            "viewAllLink": "/products",
+            "viewAllLabel": "Shop everything"
+          }
+        ]
+      }
+    },
+    {
+      "uuid": "c8e4f2a1-7b3d-4c56-8a92-1e5f0d3b7c31",
+      "type": "editorial_tiles",
+      "name": "Editorial tiles",
+      "settings": {
+        "gap": "sm",
+        "minHeight": 600,
+        "tiles": [
+          {
+            "id": "et1",
+            "size": "sm",
+            "image": "theme-asset:demo/catalog/velvet-evening-green-1.webp",
+            "imageAlt": "Deep green velvet evening wear",
+            "imageWidth": 1200,
+            "imageHeight": 1600,
+            "eyebrow": "Formals",
+            "heading": "Velvet for winter weddings",
+            "body": null,
+            "link": {
+              "label": "Explore",
+              "url": "/products",
+              "newTab": false
+            },
+            "textColor": "light",
+            "backgroundColor": "#efe8dc"
+          },
+          {
+            "id": "et2",
+            "size": "sm",
+            "image": "theme-asset:demo/catalog/silk-slip-beige-1.webp",
+            "imageAlt": "Beige silk",
+            "imageWidth": 1200,
+            "imageHeight": 1600,
+            "eyebrow": "The finishing touch",
+            "heading": "Silk that moves with you",
+            "body": null,
+            "link": {
+              "label": "Shop silk",
+              "url": "/products",
+              "newTab": false
+            },
+            "textColor": "light",
+            "backgroundColor": "#efe8dc"
+          },
+          {
+            "id": "et3",
+            "size": "sm",
+            "image": "theme-asset:demo/catalog/printed-viscose-pink-1.webp",
+            "imageAlt": "Pink printed viscose",
+            "imageWidth": 1200,
+            "imageHeight": 1600,
+            "eyebrow": "Designed to last",
+            "heading": "Prints we keep coming back to",
+            "body": null,
+            "link": {
+              "label": "Our story",
+              "url": "urn:evershop:promotion:landing_page:0ead2db6-957f-4788-87ff-058ea1f84b3c",
+              "newTab": false
+            },
+            "textColor": "light",
+            "backgroundColor": "#efe8dc"
+          }
+        ]
+      }
+    },
+    {
+      "uuid": "d2a7c9e4-1f6b-4a83-9d15-6c0e8b2f4a41",
+      "type": "brand_story",
+      "name": "The atelier",
+      "settings": {
+        "layout": "image-left",
+        "image": "theme-asset:demo/hero-m-1.jpg",
+        "imageAlt": "Garments in the studio",
+        "imageWidth": 1080,
+        "imageHeight": 1350,
+        "eyebrow": "The atelier",
+        "heading": "Stitched slowly, worn for years",
+        "body": "Every piece starts as cloth we chose by hand: lawn from Faisalabad, khaddar woven on slow looms, chiffon for the evenings. We cut in small runs and finish by hand, so what reaches you is made to be worn, washed and worn again.",
+        "bodySecondary": null,
+        "link": {
+          "label": "Read our story",
+          "url": "urn:evershop:promotion:landing_page:0ead2db6-957f-4788-87ff-058ea1f84b3c",
+          "newTab": false
+        },
+        "pullQuote": null,
+        "imageSize": 50
+      }
     }
   ],
   "placements": [
@@ -324,7 +421,7 @@
       "uuid": "455bb701-a134-40bf-96a4-55b6a13ace74",
       "widget_instance_uuid": "68390b60-6845-4b78-9062-f8fc66d19dda",
       "route": "all",
-      "area": "headerBottom",
+      "area": "headerMiddleCenter",
       "sort_order": 10
     },
     {
@@ -335,25 +432,46 @@
       "sort_order": 10
     },
     {
-      "uuid": "08cc8332-0410-4e9f-a599-f0a8f05d2e30",
-      "widget_instance_uuid": "8ae7b80e-31c2-4a9a-a8c9-bcc7b6246691",
+      "uuid": "e47706a1-5657-4eaf-8b49-30ab1aa04a71",
+      "widget_instance_uuid": "71621649-da4f-4080-9d0b-d0151714baae",
+      "route": "homepage",
+      "area": "content",
+      "sort_order": 50
+    },
+    {
+      "uuid": "3f1c2a64-0d6b-4b2e-9a51-6e7c1d2b8a02",
+      "widget_instance_uuid": "3f1c2a64-0d6b-4b2e-9a51-6e7c1d2b8a01",
+      "route": "all",
+      "area": "headerTop",
+      "sort_order": 10
+    },
+    {
+      "uuid": "7a2e9b10-5c4d-4f3a-8e21-0b6d9c4f1a12",
+      "widget_instance_uuid": "7a2e9b10-5c4d-4f3a-8e21-0b6d9c4f1a11",
       "route": "homepage",
       "area": "content",
       "sort_order": 10
     },
     {
-      "uuid": "aa0aace1-059c-4ebe-b771-2cf54042bf64",
-      "widget_instance_uuid": "430910f1-86c0-46cb-bdf8-ac309854e8bd",
+      "uuid": "b51d0c7e-2a8f-4e19-9c63-4f7a2e1d8b22",
+      "widget_instance_uuid": "b51d0c7e-2a8f-4e19-9c63-4f7a2e1d8b21",
       "route": "homepage",
       "area": "content",
       "sort_order": 20
     },
     {
-      "uuid": "e47706a1-5657-4eaf-8b49-30ab1aa04a71",
-      "widget_instance_uuid": "71621649-da4f-4080-9d0b-d0151714baae",
+      "uuid": "c8e4f2a1-7b3d-4c56-8a92-1e5f0d3b7c32",
+      "widget_instance_uuid": "c8e4f2a1-7b3d-4c56-8a92-1e5f0d3b7c31",
       "route": "homepage",
       "area": "content",
       "sort_order": 30
+    },
+    {
+      "uuid": "d2a7c9e4-1f6b-4a83-9d15-6c0e8b2f4a42",
+      "widget_instance_uuid": "d2a7c9e4-1f6b-4a83-9d15-6c0e8b2f4a41",
+      "route": "homepage",
+      "area": "content",
+      "sort_order": 40
     }
   ],
   "landingPages": [
@@ -476,6 +594,17 @@
       "appearance": {
         "placeholder": "When orders leave, how long they take, and where you ship."
       }
+    },
+    {
+      "ownerType": "shop",
+      "namespace": "daylight",
+      "key": "footer_tagline",
+      "name": "Footer tagline",
+      "type": "long_text",
+      "visibleToCustomer": true,
+      "appearance": {
+        "placeholder": "Cloth chosen by hand, cut in small runs, made to be worn for years."
+      }
     }
   ],
   "assets": [
@@ -502,6 +631,15 @@
     },
     {
       "path": "demo/hero-m-4.jpg"
+    },
+    {
+      "path": "demo/catalog/velvet-evening-green-1.webp"
+    },
+    {
+      "path": "demo/catalog/silk-slip-beige-1.webp"
+    },
+    {
+      "path": "demo/catalog/printed-viscose-pink-1.webp"
     }
   ]
 }

@@ -9,6 +9,11 @@
         "name": "sample",
         "resolve": "extensions/sample",
         "enabled": false
+      },
+      {
+        "name": "editorial-widgets",
+        "resolve": "extensions/editorial-widgets",
+        "enabled": true
       }
     ],
     "theme": "daylight"

@@ -1,12 +1,12 @@
 # Daylight
 
-A quiet theme for a women's apparel store. A white ground, light type, one muted sage and hairlines instead of fills: natural light, concrete and linen.
+An editorial theme for a women's wear store: ivory ground, near-black ink, one oxblood accent, Cormorant Garamond headlines over Jost labels. See DESIGN.md.
 
 Daylight gives you a finished storefront in one step: a framed hero slideshow, a featured-items shelf, a journal teaser, a Contact page, and a product page that stays out of the way. Activate it, replace the demo photographs with your own, and you are selling.
 
 ## What you get
 
-- **A quiet, light look.** Josefin Sans for every role, in light weights. A white ground, one muted sage, hairlines in place of filled boxes.
+- **An editorial look.** Cormorant Garamond for headlines, Jost for labels and body. Ivory ground, oxblood primary action, hairline dividers, a dark footer.
 - **A home page of three parts.** A framed hero slideshow with dots only, a featured-items shelf with a Shop All button, and a "From the journal" teaser that always shows your newest three posts. Every part is a widget you edit in the page builder.
 - **Add to Cart on every list.** Each product card has an outlined Add to Cart button under it, always visible. A product with options gets "Select options", which opens its page. A sold-out product carries a Sold out flag on its photograph.
 - **A product page that stays out of the way.** The description sits under the gallery, with Shipping and Returns rows under the buy box.
@@ -55,4 +55,4 @@ The demo photographs are placeholders. Replace them with your own before you ope
 
 ## Fonts
 
-Josefin Sans (SIL Open Font License) is included and served from your own store: Latin, Latin Extended and Vietnamese.
+Cormorant Garamond and Jost (SIL Open Font License) are loaded from Google Fonts. The Josefin Sans files in public/fonts are no longer used.

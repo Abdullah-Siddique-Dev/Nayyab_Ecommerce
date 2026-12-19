@@ -1,417 +1,988 @@
 /* ============================================================================
- * Daylight — theme layer. This REPLACES core's global.scss rather than loading
- * after it: both compile to the component key `all/GlobalCss` and the theme's
- * copy is spread last (`lib/componee/scanForComponents.ts:104`), so nothing core
- * declares in global.scss is available here. Anything this theme needs from
- * that file is restated.
+ * Theme layer. REPLACES core's global.scss (same component key `all/GlobalCss`),
+ * so nothing core declares there is available here.
  *
- * The idea is a quiet women's-apparel storefront in natural light:
+ * Direction: an editorial atelier for women's wear.
  *
- *   White ground, light type.   Almost everything is white space and thin type;
- *                                weight 300 is the default, 400 the emphasis.
- *   One hairline, used a lot.   A rule is how this theme separates, labels and
- *                                frames. There are no shadows and no radii.
- *   One accent, three jobs.     Sage fills the primary action, marks the active
- *                                page and tints the footer band. Nothing else.
+ *   Ivory, ink, oxblood.   The page is ivory, the type near-black. Oxblood fills
+ *                          the one primary action per view and nothing else.
+ *   Two voices.            Cormorant Garamond speaks (headlines, titles, the
+ *                          wordmark); Jost labels (nav, captions, prices, tracked
+ *                          caps). Never a third.
+ *   Photographs lead.      Product and editorial images sit on sand, edge to
+ *                          edge, square-cornered. No shadows, no radii.
+ *   Hairlines separate.    One 1px rule colour does every divider.
  *
- * Almost all of it is seam 1 (CSS). Component forks: the product card, and the
- * wordmark Logo. Everything else is additive.
- *
- * Every rule below sits OUTSIDE `@layer`. Tailwind v4 emits its utilities in
- * `@layer utilities`, and unlayered author CSS beats all layered CSS, so a plain
- * selector overrides `bg-primary`-style utilities in core's markup without
- * `!important`.
+ * All rules are unlayered on purpose: unlayered author CSS beats Tailwind's
+ * `@layer utilities`, so core markup can be restyled without `!important`.
  * ========================================================================== */
 
 /* --- Ground ---------------------------------------------------------------- */
 
-/* Josefin Sans has a small x-height for its size, so it reads smaller than a
- * text face of the same nominal size. The ROOT is raised, not `body`, because
- * core sizes its components with Tailwind's rem-based utilities: a `body` rule
- * would leave every `text-sm` untouched. The trade is that rem SPACING scales
- * too. */
+:root {
+  --page-gutter: clamp(16px, 4vw, 48px);
+  --page-max-width: 1440px;
+  --header-h: 76px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
 html {
-  font-size: 17px;
+  font-size: 16px;
 }
 
 body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-/* The page column. Declared as custom properties, not literal numbers, because
- * this theme REPLACES core's global.scss, so core's own `:root` block never
- * loads here. Widgets that rebuild the column after breaking out of it (the
- * Section widget's "wide" mode) read these two properties. The max width is the
- * 980px content column plus a gutter on each side; `--hero-width` is the wider
- * frame the slideshow breaks out to. */
-:root {
-  --page-gutter: 20px;
-  --page-max-width: 1020px;
-  --hero-width: 1126px;
+  text-rendering: optimizeLegibility;
+  /* clip, not hidden: the full-bleed widgets use 100vw, which includes the
+   * scrollbar on desktop; clip trims that without creating a scroll container
+   * (so the sticky header keeps working). */
+  overflow-x: clip;
 }
 
 .page-width {
   max-width: var(--page-max-width);
-  padding: 0 var(--page-gutter);
-  margin: 0 auto;
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+  margin-left: auto;
+  margin-right: auto;
 }
 
-/* --- Type ------------------------------------------------------------------ */
-
-/* Weight and tracking only. NOT size: core sizes its own headings with
- * Tailwind utilities, and a bare `h1 { font-size }` here loads later, wins the
- * cascade and silently retypes pages this theme never opened. Size is set on the
- * classes this theme owns, never on the element.
- *
- * NOT colour either, not even `color: inherit`. This rule is unlayered, so it beats
- * every Tailwind utility on a heading, and core's widgets use them on purpose: a
- * slide's headline is `text-white` on the element itself, a banner's is white by
- * inheritance. Any colour declared here, `var(--ink)` or `inherit`, turned the
- * headline over a photograph ink-on-dark (theme-lab FINDINGS #58). With none, a
- * heading is the body's ink on the page and whatever a widget says over a photo.
- * (Core's own heading colour lives in the `global.scss` this theme replaces.) */
+/* Weight, family and tracking only: core sizes its own headings with
+ * utilities, and colour is left alone so headings over photographs keep the
+ * colour their widget sets. */
 h1, h2, h3, h4, h5, h6,
 .h1, .h2, .h3, .h4, .h5, .h6 {
   font-family: var(--font-serif);
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
+  line-height: 1.1;
 }
 
 strong, b {
-  font-weight: 600;
+  font-weight: 500;
 }
 
 a {
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
 }
 
-/* --- The rule label -------------------------------------------------------- */
+:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
 
-/* This theme's headline. Not a large display face: a small uppercase label
- * flanked by two hairlines. It is how every shelf and section announces itself,
- * so it is one mixin applied to every widget heading that sits on the page
- * ground. (Headings that sit over a photograph are not in this list.) */
-@mixin rule-label {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  text-align: center;
+/* --- Shared atoms ---------------------------------------------------------- */
+
+@mixin label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  font-size: 1.05rem;
-  font-weight: 300;
-  letter-spacing: 0.03em;
-  line-height: 1.3;
+}
+
+@mixin display($size) {
+  font-family: var(--font-serif);
+  font-size: $size;
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.005em;
+}
+
+.ed-section-title {
+  @include display(clamp(1.9rem, 3.2vw, 2.75rem));
+  text-align: center;
+  margin: 0 0 2.5rem;
+}
+
+/* Buttons. Solid = the primary action. Outline = a secondary, quiet one. */
+.ed-btn {
+  @include label;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  min-height: 3rem;
+  padding: 0 1.9rem;
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+}
+
+.ed-btn__arrow {
+  display: inline-block;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  transition: transform 0.35s var(--ease);
+}
+
+.ed-btn:hover .ed-btn__arrow {
+  transform: translateX(4px);
+}
+
+.ed-btn--solid {
+  background: var(--oxblood);
+  color: #fff;
+}
+
+.ed-btn--solid:hover {
+  background: var(--oxblood-deep);
+  color: #fff;
+}
+
+.ed-btn--outline {
+  border-color: var(--ink);
   color: var(--ink);
-
-  &::before,
-  &::after {
-    content: '';
-    flex: 1 1 0;
-    height: 1px;
-    background: var(--ink-soft);
-  }
+  background: transparent;
 }
 
-.evershop-collection-products__heading,
-.evershop-collection-stack__heading,
-.evershop-recommendation-shelf__heading,
-.evershop-category-mosaic__heading,
-.evershop-faq-block__heading,
-.evershop-featured-blogs__heading,
-.evershop-contact-form__title {
-  @include rule-label;
+.ed-btn--outline:hover {
+  background: var(--ink);
+  color: var(--paper);
 }
 
-.evershop-contact-form__subtitle {
-  margin-top: 1.25rem;
-  text-align: center;
+.ed-link {
+  @include label;
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 4px;
+  transition: background-size 0.35s var(--ease);
 }
 
-/* The rule label is centred, so the line under it is too. */
-.evershop-collection-products__subtext,
-.evershop-collection-stack__subtext {
-  text-align: center;
+.ed-link:hover {
+  background-size: 0 1px;
+  background-position: 100% 100%;
 }
 
-.evershop-featured-blogs__heading {
-  margin-bottom: 1rem;
-}
-
-.evershop-featured-blogs__eyebrow,
-.evershop-featured-blogs__subtext {
-  text-align: center;
-}
-
-/* --- Buttons and fields ---------------------------------------------------- */
-
-/* The shared Button carries its variant only in utility classes. The outline
- * variant is the one with `border-border`, which is a token-contract name and so
- * stable. Its edge goes from hairline to one dark pixel. */
+/* Core's shared Button: square, tracked caps, oxblood when primary. */
 [data-slot='button'] {
-  font-weight: 300;
-  letter-spacing: 0.02em;
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  box-shadow: none;
+}
+
+[data-slot='button'].bg-primary:hover {
+  background: var(--oxblood-deep);
 }
 
 [data-slot='button'].border-border {
   border-color: var(--ink);
-  box-shadow: none;
 }
 
 [data-slot='button'].border-border:hover {
-  background: var(--sage-tint);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+[data-slot='input'],
+[data-slot='input-group'],
+[data-slot='select-trigger'],
+[data-slot='textarea'] {
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+[data-slot='checkbox'] {
+  border-radius: 0;
+}
+
+/* --- Announcement bar (core widget, headerTop) ----------------------------- */
+
+.evershop-announcement-bar {
+  background: var(--night) !important; /* the widget writes inline colours */
+  color: var(--night-text) !important;
+}
+
+.evershop-announcement-bar__content,
+.evershop-announcement-bar__link {
+  @include label;
+  font-size: 0.65rem;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
 }
 
 /* --- Header ---------------------------------------------------------------- */
 
-/* Three areas, one grid. Search sits top left, the wordmark in the middle and
- * the account and cart icons top right; the menu is a widget in `headerBottom`
- * and sits centred underneath. The side areas hang from the top while the
- * wordmark is pushed down, so the icons ride above it. */
+/* One row: wordmark left, menu centre, icons right. The menu is the
+ * `basic_menu` widget placed in headerMiddleCenter; the logo is moved to
+ * headerMiddleLeft by layouts.json. Sticky, with a hairline once it floats. */
 .header {
-  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: saturate(1.2) blur(10px);
+  -webkit-backdrop-filter: saturate(1.2) blur(10px);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .header__middle {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 1rem;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
+  gap: 1.5rem;
+  min-height: var(--header-h);
+  padding-top: 0;
+  padding-bottom: 0;
 }
 
 .header__middle__left {
   grid-column: 1;
   justify-self: start;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .header__middle__center {
   grid-column: 2;
   justify-self: center;
-  padding-top: 0;
 }
 
 .header__middle__right {
   grid-column: 3;
   justify-self: end;
+  gap: 0.35rem;
+}
+
+.header__bottom:empty {
+  display: none;
 }
 
 .daylight-logo {
   font-family: var(--font-serif);
-  font-size: 2rem;
+  font-size: clamp(1.1rem, 1.6vw, 1.6rem);
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--ink);
   text-decoration: none;
-  line-height: 1.1;
+  line-height: 1.2;
+  /* A long store name must never push the icons off the row. */
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
-/* The icons are plain marks on the ground: no hover tile, no radius. */
 .search__icon,
 .customer-icon a,
 .mini-cart-icon {
   border-radius: 0;
   color: var(--ink);
+  background: transparent;
 }
 
 .search__icon:hover,
 .customer-icon a:hover,
 .mini-cart-icon:hover {
   background: transparent;
-  color: var(--sage-deep);
+  color: var(--oxblood);
 }
 
-.header__bottom {
-  display: flex;
-  justify-content: center;
-  padding: 0.5rem 0 3rem;
+.header svg {
+  stroke-width: 1.4;
 }
 
-/* The menu: small caps, wide tracking, current page in sage. */
+/* Menu: tracked caps, an underline that draws in from the left. */
 .evershop-basic-menu__items {
-  gap: 0;
+  gap: 0.25rem;
 }
 
 .evershop-basic-menu__link,
 .evershop-basic-menu [data-slot='navigation-menu-trigger'] {
-  padding: 0.6rem 1.7rem;
+  position: relative;
+  padding: 0.6rem 1.1rem;
   border-radius: 0;
-  font-size: 0.82rem;
-  font-weight: 400;
-  letter-spacing: 0.1em;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
   background: transparent;
   text-decoration: none;
+}
+
+.evershop-basic-menu__link::after {
+  content: '';
+  position: absolute;
+  left: 1.1rem;
+  right: 1.1rem;
+  bottom: 0.35rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+
+.evershop-basic-menu__link:hover::after,
+.evershop-basic-menu__link[data-active='true']::after {
+  transform: scaleX(1);
 }
 
 .evershop-basic-menu__link:hover,
 .evershop-basic-menu__link:focus,
+.evershop-basic-menu__link[data-active='true'],
 .evershop-basic-menu [data-slot='navigation-menu-trigger']:hover,
 .evershop-basic-menu [data-slot='navigation-menu-trigger']:focus {
   background: transparent;
-  color: var(--sage-deep);
+  color: var(--ink);
   text-decoration: none;
 }
 
-.evershop-basic-menu__link[data-active='true'] {
-  color: var(--sage);
-  font-weight: 400;
-  background: transparent;
+[data-slot='navigation-menu-content'],
+[data-slot='navigation-menu-viewport'] {
+  border-radius: 0;
+  border-color: var(--hairline);
+  box-shadow: none;
+  background: var(--paper);
 }
 
-/* --- Buttons in widgets ---------------------------------------------------- */
+.evershop-basic-menu__toggle {
+  border-radius: 0;
+  color: var(--ink);
+}
 
-/* The contact form's submit is the shared Button, which this theme lightens to 300; every other filled
- * call to action is medium weight. White on sage needs the weight. */
-.evershop-contact-form [data-slot='button'].bg-primary {
+.evershop-basic-menu__mobile-panel {
+  border: 1px solid var(--hairline);
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--paper);
+  padding: 0.5rem 0;
+}
+
+.evershop-basic-menu__mobile-link,
+.evershop-basic-menu__mobile-sub-link {
+  @include label;
+  padding: 0.95rem 1.25rem;
+  border-radius: 0;
+}
+
+.evershop-basic-menu__mobile-link:hover,
+.evershop-basic-menu__mobile-sub-link:hover {
+  background: var(--paper-2);
+}
+
+/* --- Editorial hero (extension widget) ------------------------------------- */
+
+.ed-hero {
+  position: relative;
+  /* full bleed out of whatever column the content area sets */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  background: var(--paper-2);
+  overflow: hidden;
+}
+
+.ed-hero__stage {
+  position: relative;
+  height: clamp(540px, calc(100svh - var(--header-h) - 2.2rem), 860px);
+}
+
+.ed-hero__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s var(--ease), visibility 0s linear 1s;
+}
+
+.ed-hero__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1s var(--ease), visibility 0s;
+  z-index: 1;
+}
+
+.ed-hero__media,
+.ed-hero__media > a,
+.ed-hero__picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.ed-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% center;
+  transform: scale(1.06);
+  transition: transform 7s linear;
+}
+
+.ed-hero__slide.is-active .ed-hero__img {
+  transform: scale(1);
+}
+
+.ed-hero__img--empty {
+  background: var(--stone);
+}
+
+/* An ivory wash from the left so the copy reads on any photograph. */
+.ed-hero__wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(247, 243, 236, 0.94) 0%,
+    rgba(247, 243, 236, 0.72) 30%,
+    rgba(247, 243, 236, 0) 58%
+  );
+}
+
+.ed-hero__slide.is-dark .ed-hero__wash {
+  background: linear-gradient(
+    90deg,
+    rgba(29, 26, 22, 0.72) 0%,
+    rgba(29, 26, 22, 0.42) 32%,
+    rgba(29, 26, 22, 0) 60%
+  );
+}
+
+.ed-hero__copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.ed-hero__copy-inner {
+  max-width: 31rem;
+  pointer-events: auto;
+}
+
+.ed-hero__copy-inner > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+
+.ed-hero__slide.is-active .ed-hero__copy-inner > * {
+  opacity: 1;
+  transform: none;
+}
+
+.ed-hero__slide.is-active .ed-hero__copy-inner > :nth-child(2) { transition-delay: 0.12s; }
+.ed-hero__slide.is-active .ed-hero__copy-inner > :nth-child(3) { transition-delay: 0.24s; }
+.ed-hero__slide.is-active .ed-hero__copy-inner > :nth-child(4) { transition-delay: 0.36s; }
+
+.ed-hero__eyebrow {
+  @include label;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 1.6rem;
+  color: var(--ink);
+}
+
+.ed-hero__eyebrow::before {
+  content: '';
+  width: 2.25rem;
+  height: 1px;
+  background: var(--gold);
+}
+
+.ed-hero__headline {
+  @include display(clamp(2.6rem, 5.6vw, 5.25rem));
+  margin: 0;
+  color: var(--ink);
+  text-transform: uppercase;
+  line-height: 0.98;
+  white-space: pre-line;
+}
+
+.ed-hero__sub {
+  margin: 1.6rem 0 0;
+  max-width: 22rem;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.ed-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.75rem;
+  margin-top: 2.4rem;
+}
+
+.ed-hero__slide.is-dark .ed-hero__eyebrow,
+.ed-hero__slide.is-dark .ed-hero__headline,
+.ed-hero__slide.is-dark .ed-hero__sub,
+.ed-hero__slide.is-dark .ed-link {
+  color: var(--paper);
+}
+
+/* Slide index: 01 02 03, each with a rule that fills while it is shown. */
+.ed-hero__index {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2.25rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ed-hero__dots {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: auto;
+}
+
+.ed-hero__dot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
   font-weight: 500;
+  letter-spacing: 0.16em;
+  transition: color 0.3s var(--ease);
 }
 
-/* --- Hero ------------------------------------------------------------------ */
-
-/* The slideshow is a frame, a little wider than the page column. It breaks out
- * from the column's centre rather than from the viewport edge, so it stays
- * centred whatever the column does, and `min()` keeps it inside the gutters on
- * narrow screens. */
-.evershop-slideshow.slideshow-widget {
-  width: min(var(--hero-width), 100vw - 2 * var(--page-gutter));
-  max-width: none;
-  margin-left: 50%;
-  transform: translateX(-50%);
+.ed-hero__dot.is-active,
+.ed-hero__dot:hover {
+  color: var(--ink);
 }
 
-/* Small round indicators: the current one solid. The widget's own rules for
- * these carry no `!important`, but they load AFTER this file (a <style> in the
- * body), so the selector is made one class heavier to win regardless of order. */
-.evershop-slideshow.slideshow-widget .slick-dots li .pb-dot {
-  width: 0.55rem;
-  height: 0.55rem;
-  margin: 0 0.3rem;
-  background: rgba(46, 48, 47, 0.3);
-  transform: none;
+.ed-hero__bar {
+  position: relative;
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  background: rgba(29, 26, 22, 0.18);
+  overflow: hidden;
 }
 
-.evershop-slideshow.slideshow-widget .slick-dots li.slick-active .pb-dot {
+.ed-hero__fill {
+  position: absolute;
+  inset: 0;
   background: var(--ink);
-  transform: none;
+  transform: scaleX(0);
+  transform-origin: left;
 }
 
-/* --- Shelves --------------------------------------------------------------- */
+.ed-hero__dot.is-active .ed-hero__fill {
+  transform: scaleX(1);
+}
 
-/* The collection widget puts its heading and its "view all" link in one flex
- * row, above the grid. This theme wants the heading centred between its rules
- * and the link below the grid as a small outlined button. `display: contents`
- * on the row dissolves it, so the heading and the link become siblings of the
- * grid in the widget's own column and `order` can place them. */
+.ed-hero__dot.is-active .ed-hero__fill.is-running {
+  animation: ed-hero-fill var(--ed-hero-speed, 7000ms) linear forwards;
+}
+
+.ed-hero.is-paused .ed-hero__fill.is-running {
+  animation-play-state: paused;
+}
+
+@keyframes ed-hero-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* --- Product tabs (extension widget) --------------------------------------- */
+
+.ed-tabs {
+  padding: clamp(4rem, 8vw, 6.5rem) 0 0;
+}
+
+.ed-tabs__list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.75rem;
+  margin: 0 0 3rem;
+}
+
+.ed-tabs__tab {
+  position: relative;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: color 0.3s var(--ease);
+}
+
+.ed-tabs__tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transition: transform 0.4s var(--ease);
+}
+
+.ed-tabs__tab:hover {
+  color: var(--ink);
+}
+
+.ed-tabs__tab.is-active {
+  color: var(--ink);
+  font-style: italic;
+}
+
+.ed-tabs__tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.ed-tabs__sub {
+  max-width: 36rem;
+  margin: -1.5rem auto 2.5rem;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.ed-tabs__panel:not([hidden]) {
+  animation: ed-fade 0.6s var(--ease);
+}
+
+.ed-tabs__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 3.5rem;
+}
+
+@keyframes ed-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --- Editorial tiles (extension widget) ------------------------------------ */
+
+.ed-tiles {
+  display: grid;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: clamp(4.5rem, 9vw, 7.5rem);
+  gap: 3px;
+}
+
+.ed-tiles--gap-md { gap: 10px; }
+.ed-tiles--gap-lg { gap: 20px; }
+.ed-tiles--1 { grid-template-columns: 1fr; }
+.ed-tiles--2 { grid-template-columns: repeat(2, 1fr); }
+.ed-tiles--3 { grid-template-columns: repeat(3, 1fr); }
+.ed-tiles--4 { grid-template-columns: repeat(4, 1fr); }
+
+.ed-tile {
+  position: relative;
+  display: block;
+  height: clamp(360px, 46vw, var(--ed-tile-h, 560px));
+  overflow: hidden;
+  background: var(--stone);
+  color: var(--paper);
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.ed-tile__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.4s var(--ease);
+  z-index: -2;
+}
+
+.ed-tile__img--empty {
+  display: block;
+  background: var(--stone);
+}
+
+.ed-tile:hover .ed-tile__img {
+  transform: scale(1.045);
+}
+
+.ed-tile__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* Captions sit at the foot of the panel, where a garment photograph has
+   * the least detail; the shade rises only as far as the caption needs. */
+  background: linear-gradient(
+    0deg,
+    rgba(29, 26, 22, 0.78) 0%,
+    rgba(29, 26, 22, 0.45) 28%,
+    rgba(29, 26, 22, 0) 55%
+  );
+  transition: opacity 0.6s var(--ease);
+}
+
+.ed-tile.is-dark {
+  color: var(--ink);
+}
+
+.ed-tile.is-dark .ed-tile__shade {
+  background: linear-gradient(
+    0deg,
+    rgba(247, 243, 236, 0.92) 0%,
+    rgba(247, 243, 236, 0.6) 30%,
+    rgba(247, 243, 236, 0) 56%
+  );
+}
+
+.ed-tile__caption {
+  position: absolute;
+  top: clamp(1.5rem, 3vw, 2.5rem);
+  left: clamp(1.5rem, 3vw, 2.5rem);
+  right: clamp(1.5rem, 3vw, 2.5rem);
+  bottom: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.ed-tile__eyebrow {
+  @include label;
+  font-size: 0.62rem;
+  opacity: 0.85;
+  margin-bottom: 0.9rem;
+}
+
+.ed-tile__heading {
+  max-width: 14ch;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.4vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.ed-tile__rule {
+  display: none;
+  width: 2rem;
+  height: 1px;
+  margin: 1.25rem 0;
+  background: currentColor;
+  opacity: 0.7;
+  transition: width 0.6s var(--ease);
+}
+
+.ed-tile__body {
+  margin-top: 0.6rem;
+}
+
+.ed-tile__body {
+  max-width: 26ch;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  opacity: 0.92;
+}
+
+.ed-tile__cta {
+  @include label;
+  margin-top: 1.1rem;
+  padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+}
+
+/* --- Core widgets on the page ---------------------------------------------- */
+
+/* Every core widget heading shares these hooks. */
+.evershop-widget__eyebrow {
+  @include label;
+  color: var(--ink-soft) !important;
+}
+
+.evershop-widget__heading {
+  @include display(clamp(1.9rem, 3.2vw, 2.75rem));
+  letter-spacing: 0;
+}
+
+.evershop-widget__subtext {
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* Brand story: generous, with the photograph on sand. */
+.evershop-brand-story {
+  padding-top: clamp(4.5rem, 9vw, 7.5rem) !important;
+  padding-bottom: 0 !important;
+  gap: clamp(2rem, 6vw, 6rem) !important;
+  align-items: center;
+}
+
+.evershop-brand-story__image-panel {
+  background: var(--paper-2);
+}
+
+.evershop-brand-story__image {
+  max-height: 680px !important;
+  height: 100%;
+}
+
+.evershop-brand-story__copy {
+  max-width: 30rem;
+  gap: 1.4rem !important;
+}
+
+.evershop-brand-story__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.evershop-brand-story__eyebrow::before {
+  content: '';
+  width: 2.25rem;
+  height: 1px;
+  background: var(--gold);
+}
+
+.evershop-brand-story__heading {
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem) !important;
+  line-height: 1.05 !important;
+}
+
+.evershop-brand-story__cta {
+  @include label;
+  align-self: flex-start;
+  margin-top: 0.75rem;
+  text-decoration: none !important;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 4px;
+}
+
+/* Collection products shelf (core): centred serif title, link under the grid. */
 .evershop-collection-products {
   display: flex;
   flex-direction: column;
-  padding: 4.5rem 0 0;
+  padding: clamp(4rem, 8vw, 6.5rem) 0 0;
 }
 
 .evershop-collection-products__row-header {
   display: contents;
 }
 
-/* THE GAP BELONGS TO WHAT FOLLOWS. A sub-text is read with its heading, so it sits close under it, and the big gap is
- * between the heading block and the products. It used to be the heading's bottom margin, which put it between the heading
- * and the sub-text: the sub-text read as the first line of the products (the gallery audit now measures this). Owned by
- * the products, the gap is there with a sub-text and without one. */
 .evershop-collection-products__heading {
   order: 1;
-  margin: 0;
-}
-
-.evershop-collection-products__subheading-wrapper {
-  order: 2;
-  margin: 1rem 0 0;
+  text-align: center;
+  margin-bottom: 2.5rem;
 }
 
 .evershop-collection-products__items {
-  order: 3;
-  margin-top: 3rem;
+  order: 2;
 }
 
-.evershop-collection-products__view-all,
-.evershop-collection-stack__view-all {
-  order: 4;
+.evershop-collection-stack__view-all,
+.evershop-collection-products a[class*='view-all'] {
+  @include label;
+  order: 3;
   align-self: center;
-  margin-top: 3.25rem;
-  padding: 0.55rem 2.4rem;
-  border: 1px solid var(--ink-soft);
+  margin-top: 3rem;
+  padding: 0.95rem 1.9rem;
+  border: 1px solid var(--ink);
+  text-decoration: none !important;
   color: var(--ink);
-  font-size: 0.95rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
+}
+
+.evershop-collection-stack__view-all:hover,
+.evershop-collection-products a[class*='view-all']:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Featured journal posts. */
+.evershop-featured-blogs {
+  padding-top: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+.evershop-featured-blogs__heading {
+  text-align: center;
+}
+
+.evershop-featured-blogs__subtext {
+  text-align: center;
+  margin: 0.5rem auto 2.75rem;
+}
+
+.blog-post-card img {
+  border-radius: 0 !important;
+  transition: transform 1.2s var(--ease);
+}
+
+.blog-post-card > a:first-child {
+  display: block;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+
+.blog-post-card:hover img {
+  transform: scale(1.04);
+}
+
+.blog-post-card h2 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-top: 1.1rem;
+}
+
+.blog-post-card h2 a {
   text-decoration: none;
 }
 
-.evershop-collection-products__view-all:hover,
-.evershop-collection-stack__view-all:hover {
-  background: var(--sage-tint);
-  opacity: 1;
+/* Contact form. */
+.evershop-contact-form__title {
+  @include display(clamp(1.9rem, 3.2vw, 2.6rem));
 }
 
-/* The stack is several of those shelves one under another. Its row has the same parts in the same flex row
- * (heading, "view all"), so it gets the same treatment: the row header dissolves, the heading is centred
- * between its rules, and the link sits below the grid. Without it the rule label collapses to the width of
- * its text and the title is pushed off-centre by the empty rule. */
-.evershop-collection-stack__row {
-  display: flex;
-  flex-direction: column;
+.evershop-contact-form__subtitle {
+  color: var(--ink-soft);
 }
 
-.evershop-collection-stack__row-header {
-  display: contents;
-}
-
-.evershop-collection-stack__heading {
-  order: 1;
-  margin: 0;
-}
-
-.evershop-collection-stack__subtext {
-  order: 2;
-  /* A little more under it than over it: the stack's own gap to the grid (1.5rem) is small, and without the extra the
-   * line would sit midway between the heading and the products. With no sub-text the gap is still exactly 1.5rem. */
-  margin: 0.75rem 0 0.5rem;
-}
-
-.evershop-collection-stack .product__grid {
-  order: 3;
-  margin-top: 1.5rem;
-}
-
-.evershop-collection-stack__divider {
-  order: 5;
-}
-
-/* --- Product card ---------------------------------------------------------- */
+/* --- Product grid and card ------------------------------------------------- */
 
 .product__grid {
-  column-gap: 1.25rem;
-  row-gap: 3.25rem;
+  column-gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  row-gap: clamp(2.25rem, 4vw, 3.5rem);
 }
 
-/* The frame is this theme's, not the store's: core derives the image box from
- * the Catalog setting, which a merchant can change, so the 3:4 well is drawn on
- * the wrapper and the photograph fills it. The ratio is NOT set on the <img>:
- * core's <Image> already writes `aspect-ratio` from the width and height it is
- * given, and spreads style props after its own. */
 .product__list__image {
   position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  background: var(--panel);
+  background: var(--paper-2);
 }
 
 .product__list__image img {
@@ -420,241 +991,230 @@ a {
   height: 100% !important;
   object-fit: cover;
   object-position: center;
-  transform: none;
+  transition: transform 1.2s var(--ease);
 }
 
 .product__list__item__inner:hover .product__list__image img {
-  transform: none;
+  transform: scale(1.04);
 }
 
 .product__list__link {
-  text-decoration: none;
+  display: block;
   color: inherit;
+  text-decoration: none;
 }
 
 .product__list__info {
-  margin-top: 1.1rem;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 1rem;
+  text-align: left;
 }
 
 .product__list__name {
-  font-size: 1rem;
-  font-weight: 300;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 400;
   line-height: 1.4;
+  letter-spacing: 0.01em;
   color: var(--ink);
 }
 
 .product__list__price {
   display: flex;
-  justify-content: center;
-  align-items: baseline;
   gap: 0.6rem;
-  margin-top: 0.15rem;
   color: var(--ink-soft);
-  font-size: 1rem;
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
 }
 
-/* Core hides the card's Add to Cart until hover; this theme shows it, as a full
- * width outline under every card. */
 .product__list__actions {
   visibility: visible;
   transform: none;
-  padding: 1rem 0 0;
+  padding: 0.85rem 0 0;
 }
 
 .product__list__actions [data-slot='button'] {
   width: 100%;
-  height: 2.6rem;
-  font-size: 0.95rem;
+  height: 2.75rem;
 }
 
-/* A flag: a square tab at the top left of the photograph. Only "Sold out": there is no sale price to flag. */
 .daylight-card__flag {
+  @include label;
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 0.75rem;
+  left: 0.75rem;
   z-index: 1;
-  padding: 0.1rem 0.75rem;
+  padding: 0.35rem 0.6rem;
   background: var(--paper);
-  color: var(--ink-soft);
-  font-size: 0.82rem;
-  font-weight: 300;
-  letter-spacing: 0.03em;
-  line-height: 1.6;
+  color: var(--ink);
+  font-size: 0.6rem;
 }
 
 /* --- Footer ---------------------------------------------------------------- */
 
 .footer {
-  margin-top: 6rem;
-  padding: 0;
+  margin-top: clamp(5rem, 10vw, 8rem);
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0 0;
   border-top: 0;
-  background: var(--sage-tint);
-  color: var(--ink);
+  background: var(--night);
+  color: var(--night-text);
 }
 
-/* The wordmark, and a hairline that runs out to the edge of the column. */
 .daylight-footer-brand {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  padding-top: 4.75rem;
-  padding-bottom: 2.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 22rem);
+  align-items: end;
+  gap: 2rem;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
 .daylight-footer-brand__name {
-  font-size: 2.3rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  font-weight: 500;
+  letter-spacing: 0.2em;
   line-height: 1;
-  color: var(--ink);
+  text-transform: uppercase;
+  color: var(--night-text);
   text-decoration: none;
 }
 
+.daylight-footer-brand__tagline {
+  justify-self: end;
+  max-width: 22rem;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: #9c9183;
+  text-align: right;
+}
+
 .daylight-footer-brand__rule {
-  flex: 1 1 0;
+  grid-column: 1 / -1;
   height: 1px;
-  margin-top: 1.1rem;
-  background: var(--ink-soft);
+  background: rgba(236, 228, 214, 0.16);
 }
 
 .footer__middle {
-  align-items: flex-start;
-  padding-bottom: 4rem;
-  font-size: 1rem;
-  letter-spacing: 0.05em;
+  display: grid !important;
+  grid-template-columns: 2fr 1fr;
+  gap: 2.5rem;
+}
+
+/* the footer menu widget wraps itself in a second .page-width; flatten it */
+.footer__middle .page-width {
+  padding-left: 0;
+  padding-right: 0;
+  max-width: none;
 }
 
 .evershop-footer-menu {
-  padding: 0;
-  column-gap: 4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 2.5rem;
 }
 
 .evershop-footer-menu__title {
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  color: var(--ink-soft);
-  opacity: 1;
+  @include label;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
 }
 
 .evershop-footer-menu__links {
   display: flex;
   flex-direction: column;
-  gap: 0;
-}
-
-/* Core spaces the list with `space-y-2.5`, a margin on each item. */
-.evershop-footer-menu__item {
-  margin: 0;
+  gap: 0.7rem;
 }
 
 .evershop-footer-menu__link {
-  font-size: 1rem;
-  letter-spacing: 0.05em;
-  opacity: 1;
+  color: var(--night-text);
+  font-size: 0.92rem;
   text-decoration: none;
+  opacity: 0.85;
+  transition: opacity 0.3s var(--ease);
 }
 
 .evershop-footer-menu__link:hover {
-  color: var(--sage-deep);
+  opacity: 1;
   text-decoration: underline;
 }
 
 .daylight-footer-contact {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.7rem;
   font-style: normal;
-  letter-spacing: 0.05em;
-  padding-top: 1.75rem;
+  font-size: 0.92rem;
+  color: var(--night-text);
+}
+
+.daylight-footer-contact::before {
+  content: 'Visit & write';
+  @include label;
+  color: var(--gold);
+  margin-bottom: 0.55rem;
 }
 
 .daylight-footer-contact a {
   color: inherit;
   text-decoration: none;
+  opacity: 0.85;
 }
 
 .daylight-footer-contact a:hover {
-  color: var(--sage-deep);
+  opacity: 1;
   text-decoration: underline;
 }
 
-/* Core draws the payment marks here whatever the store accepts; this theme does
- * not. The copyright goes on its own white strip under the band. */
 .footer__bottom {
-  margin-top: 0;
-  padding: 1.4rem 0;
-  border-top: 0;
-  background: var(--paper);
-}
-
-.footer__bottom .card-icons {
-  display: none;
-}
-
-/* Core lays this out as two columns, marks on the left and the copyright on the
- * right. With the marks gone the copyright would sit in the right-hand column,
- * so the row becomes a single, centred one. */
-.footer__bottom > .page-width {
-  display: block;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(236, 228, 214, 0.16);
 }
 
 .footer__bottom .copyright {
-  text-align: center;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  color: var(--ink-soft);
+  @include label;
+  font-size: 0.62rem;
+  color: #9c9183;
 }
 
-/* --- Page titles ----------------------------------------------------------- */
+.footer__bottom .copyright a {
+  color: inherit;
+}
 
-/* A page title is light and modest, not a display face. Core sets the category
- * and product titles with utilities (`text-3xl font-semibold`, `capitalize`),
- * so size is set HERE, on the two classes this theme owns for them. */
+/* --- Category, search, listing --------------------------------------------- */
+
 .category__name,
 .product__single__name {
-  font-size: 1.65rem;
-  font-weight: 300;
-  line-height: 1.25;
+  font-family: var(--font-serif);
+  font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
 }
 
+.category__name {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1.05;
+}
+
 .category__description {
-  font-size: 1rem;
+  color: var(--ink-soft);
+  max-width: 40rem;
+}
+
+[data-slot='breadcrumb-list'] {
+  @include label;
+  font-size: 0.62rem;
   color: var(--ink-soft);
 }
 
-/* --- Breadcrumb ------------------------------------------------------------ */
-
-[data-slot='breadcrumb-list'] {
-  font-size: 0.85rem;
-  letter-spacing: 0.02em;
-}
-
-/* --- Fields ---------------------------------------------------------------- */
-
-/* The shared inputs take their one dark pixel from the `--input` token; what is
- * left is the shadow they carry. The radius already follows the token. */
-[data-slot='input'],
-[data-slot='input-group'],
-[data-slot='select-trigger'],
-[data-slot='textarea'] {
-  box-shadow: none;
-}
-
-[data-slot='checkbox'] {
-  border-radius: 0;
-}
-
-/* --- Filters, sort and pages ----------------------------------------------- */
-
-.product__filters__header h3 {
-  font-size: 0.8rem;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.product__filters__header h3,
+.filter__title {
+  @include label;
 }
 
 .filter__section {
@@ -662,28 +1222,21 @@ a {
   border-top: 1px solid var(--hairline);
 }
 
-.filter__title {
-  font-size: 0.9rem;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+[data-slot='slider-track'] {
+  height: 1px;
+  border-radius: 0;
 }
 
-/* The price slider: a hairline track, a sage range, square handles. */
-[data-slot='slider-track'] {
-  height: 2px;
-  border-radius: 0;
+[data-slot='slider-range'] {
+  background: var(--ink);
 }
 
 [data-slot='slider-thumb'] {
-  width: 0.8rem;
-  height: 0.8rem;
+  width: 0.75rem;
+  height: 0.75rem;
   border-radius: 0;
+  border-color: var(--ink);
   box-shadow: none;
-}
-
-.sort-select [data-slot='select-trigger'] {
-  border-color: var(--ink-soft);
 }
 
 [data-slot='pagination-link'] {
@@ -697,14 +1250,19 @@ a {
 
 /* --- Product page ---------------------------------------------------------- */
 
+.product__single__name {
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  line-height: 1.08;
+}
+
 .product__single__price > span:first-child {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 400;
+  letter-spacing: 0.02em;
   color: var(--ink);
 }
 
 .product__single__price > span + span {
-  font-size: 1rem;
   color: var(--ink-soft);
 }
 
@@ -713,61 +1271,48 @@ a {
 }
 
 .product__single__attributes dt {
-  font-weight: 400;
+  @include label;
+  font-size: 0.62rem;
 }
 
-/* Size and other variant choices: square, one dark pixel, and the chosen one
- * filled with the quiet tint. */
 .variant-option-list [data-slot='button'] {
-  min-width: 2.8rem;
-  height: 2.5rem;
-  border-color: var(--ink-soft);
-  border-radius: 0;
-  font-weight: 300;
+  min-width: 3rem;
+  border-color: var(--hairline);
+  background: transparent;
+  color: var(--ink);
 }
 
-.variant-option-list .selected [data-slot='button'],
+.variant-option-list [data-slot='button']:hover {
+  border-color: var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
 .variant-option-list [aria-pressed='true'] {
   border-color: var(--ink);
-  background: var(--sage-tint);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 #productForm [data-slot='button'] {
-  height: 2.8rem;
+  width: 100%;
+  height: 3.25rem;
 }
 
-/* The gallery is a pale panel like the cards, and square. Core draws it with
- * `--muted` and hard-coded radii, so the selector is a few classes heavier than
- * core's to win whichever stylesheet loads last. */
 .product-media-container .main-image-container {
-  border-radius: 0;
+  background: var(--paper-2);
 }
 
-.product-media-container .main-image-container .slick-slide .product-image {
-  background-color: var(--panel);
-}
-
-.product-media-container .slick-dots.slick-thumb li,
 .product-media-container .slick-dots.slick-thumb li .thumbnail-wrapper {
   border-radius: 0;
 }
 
-/* The description: a quiet label, then the text, in the left column. */
-.product__single__description > h3 {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--hairline);
-  font-size: 0.9rem;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
+.product__single__description > h3,
 .product__single__description .prose h3 {
-  font-size: 1.1rem;
-  font-weight: 400;
+  @include label;
+  margin-bottom: 1rem;
 }
 
-/* Returns and Shipping: rows between hairlines, a plus that becomes a minus. */
 .daylight-policies {
   margin-top: 2rem;
   border-top: 1px solid var(--hairline);
@@ -778,16 +1323,13 @@ a {
 }
 
 .daylight-policy__title {
+  @include label;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: 1.05rem 0;
-  list-style: none;
+  align-items: center;
+  padding: 1.15rem 0;
   cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  list-style: none;
 }
 
 .daylight-policy__title::-webkit-details-marker {
@@ -796,190 +1338,249 @@ a {
 
 .daylight-policy__title::after {
   content: '+';
-  font-size: 1.3rem;
+  font-size: 1rem;
   font-weight: 300;
-  line-height: 1;
+  letter-spacing: 0;
+  transition: transform 0.3s var(--ease);
 }
 
 .daylight-policy[open] > .daylight-policy__title::after {
-  content: '\2013';
+  transform: rotate(45deg);
 }
 
 .daylight-policy__body {
   padding: 0 0 1.25rem;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   line-height: 1.7;
   color: var(--ink-soft);
+  white-space: pre-line;
 }
 
-/* --- Rich text ------------------------------------------------------------- */
+/* --- Long-form: CMS pages, journal ------------------------------------------ */
 
-/* The Typography plugin sets its own grey scale in `.prose`, which ignores the
- * tokens. Pointing its variables at them keeps rich text in the same ink. */
 .prose {
-  --tw-prose-body: var(--foreground);
-  --tw-prose-headings: var(--foreground);
-  --tw-prose-lead: var(--muted-foreground);
-  --tw-prose-links: var(--sage-deep);
-  --tw-prose-bold: var(--foreground);
-  --tw-prose-counters: var(--muted-foreground);
-  --tw-prose-bullets: var(--muted-foreground);
-  --tw-prose-hr: var(--border);
-  --tw-prose-quotes: var(--foreground);
-  --tw-prose-quote-borders: var(--border);
-  --tw-prose-captions: var(--muted-foreground);
-  --tw-prose-kbd: var(--foreground);
-  --tw-prose-code: var(--foreground);
-  --tw-prose-pre-code: var(--foreground);
-  --tw-prose-pre-bg: var(--muted);
-  --tw-prose-th-borders: var(--border);
-  --tw-prose-td-borders: var(--border);
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-links: var(--ink);
+  --tw-prose-bullets: var(--gold);
+  --tw-prose-hr: var(--hairline);
+  --tw-prose-quotes: var(--ink);
+  font-size: 1.02rem;
+  line-height: 1.8;
 }
 
-/* --- The journal ----------------------------------------------------------- */
-
-/* The page title of the blog home (`pages/blogHome/BlogHomeHeader.tsx`) is this
- * theme's rule label, like the shelves. */
-.daylight-page-label {
-  @include rule-label;
-  margin: 0 0 3.5rem;
+.prose h2,
+.prose h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
 }
 
-.blog-post-card h2 {
-  font-size: 1.3rem;
-  font-weight: 300;
-  line-height: 1.35;
-  letter-spacing: 0;
-}
-
-/* The picture link is the card's first child. Core draws it with a radius and a
- * border from utilities; here it is a plain pale frame. */
-.blog-post-card > a:first-child {
-  border: 0;
-  border-radius: 0;
-  background: var(--panel);
-}
-
-.blog-post-card > a:last-child {
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-}
-
-/* --- Pages ----------------------------------------------------------------- */
-
-/* A CMS page is titled with the rule label, and its first paragraph is the
- * lead: larger, like the reference's "Behind the brand". Left-aligned, because
- * the same template carries the long policy pages (shipping, returns, sizing). */
+.daylight-page-label,
 .cms__page__heading {
-  @include rule-label;
-  margin-bottom: 3.5rem;
+  @include display(clamp(2.4rem, 5vw, 4rem));
+  text-align: center;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 clamp(2rem, 4vw, 3rem);
 }
 
-.cms-page .prose > p:first-child {
-  font-size: 1.35rem;
-  line-height: 1.55;
+/* --- Account ----------------------------------------------------------------- */
+
+.account__login__form,
+.account__register__form,
+.account__details,
+.account__orders {
+  background: transparent;
+  border: 1px solid var(--hairline);
+  padding: clamp(1.5rem, 4vw, 2.75rem);
 }
 
-.cms-page .prose h3 {
-  margin-top: 2.5rem;
-  font-size: 0.95rem;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-/* --- Phones ---------------------------------------------------------------- */
-
-/* The menu is a "main" menu, so below 768px it collapses behind a hamburger and
- * opens as a panel. The panel is square and hairline-edged like everything else,
- * with the same small caps as the desktop menu. */
-.evershop-basic-menu__toggle {
-  border-radius: 0;
+.account__login__form h1,
+.account__register__form h1,
+.account__details h1,
+.account__details h2,
+.account__orders h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
   color: var(--ink);
 }
 
-.evershop-basic-menu__mobile-panel {
-  /* Core hangs the panel from the toggle's left edge and moves it back inside the
-   * viewport if that runs off the screen (theme-lab FINDINGS #53). Here the toggle
-   * is centred under the wordmark, so the panel is centred on it too: a design
-   * choice, not a fix. */
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 0.35rem 0;
-  border: 1px solid var(--hairline);
-  border-radius: 0;
-  box-shadow: none;
-}
+/* --- Tablet ------------------------------------------------------------------ */
 
-.evershop-basic-menu__mobile-link,
-.evershop-basic-menu__mobile-sub-link {
-  padding: 0.8rem 1rem;
-  border-radius: 0;
-  font-size: 0.82rem;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.evershop-basic-menu__mobile-link:hover,
-.evershop-basic-menu__mobile-sub-link:hover {
-  background: var(--sage-tint);
-}
-
-@media (max-width: 767px) {
-  body {
-    overflow-x: hidden;
+@media (max-width: 1023px) {
+  .ed-tiles--4 {
+    grid-template-columns: repeat(2, 1fr);
   }
 
+  .evershop-basic-menu__link,
+  .evershop-basic-menu [data-slot='navigation-menu-trigger'] {
+    padding: 0.6rem 0.7rem;
+    letter-spacing: 0.16em;
+  }
+
+  .evershop-basic-menu__link::after {
+    left: 0.7rem;
+    right: 0.7rem;
+  }
+}
+
+/* --- Phone ------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  :root {
+    --header-h: 60px;
+  }
+
+.evershop-announcement-bar__content,
+  .evershop-announcement-bar__link {
+    letter-spacing: 0.12em;
+    font-size: 0.6rem;
+  }
+
+  /* hamburger | wordmark | icons */
   .header__middle {
+    grid-template-columns: auto 1fr auto;
     gap: 0.5rem;
   }
 
+  .header__middle__left {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+  }
+
   .header__middle__center {
-    padding-top: 0.25rem;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
   }
 
   .daylight-logo {
-    font-size: 1.35rem;
-    white-space: nowrap;
+    font-size: 1.05rem;
+    letter-spacing: 0.2em;
   }
 
-  .header__bottom {
-    padding: 0.25rem 0 1.25rem;
+  .evershop-basic-menu__mobile-panel {
+    left: 0;
+    right: auto;
+    min-width: min(20rem, calc(100vw - 2rem));
   }
 
-  .evershop-collection-products {
-    padding-top: 3rem;
+  /* Hero: photograph on top, copy on the paper below. */
+  .ed-hero__stage {
+    height: auto;
+    display: grid;
   }
 
-  /* Two across, as a fashion store shows them on a phone: one tall photograph
-   * per screen would be three screens of three dresses. */
+  .ed-hero__slide {
+    position: relative;
+    grid-area: 1 / 1;
+  }
+
+  .ed-hero__media {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .ed-hero__img {
+    object-position: center;
+  }
+
+  .ed-hero__wash {
+    display: none;
+  }
+
+  .ed-hero__copy {
+    position: relative;
+    inset: auto;
+    display: block;
+    padding-top: 2rem;
+    padding-bottom: 4.75rem;
+    background: var(--paper);
+  }
+
+  .ed-hero__slide.is-dark .ed-hero__eyebrow,
+  .ed-hero__slide.is-dark .ed-hero__headline,
+  .ed-hero__slide.is-dark .ed-hero__sub,
+  .ed-hero__slide.is-dark .ed-link {
+    color: var(--ink);
+  }
+
+  .ed-hero__headline {
+    font-size: clamp(2.3rem, 10.5vw, 3rem);
+  }
+
+  .ed-hero__eyebrow {
+    margin-bottom: 1.1rem;
+  }
+
+  .ed-hero__sub {
+    margin-top: 1.1rem;
+  }
+
+  .ed-hero__actions {
+    margin-top: 1.75rem;
+  }
+
+  .ed-hero__index {
+    bottom: 1.75rem;
+  }
+
+  /* Tabs scroll sideways rather than wrapping into a stack. */
+  .ed-tabs__list {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 1.75rem;
+    overflow-x: auto;
+    padding: 0 var(--page-gutter);
+    margin-left: calc(-1 * var(--page-gutter));
+    margin-right: calc(-1 * var(--page-gutter));
+    scrollbar-width: none;
+  }
+
+  .ed-tabs__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ed-tabs__tab {
+    flex: none;
+    font-size: 1.3rem;
+  }
+
+  /* Tiles become a swipeable row, one and a bit per screen. */
+  .ed-tiles {
+    display: flex;
+    gap: 3px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .ed-tiles::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ed-tile {
+    flex: 0 0 82vw;
+    height: 112vw;
+    max-height: 560px;
+    scroll-snap-align: start;
+  }
+
   .product__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 0.75rem;
     row-gap: 2.25rem;
   }
 
-  .product__list__name,
+  .product__list__name {
+    font-size: 0.84rem;
+  }
+
   .product__list__price {
-    font-size: 0.92rem;
+    font-size: 0.82rem;
   }
 
-  .product__list__actions [data-slot='button'] {
-    height: 2.35rem;
-    font-size: 0.85rem;
-  }
-
-  .daylight-card__flag {
-    padding: 0 0.55rem;
-    font-size: 0.72rem;
-  }
-
-  /* The photograph, then the buy box, then the description. The description sits under the photograph in the LEFT column
-   * (`layouts.json`), which would put it before the title once the two columns stack; the left column dissolves and its
-   * children are ordered. (Sort order cannot do this: it orders blocks inside one column, and the left column always comes
-   * first when the two stack.) Same rule as Cordovan's and Claret's. */
+  /* product page: photo, buy box, description */
   .product__detail__left {
     display: contents;
   }
@@ -996,73 +1597,31 @@ a {
     order: 3;
   }
 
-  /* The footer stacks, and its contact lines start at the left edge. */
-  .daylight-footer-brand__name {
-    font-size: 1.9rem;
+  .daylight-footer-brand {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .daylight-footer-brand__tagline {
+    justify-self: start;
+    text-align: left;
   }
 
   .footer__middle {
-    flex-direction: column;
-    gap: 2rem;
+    grid-template-columns: 1fr;
   }
 
-  .daylight-footer-contact {
-    padding-top: 0;
+  .evershop-footer-menu {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.25rem;
   }
 }
 
-/* --- Editorial Redesign: Product Cards & Account Pages ---------------------- */
-
-.product__list__image {
-  background: var(--sage-tint);
-  overflow: hidden;
-}
-
-.product__list__image img {
-  transition: transform 0.4s ease;
-}
-
-.product__list__item__inner:hover .product__list__image img {
-  transform: scale(1.03);
-}
-
-.product__list__name {
-  font-family: var(--font-sans);
-  font-weight: 400;
-  color: var(--ink);
-}
-
-.product__list__price {
-  color: var(--ink-soft);
-}
-
-/* Customer Account (/account, /account/login, /account/register) */
-.account__login__form,
-.account__register__form,
-.account__details,
-.account__orders {
-  background: var(--paper);
-  border: 1px solid var(--sage-tint);
-  padding: 2rem;
-}
-
-.account__login__form h1,
-.account__register__form h1,
-.account__details h1,
-.account__details h2,
-.account__orders h2 {
-  font-family: var(--font-serif);
-  color: var(--ink);
-}
-
-.account__login__form button[type='submit'],
-.account__register__form button[type='submit'] {
-  background: var(--sage);
-  color: #ffffff;
-  border-radius: 0;
-}
-
-.account__login__form button[type='submit']:hover,
-.account__register__form button[type='submit']:hover {
-  background: var(--sage-deep);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

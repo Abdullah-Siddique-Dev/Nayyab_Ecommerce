@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * Daylight — storefront logo. Replaces core's `all/Logo`.
+ * Storefront logo. Replaces core's `all/Logo`.
  *
  * With a logo uploaded it renders what core renders, so a merchant's own mark
  * is never overridden. Without one it sets the store name as a wordmark: a
@@ -17,7 +17,7 @@ interface LogoProps {
 }
 
 export default function Logo({ setting }: LogoProps): React.ReactElement {
-  const storeName = setting?.storeName || 'Daylight';
+  const storeName = setting?.storeName || 'Store';
   const logo = setting?.logo;
   if (logo) {
     const requestWidth = Math.min(setting?.logoWidth || 320, 768);
@@ -47,7 +47,7 @@ export default function Logo({ setting }: LogoProps): React.ReactElement {
  * the component from the scan with no error. The default placement is also not
  * the last word: `layouts.json` wins over it. */
 export const layout = {
-  areaId: 'headerMiddleCenter',
+  areaId: 'headerMiddleLeft',
   sortOrder: 10
 };
 

@@ -1,23 +1,37 @@
+import { Metafield } from '@components/common/metafield/index.js';
 import React from 'react';
 
 /**
- * Daylight — the footer's wordmark with a hairline running out to the right.
+ * Footer masthead: the store name set large in tracked caps, an optional
+ * italic tagline on the right, and a hairline under both.
  *
- * Additive component in core's `footerTop` Area (re-skin ladder rung 3); core's
- * footer keeps rendering untouched. The name is the store name from Store
- * Settings, so there is nothing for a merchant to type twice.
+ * Name: Settings > Store > Store name. Tagline: the shop metafield
+ * `daylight.footer_tagline` (declared in theme.json, edited in the admin);
+ * empty means no tagline is drawn.
  */
 interface FooterBrandProps {
-  setting?: { storeName?: string | null };
+  setting?: {
+    storeName?: string | null;
+    metafields?: { namespace: string; key: string; type?: string | null; value?: unknown }[];
+  };
 }
 
 export default function FooterBrand({ setting }: FooterBrandProps): React.ReactElement {
-  const storeName = setting?.storeName || 'Daylight';
+  const storeName = setting?.storeName || '';
   return (
     <div className="daylight-footer-brand page-width">
       <a href="/" className="daylight-footer-brand__name">
         {storeName}
       </a>
+      <Metafield
+        owner="shop"
+        namespace="daylight"
+        fieldKey="footer_tagline"
+        entity={setting}
+        render={(value) => (
+          <p className="daylight-footer-brand__tagline">{String(value)}</p>
+        )}
+      />
       <span className="daylight-footer-brand__rule" aria-hidden="true" />
     </div>
   );
@@ -33,6 +47,12 @@ export const query = `
   query Query {
     setting {
       storeName
+      metafields(namespace: "daylight") {
+        namespace
+        key
+        type
+        value
+      }
     }
   }
 `;
