@@ -13,9 +13,8 @@ import { registerWidget } from '@evershop/evershop/lib/widget';
  *   editorial_tiles         bento-grid form + bentoGridWidget resolver
  *
  * Paths point at dist/ at runtime: EverShop always loads dist/bootstrap.js.
- */
-const here = (file) => path.resolve(import.meta.dirname, 'components', file);
-const core = (file) => path.resolve(CONSTANTS.MODULESPATH, file);
+ */ const here = (file)=>path.resolve(import.meta.dirname, 'components', file);
+const core = (file)=>path.resolve(CONSTANTS.MODULESPATH, file);
 export default function bootstrap() {
     registerWidget({
         type: 'editorial_hero',
@@ -36,9 +35,21 @@ export default function bootstrap() {
             type: 'object',
             additionalProperties: true,
             properties: {
-                autoplay: { type: ['boolean', 'null'] },
-                autoplaySpeed: { type: 'integer' },
-                slides: { type: 'array', items: { type: 'object' } }
+                autoplay: {
+                    type: [
+                        'boolean',
+                        'null'
+                    ]
+                },
+                autoplaySpeed: {
+                    type: 'integer'
+                },
+                slides: {
+                    type: 'array',
+                    items: {
+                        type: 'object'
+                    }
+                }
             }
         },
         graphql: {
@@ -72,10 +83,30 @@ export default function bootstrap() {
             type: 'object',
             additionalProperties: true,
             properties: {
-                collections: { type: 'array', items: { type: 'object' } },
-                productCount: { type: 'integer', minimum: 1, maximum: 12 },
-                countPerRow: { type: 'integer', enum: [2, 3, 4, 5, 6] },
-                divider: { type: 'boolean' }
+                collections: {
+                    type: 'array',
+                    items: {
+                        type: 'object'
+                    }
+                },
+                productCount: {
+                    type: 'integer',
+                    minimum: 1,
+                    maximum: 12
+                },
+                countPerRow: {
+                    type: 'integer',
+                    enum: [
+                        2,
+                        3,
+                        4,
+                        5,
+                        6
+                    ]
+                },
+                divider: {
+                    type: 'boolean'
+                }
             }
         },
         graphql: {
@@ -109,9 +140,25 @@ export default function bootstrap() {
             type: 'object',
             additionalProperties: true,
             properties: {
-                tiles: { type: 'array', items: { type: 'object' } },
-                gap: { type: 'string', enum: ['sm', 'md', 'lg'] },
-                minHeight: { type: 'integer', minimum: 240, maximum: 640 }
+                tiles: {
+                    type: 'array',
+                    items: {
+                        type: 'object'
+                    }
+                },
+                gap: {
+                    type: 'string',
+                    enum: [
+                        'sm',
+                        'md',
+                        'lg'
+                    ]
+                },
+                minHeight: {
+                    type: 'integer',
+                    minimum: 240,
+                    maximum: 640
+                }
             }
         },
         graphql: {
