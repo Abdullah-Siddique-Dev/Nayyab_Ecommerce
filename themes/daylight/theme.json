@@ -1,6 +1,6 @@
 {
   "theme_name": "Daylight",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "widgets": [
     {
       "uuid": "68390b60-6845-4b78-9062-f8fc66d19dda",
@@ -149,7 +149,7 @@
       "type": "text_block",
       "name": "Behind the brand",
       "settings": {
-        "text": "[{\"id\":\"r-about\",\"size\":1,\"className\":\"md:grid-cols-1\",\"columns\":[{\"id\":\"c-about\",\"size\":1,\"className\":\"md:col-span-1\",\"data\":{\"time\":1780000000000,\"version\":\"2.31.1\",\"blocks\":[{\"id\":\"429096ef-d034-4dfe-ac4f-8cfa48c77095\",\"type\":\"paragraph\",\"data\":{\"text\":\"Daylight is a small dress label for ordinary days.\"}},{\"id\":\"45b6d878-3d3e-429e-97e5-0ce367a19b1c\",\"type\":\"paragraph\",\"data\":{\"text\":\"We make dresses you can wear to work, to a wedding or to the market: simple shapes in cloth that looks better after the tenth wash than the first. Linen, cotton, silk and wool, and not much else.\"}},{\"id\":\"549f27fc-041a-4d22-a01f-7d0324fda51f\",\"type\":\"paragraph\",\"data\":{\"text\":\"Each season is a handful of shapes in a handful of colours. We photograph them in plain light, on a plain floor, so what you see is what arrives.\"}},{\"id\":\"04866bc0-cd10-4e92-8096-2121fdf86364\",\"type\":\"header\",\"data\":{\"text\":\"How we work\",\"level\":3}},{\"id\":\"f21a6a61-718e-410a-9602-bcbfa4a32c06\",\"type\":\"paragraph\",\"data\":{\"text\":\"Every dress is cut and sewn in small runs. When a cloth sells out, it sells out; we would rather have a gap on the rail than a substitute on it.\"}}]}}]}]",
+        "text": "[{\"id\":\"r-about\",\"size\":1,\"className\":\"md:grid-cols-1\",\"columns\":[{\"id\":\"c-about\",\"size\":1,\"className\":\"md:col-span-1\",\"data\":{\"time\":1780000000000,\"version\":\"2.31.1\",\"blocks\":[{\"id\":\"429096ef-d034-4dfe-ac4f-8cfa48c77095\",\"type\":\"paragraph\",\"data\":{\"text\":\"Imara is a small dress label for ordinary days.\"}},{\"id\":\"45b6d878-3d3e-429e-97e5-0ce367a19b1c\",\"type\":\"paragraph\",\"data\":{\"text\":\"We make dresses you can wear to work, to a wedding or to the market: simple shapes in cloth that looks better after the tenth wash than the first. Linen, cotton, silk and wool, and not much else.\"}},{\"id\":\"549f27fc-041a-4d22-a01f-7d0324fda51f\",\"type\":\"paragraph\",\"data\":{\"text\":\"Each season is a handful of shapes in a handful of colours. We photograph them in plain light, on a plain floor, so what you see is what arrives.\"}},{\"id\":\"04866bc0-cd10-4e92-8096-2121fdf86364\",\"type\":\"header\",\"data\":{\"text\":\"How we work\",\"level\":3}},{\"id\":\"f21a6a61-718e-410a-9602-bcbfa4a32c06\",\"type\":\"paragraph\",\"data\":{\"text\":\"Every dress is cut and sewn in small runs. When a cloth sells out, it sells out; we would rather have a gap on the rail than a substitute on it.\"}}]}}]}]",
         "className": ""
       }
     },
@@ -479,7 +479,7 @@
       "uuid": "a86f3cb2-2b9e-497f-a989-38aac740d9a3",
       "name": "Contact",
       "description": "Questions about sizing, an order or a dress.",
-      "meta_title": "Contact | Daylight",
+      "meta_title": "Contact | Imara",
       "meta_description": "Write to us about sizing, a delivery, or a question about a dress.",
       "status": true,
       "placements": [
@@ -495,7 +495,7 @@
       "uuid": "0ead2db6-957f-4788-87ff-058ea1f84b3c",
       "name": "Behind the brand",
       "description": "A small dress label for ordinary days: linen, cotton, silk and wool, cut simply and photographed in plain light.",
-      "meta_title": "Behind the brand | Daylight",
+      "meta_title": "Behind the brand | Imara",
       "meta_description": "A small dress label for ordinary days: linen, cotton, silk and wool, cut simply and photographed in plain light.",
       "status": true,
       "placements": [
@@ -510,9 +510,9 @@
     {
       "uuid": "63990607-be41-4280-be49-068557021d68",
       "name": "Our materials",
-      "description": "Daylight",
-      "meta_title": "Our materials | Daylight",
-      "meta_description": "Daylight",
+      "description": "Imara",
+      "meta_title": "Our materials | Imara",
+      "meta_description": "Imara",
       "status": true,
       "placements": [
         {
@@ -527,7 +527,7 @@
       "uuid": "1225637f-829f-4cea-826c-a8b67d40e39c",
       "name": "Shipping",
       "description": "Orders leave the studio within two working days, Monday to Friday.",
-      "meta_title": "Shipping | Daylight",
+      "meta_title": "Shipping | Imara",
       "meta_description": "Orders leave the studio within two working days, Monday to Friday.",
       "status": true,
       "placements": [
@@ -543,7 +543,7 @@
       "uuid": "f2a5c6c8-9b63-4176-8b69-c539cb3c691c",
       "name": "Returns",
       "description": "Send anything back unworn within thirty days and we refund it to the original payment method within five working days of it arriving.",
-      "meta_title": "Returns | Daylight",
+      "meta_title": "Returns | Imara",
       "meta_description": "Send anything back unworn within thirty days and we refund it to the original payment method within five working days of it arriving.",
       "status": true,
       "placements": [
@@ -559,7 +559,7 @@
       "uuid": "f2fc6742-5703-4371-8b60-23b737507ba7",
       "name": "Size guide",
       "description": "Our sizes run true. They are cut for a body rather than a mannequin, which mostly shows in the armhole and the waist.",
-      "meta_title": "Size guide | Daylight",
+      "meta_title": "Size guide | Imara",
       "meta_description": "Our sizes run true. They are cut for a body rather than a mannequin, which mostly shows in the armhole and the waist.",
       "status": true,
       "placements": [

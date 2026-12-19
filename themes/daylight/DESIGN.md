@@ -1,7 +1,8 @@
 # Design — editorial atelier
 
-Women's wear storefront. Ivory ground, near-black ink, one oxblood accent, a
-gold hairline for ornament, a dark footer. Photographs lead; type is set in two
+Imara — women's wear storefront. Ivory ground, near-black ink, one oxblood
+accent (primary button, announcement bar), a gold hairline for ornament, a
+light warm footer. Photographs lead; type is set in two
 voices. Square corners, no shadows.
 
 Theme folder is still `themes/daylight` (config key `system.theme`); only the
@@ -21,15 +22,18 @@ Contrast measured with the WCAG formula, against `--paper` unless noted.
 | `--oxblood`      | `#5b1f24` | the primary action only                | white on it 12.6:1 |
 | `--gold`         | `#a8834b` | rules and marks; text only on `--night`| 3.16:1 on paper (decoration), 4.96:1 on night |
 | `--hairline`     | `#ddd3c4` | dividers                               | decoration only |
-| `--night`        | `#1d1a16` | footer ground                          | —     |
-| `--night-text`   | `#ece4d6` | footer text                            | 13.73:1 on night |
+| `--night`        | `#1d1a16` | spare dark ground (not used by default)| —     |
+| `--night-text`   | `#ece4d6` | text on `--night`                      | 13.73:1 on night |
 
 ## Type
 
 - **Cormorant Garamond** (OFL): headlines, section titles, wordmark, tabs.
   Hero headline in caps; elsewhere sentence case, italic for the active tab.
 - **Jost** (OFL): navigation, body, prices, and every small label
-  (`@mixin label`: 11px, 500, +0.22em, caps).
+  (`@mixin label`: 0.8125rem, 500, +0.14em, caps).
+- Root size is `106.25%` (17px at the browser default). It is a percent so
+  the reader's own browser font-size setting still scales the whole store.
+  Smallest text anywhere: 0.78rem (≈13px) labels; body copy 1rem (17px).
 - Loaded by `FontPreload.tsx` (preconnect + Google Fonts stylesheet).
   Metric-adjusted local fallbacks in `fonts.css`.
 
@@ -40,8 +44,13 @@ Contrast measured with the WCAG formula, against `--paper` unless noted.
   menu widget centre (`headerMiddleCenter`), search/account/cart right.
   Long store names truncate with an ellipsis instead of pushing the icons out.
 - Phone: hamburger left, wordmark centre, icons right.
-- Footer: dark band. Store name large, tagline right (shop metafield
-  `daylight.footer_tagline`), link columns, contact column, copyright.
+- Footer: light band on `--paper-2` with a hairline top. Store name centred
+  in large tracked caps, short gold rule, italic tagline (shop metafield
+  `daylight.footer_tagline`); then serif column titles over 1rem links
+  (`--ink-soft`, 4.85:1 on `--paper-2`); copyright centred.
+- Store name: Settings > Store > Store name. If it is unset, core returns
+  "An Amazing EverShop Store"; `Logo.tsx` and `FooterBrand.tsx` show "Imara"
+  instead.
 
 ## Homepage (theme.json, all editable in the page builder)
 

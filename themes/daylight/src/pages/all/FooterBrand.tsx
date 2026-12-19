@@ -2,8 +2,8 @@ import { Metafield } from '@components/common/metafield/index.js';
 import React from 'react';
 
 /**
- * Footer masthead: the store name set large in tracked caps, an optional
- * italic tagline on the right, and a hairline under both.
+ * Footer masthead: the store name set large in tracked caps, centred, a short
+ * gold rule, then an optional italic tagline.
  *
  * Name: Settings > Store > Store name. Tagline: the shop metafield
  * `daylight.footer_tagline` (declared in theme.json, edited in the admin);
@@ -16,8 +16,13 @@ interface FooterBrandProps {
   };
 }
 
+/* Core returns this string when no store name is saved; treat it as unset. */
+const CORE_DEFAULT_NAME = 'An Amazing EverShop Store';
+const BRAND = 'Imara';
+
 export default function FooterBrand({ setting }: FooterBrandProps): React.ReactElement {
-  const storeName = setting?.storeName || '';
+  const saved = setting?.storeName?.trim();
+  const storeName = saved && saved !== CORE_DEFAULT_NAME ? saved : BRAND;
   return (
     <div className="daylight-footer-brand page-width">
       <a href="/" className="daylight-footer-brand__name">

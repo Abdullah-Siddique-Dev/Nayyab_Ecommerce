@@ -16,8 +16,13 @@ interface LogoProps {
   };
 }
 
+/* Core returns this string when no store name is saved; treat it as unset. */
+const CORE_DEFAULT_NAME = 'An Amazing EverShop Store';
+const BRAND = 'Imara';
+
 export default function Logo({ setting }: LogoProps): React.ReactElement {
-  const storeName = setting?.storeName || 'Store';
+  const saved = setting?.storeName?.trim();
+  const storeName = saved && saved !== CORE_DEFAULT_NAME ? saved : BRAND;
   const logo = setting?.logo;
   if (logo) {
     const requestWidth = Math.min(setting?.logoWidth || 320, 768);
