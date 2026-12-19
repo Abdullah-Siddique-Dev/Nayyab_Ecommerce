@@ -1215,6 +1215,14 @@ a {
   color: inherit;
 }
 
+/* Imara is the only brand: never show core's "Powered by EverShop" link or
+ * its separator, even before the imara-brand migration sets a copyright. */
+.footer__bottom .copyright .powered-by,
+.footer__bottom .copyright a[href*='evershop.io'],
+.footer__bottom .copyright span[aria-hidden='true'] {
+  display: none;
+}
+
 /* --- Category, search, listing --------------------------------------------- */
 
 .category__name,

@@ -16,13 +16,14 @@ interface FooterBrandProps {
   };
 }
 
-/* Core returns this string when no store name is saved; treat it as unset. */
-const CORE_DEFAULT_NAME = 'An Amazing EverShop Store';
+/* Imara is the only brand. Core falls back to "EverShop Store" / "An Amazing
+ * EverShop Store" when no name is saved; any name still mentioning EverShop
+ * is treated as unset. */
 const BRAND = 'Imara';
 
 export default function FooterBrand({ setting }: FooterBrandProps): React.ReactElement {
   const saved = setting?.storeName?.trim();
-  const storeName = saved && saved !== CORE_DEFAULT_NAME ? saved : BRAND;
+  const storeName = saved && !/evershop/i.test(saved) ? saved : BRAND;
   return (
     <div className="daylight-footer-brand page-width">
       <a href="/" className="daylight-footer-brand__name">

@@ -14,6 +14,11 @@
         "name": "editorial-widgets",
         "resolve": "extensions/editorial-widgets",
         "enabled": true
+      },
+      {
+        "name": "imara-brand",
+        "resolve": "extensions/imara-brand",
+        "enabled": true
       }
     ],
     "theme": "daylight"

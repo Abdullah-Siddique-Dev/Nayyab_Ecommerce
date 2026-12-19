@@ -1,0 +1,10 @@
+{
+  "name": "imara-brand",
+  "version": "1.0.0",
+  "description": "Imara brand across the system: one-time store-name migration and admin branding overrides.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json --noCheck"
+  }
+}

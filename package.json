@@ -8,7 +8,7 @@
     "start": "evershop start",
     "build": "evershop build",
     "dev": "evershop dev",
-    "build:theme": "npm --prefix themes/daylight run build && npm --prefix extensions/editorial-widgets run build"
+    "build:theme": "npm --prefix themes/daylight run build && npm --prefix extensions/editorial-widgets run build && npm --prefix extensions/imara-brand run build"
   },
   "dependencies": {
     "@evershop/evershop": "2.4.0"
