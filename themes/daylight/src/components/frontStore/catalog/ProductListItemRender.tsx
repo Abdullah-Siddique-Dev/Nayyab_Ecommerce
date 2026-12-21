@@ -38,6 +38,39 @@ function Price({ price }: { price: ProductData['price'] }) {
   );
 }
 
+/**
+ * Hover photo. Lists only carry the main image, so on the first mouse-over the
+ * card asks /api/graphql for the product's other photos and keeps the first
+ * uploaded one (lowest id): for the catalog that is the "-2" model shot.
+ * Cached per product for the page's life; touch screens never fetch (no hover).
+ */
+const altCache = new Map<number, Promise<string | null>>();
+
+function loadAltImage(productId: number): Promise<string | null> {
+  let p = altCache.get(productId);
+  if (!p) {
+    p = fetch('/api/graphql', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        query: 'query HoverImage($id: ID) { product(id: $id) { gallery { id url } } }',
+        variables: { id: productId }
+      })
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        const gallery: { id: string; url: string | null }[] = json?.data?.product?.gallery || [];
+        const first = gallery
+          .filter((g) => g.url)
+          .sort((x, y) => Number(x.id) - Number(y.id))[0];
+        return first?.url || null;
+      })
+      .catch(() => null);
+    altCache.set(productId, p);
+  }
+  return p;
+}
+
 export const ProductListItemRender = ({
   product,
   imageWidth,
@@ -47,6 +80,11 @@ export const ProductListItemRender = ({
   customAddToCartRenderer
 }: Props) => {
   const soldOut = !product.inventory.isInStock;
+  const [altSrc, setAltSrc] = React.useState<string | null>(null);
+  const wantAlt = (e: React.PointerEvent) => {
+    if (e.pointerType === 'touch' || altSrc || !product.image) return;
+    loadAltImage(product.productId).then((url) => url && setAltSrc(url));
+  };
 
   const addToCart = showAddToCart && (
     <div className="product__list__actions">
@@ -98,9 +136,9 @@ export const ProductListItemRender = ({
   }
 
   return (
-    <div className="product__list__item__inner group overflow-hidden">
+    <div className="product__list__item__inner group overflow-hidden" onPointerEnter={wantAlt}>
       <a href={product.url} className="product__list__link block">
-        <div className="product__list__image">
+        <div className={`product__list__image${altSrc ? ' has-alt' : ''}`}>
           {product.image ? (
             <Image
               src={product.image.url}
@@ -111,6 +149,17 @@ export const ProductListItemRender = ({
             />
           ) : (
             <ProductNoThumbnail width={imageWidth} height={imageHeight} />
+          )}
+          {altSrc && (
+            <span className="product__list__alt" aria-hidden="true">
+              <Image
+                src={altSrc}
+                alt=""
+                width={imageWidth || 120}
+                height={imageHeight || 120}
+                sizes="(max-width: 768px) 100vw, 33vw"
+              />
+            </span>
           )}
           {flag}
         </div>
