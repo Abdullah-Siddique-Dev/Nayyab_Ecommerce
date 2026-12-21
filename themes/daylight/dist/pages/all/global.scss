@@ -93,7 +93,7 @@ a {
 @mixin display($size) {
   font-family: var(--font-serif);
   font-size: $size;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.04;
   letter-spacing: -0.005em;
 }
@@ -395,7 +395,7 @@ a {
 
 .ed-hero__stage {
   position: relative;
-  height: clamp(540px, calc(100svh - var(--header-h) - 2.2rem), 860px);
+  height: clamp(520px, calc(100svh - var(--header-h) - 2.6rem), 820px);
 }
 
 .ed-hero__slide {
@@ -468,8 +468,12 @@ a {
   pointer-events: none;
 }
 
+.ed-hero__copy {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
 .ed-hero__copy-inner {
-  max-width: 31rem;
+  max-width: 38rem;
   pointer-events: auto;
 }
 
@@ -505,17 +509,21 @@ a {
 }
 
 .ed-hero__headline {
-  @include display(clamp(2.6rem, 5.6vw, 5.25rem));
+  @include display(clamp(2.4rem, 4.3vw, 4.4rem));
   margin: 0;
   color: var(--ink);
+  font-weight: 400;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
-  line-height: 0.98;
+  line-height: 1.02;
   white-space: pre-line;
+  text-wrap: balance;
 }
 
 .ed-hero__sub {
-  margin: 1.6rem 0 0;
-  max-width: 22rem;
+  margin: 1.5rem 0 0;
+  max-width: 27rem;
+  text-wrap: pretty;
   font-size: 1.02rem;
   line-height: 1.65;
   color: var(--ink);
@@ -534,80 +542,6 @@ a {
 .ed-hero__slide.is-dark .ed-hero__sub,
 .ed-hero__slide.is-dark .ed-link {
   color: var(--paper);
-}
-
-/* Slide index: 01 02 03, each with a rule that fills while it is shown. */
-.ed-hero__index {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 2.25rem;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.ed-hero__dots {
-  display: flex;
-  gap: 1.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  pointer-events: auto;
-}
-
-.ed-hero__dot {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-  padding: 0.25rem 0;
-  border: 0;
-  background: none;
-  color: var(--ink-soft);
-  cursor: pointer;
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  transition: color 0.3s var(--ease);
-}
-
-.ed-hero__dot.is-active,
-.ed-hero__dot:hover {
-  color: var(--ink);
-}
-
-.ed-hero__bar {
-  position: relative;
-  display: block;
-  width: 2.5rem;
-  height: 1px;
-  background: rgba(29, 26, 22, 0.18);
-  overflow: hidden;
-}
-
-.ed-hero__fill {
-  position: absolute;
-  inset: 0;
-  background: var(--ink);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-.ed-hero__dot.is-active .ed-hero__fill {
-  transform: scaleX(1);
-}
-
-.ed-hero__dot.is-active .ed-hero__fill.is-running {
-  animation: ed-hero-fill var(--ed-hero-speed, 7000ms) linear forwards;
-}
-
-.ed-hero.is-paused .ed-hero__fill.is-running {
-  animation-play-state: paused;
-}
-
-@keyframes ed-hero-fill {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
 }
 
 /* --- Product tabs (extension widget) --------------------------------------- */
@@ -921,9 +855,140 @@ a {
   color: var(--paper);
 }
 
+/* Service promises (core trust_strip), straight under the hero: a quiet
+ * ruled band, four columns, serif titles, no icons. */
+.evershop-trust-strip {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  margin-top: 0;
+  padding: clamp(1.75rem, 3vw, 2.5rem) 0 !important;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.evershop-trust-strip__item {
+  gap: 0.35rem !important;
+  padding: 0 1.5rem !important;
+  text-align: center;
+  align-items: center;
+}
+
+.evershop-trust-strip__item--with-divider {
+  border-right: 1px solid var(--hairline) !important;
+}
+
+.evershop-trust-strip__heading {
+  font-family: var(--font-serif);
+  font-size: 1.3rem !important;
+  font-weight: 500 !important;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.evershop-trust-strip__body {
+  font-size: 0.9375rem !important;
+  line-height: 1.5;
+  color: var(--ink-soft) !important;
+}
+
+/* Contact band (core split_feature): photograph and copy on sand, edge to
+ * edge, closing the page before the footer. */
+.evershop-split-feature {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-top: clamp(4.5rem, 9vw, 7.5rem);
+  padding: 0 !important;
+  background: var(--paper-2);
+  gap: 0 !important;
+  align-items: stretch;
+}
+
+.evershop-split-feature__image-panel {
+  min-height: 100%;
+  max-height: 640px;
+  background: var(--stone) !important;
+}
+
+.evershop-split-feature__image {
+  width: 100%;
+  height: 100%;
+  max-height: 640px;
+  object-fit: cover;
+}
+
+.evershop-split-feature__copy-panel {
+  justify-content: center;
+  gap: 1.25rem !important;
+  padding: clamp(3rem, 7vw, 6rem) !important;
+  max-width: 40rem;
+}
+
+.evershop-split-feature__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.evershop-split-feature__eyebrow::before {
+  content: '';
+  width: 2.25rem;
+  height: 1px;
+  background: var(--gold);
+}
+
+.evershop-split-feature__heading {
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem) !important;
+  line-height: 1.05 !important;
+}
+
+.evershop-split-feature__body {
+  max-width: 28rem;
+  font-size: 1.0625rem !important;
+  line-height: 1.7;
+}
+
+.evershop-split-feature__ctas {
+  margin-top: 1rem !important;
+}
+
+.evershop-split-feature__cta {
+  @include label;
+  display: inline-flex !important;
+  align-items: center;
+  height: auto !important;
+  padding: 1rem 2rem !important;
+  border: 1px solid var(--oxblood) !important;
+  border-radius: 0 !important;
+  background: var(--oxblood) !important;
+  color: var(--paper) !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: background 0.3s var(--ease);
+}
+
+.evershop-split-feature__cta:hover {
+  background: var(--oxblood-deep) !important;
+  border-color: var(--oxblood-deep) !important;
+}
+
 /* Featured journal posts. */
 .evershop-featured-blogs {
   padding-top: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+.evershop-featured-blogs__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.evershop-featured-blogs__eyebrow::before,
+.evershop-featured-blogs__eyebrow::after {
+  content: '';
+  width: 2.25rem;
+  height: 1px;
+  background: var(--gold);
 }
 
 .evershop-featured-blogs__heading {
@@ -1146,7 +1211,7 @@ a {
 
 .evershop-footer-menu {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 16rem)) !important;
   gap: 2.5rem;
 }
 
@@ -1160,6 +1225,24 @@ a {
   line-height: 1.2;
   color: var(--ink);
   margin-bottom: 1.1rem;
+}
+
+/* core adds opacity-60/80 utilities here; at those levels --ink-soft on
+ * --paper-2 drops below 4.5:1, so keep both fully opaque */
+.evershop-footer-menu__title,
+.evershop-footer-menu__link {
+  opacity: 1 !important;
+}
+
+/* no contact column (store email/phone/address not set): let the link
+ * columns use the whole row instead of leaving a third empty */
+.footer__middle:not(:has(.daylight-footer-contact)) {
+  grid-template-columns: 1fr;
+}
+
+/* homepage ends on the sand contact band: run straight into the footer */
+body:has(.evershop-split-feature) .footer {
+  margin-top: 0;
 }
 
 .evershop-footer-menu__links {
@@ -1457,6 +1540,15 @@ a {
     left: 0.7rem;
     right: 0.7rem;
   }
+
+  .evershop-trust-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    row-gap: 1.75rem !important;
+  }
+
+  .evershop-trust-strip__item:nth-child(2n) {
+    border-right: 0 !important;
+  }
 }
 
 /* --- Phone ------------------------------------------------------------------- */
@@ -1531,7 +1623,7 @@ a {
     inset: auto;
     display: block;
     padding-top: 2rem;
-    padding-bottom: 4.75rem;
+    padding-bottom: 2.75rem;
     background: var(--paper);
   }
 
@@ -1543,7 +1635,7 @@ a {
   }
 
   .ed-hero__headline {
-    font-size: clamp(2.3rem, 10.5vw, 3rem);
+    font-size: clamp(2.1rem, 9vw, 2.75rem);
   }
 
   .ed-hero__eyebrow {
@@ -1556,10 +1648,6 @@ a {
 
   .ed-hero__actions {
     margin-top: 1.75rem;
-  }
-
-  .ed-hero__index {
-    bottom: 1.75rem;
   }
 
   /* Tabs scroll sideways rather than wrapping into a stack. */
@@ -1644,12 +1732,52 @@ a {
   }
 
   .evershop-footer-menu {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, 1fr) !important;
     gap: 2rem 1.25rem;
   }
 }
 
+/* Phone: new homepage sections. */
+@media (max-width: 767px) {
+  .evershop-trust-strip {
+    padding: 1.5rem 0 !important;
+  }
+
+  .evershop-trust-strip__item {
+    padding: 0 0.75rem !important;
+  }
+
+  .evershop-trust-strip__heading {
+    font-size: 1.1rem !important;
+  }
+
+  .evershop-trust-strip__body {
+    font-size: 0.875rem !important;
+  }
+
+  .evershop-split-feature {
+    grid-template-columns: 1fr !important;
+  }
+
+  .evershop-split-feature__image-panel,
+  .evershop-split-feature__image {
+    max-height: none;
+    aspect-ratio: 4 / 5;
+  }
+
+  .evershop-split-feature__copy-panel {
+    padding: 2.5rem var(--page-gutter) 3rem !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  /* slides still change (the owner wants an automatic hero) but without the
+   * slow zoom */
+  .ed-hero__img,
+  .ed-hero__slide.is-active .ed-hero__img {
+    transform: none;
+  }
+
   *,
   *::before,
   *::after {

@@ -48,9 +48,16 @@ interface Props {
   };
 }
 
-const pad = (n: number) => String(n).padStart(2, '0');
 
-function SlideImage({ slide, eager }: { slide: Slide; eager: boolean }) {
+function SlideImage({
+  slide,
+  eager,
+  priority
+}: {
+  slide: Slide;
+  eager: boolean;
+  priority: boolean;
+}) {
   if (!slide.image) {
     return <div className="ed-hero__img ed-hero__img--empty" />;
   }
@@ -76,7 +83,7 @@ function SlideImage({ slide, eager }: { slide: Slide; eager: boolean }) {
         alt={slide.headline || ''}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
-        fetchPriority={eager ? 'high' : 'auto'}
+        fetchPriority={priority ? 'high' : 'low'}
       />
     </picture>
   );
@@ -89,11 +96,27 @@ export default function EditorialHero({ slideshowWidget }: Props) {
   const [paused, setPaused] = useState(false);
   const [inPb, setInPb] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const touchX = useRef<number | null>(null);
+  /* Hidden slides are lazy at first; once the page has loaded they are
+   * switched to eager so each photo is ready before its slide fades in. */
+  const [warm, setWarm] = useState(false);
 
   useEffect(() => {
     setInPb(isPageBuilderActive());
+    const start = () => setTimeout(() => setWarm(true), 800);
+    if (document.readyState === 'complete') {
+      const t = start();
+      return () => clearTimeout(t);
+    }
+    window.addEventListener('load', start, { once: true });
+    return () => window.removeEventListener('load', start);
   }, []);
 
+  /* Slides advance on their own; there is no visible index. Autoplay stops
+   * only in the page builder, while keyboard focus is inside the hero, and
+   * while the tab is hidden. It does NOT stop on mouse hover: a resting
+   * pointer over a full-width hero would otherwise freeze it. Reduced-motion
+   * users still get the slide change, as a plain fade with no zoom (CSS). */
   const autoplay =
     slideshowWidget?.autoplay !== false && slides.length > 1 && !inPb;
 
@@ -104,10 +127,6 @@ export default function EditorialHero({ slideshowWidget }: Props) {
 
   useEffect(() => {
     if (!autoplay || paused) return undefined;
-    const reduce =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return undefined;
     timer.current = setTimeout(() => go(active + 1), speed);
     return () => {
       if (timer.current) clearTimeout(timer.current);
@@ -135,10 +154,18 @@ export default function EditorialHero({ slideshowWidget }: Props) {
       className={`ed-hero${paused ? ' is-paused' : ''}`}
       aria-roledescription="carousel"
       aria-label="Featured"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
+      onTouchStart={(e) => {
+        touchX.current = e.touches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(e) => {
+        const start = touchX.current;
+        const end = e.changedTouches[0]?.clientX;
+        touchX.current = null;
+        if (start == null || end == null || slides.length < 2) return;
+        if (Math.abs(end - start) > 48) go(active + (end < start ? 1 : -1));
+      }}
       style={{ ['--ed-hero-speed' as string]: `${speed}ms` }}
     >
       <div className="ed-hero__stage">
@@ -161,10 +188,10 @@ export default function EditorialHero({ slideshowWidget }: Props) {
               <div className="ed-hero__media">
                 {imageOnlyLink ? (
                   <a href={slide.buttonLink as string} tabIndex={isActive ? 0 : -1}>
-                    <SlideImage slide={slide} eager={i === 0} />
+                    <SlideImage slide={slide} eager={i === 0 || warm} priority={i === 0} />
                   </a>
                 ) : (
-                  <SlideImage slide={slide} eager={i === 0} />
+                  <SlideImage slide={slide} eager={i === 0 || warm} priority={i === 0} />
                 )}
                 <span className="ed-hero__wash" aria-hidden="true" />
               </div>
@@ -232,31 +259,6 @@ export default function EditorialHero({ slideshowWidget }: Props) {
         })}
       </div>
 
-      {slides.length > 1 && (
-        <div className="ed-hero__index page-width">
-          <ol className="ed-hero__dots">
-            {slides.map((slide, i) => (
-              <li key={slide.id || i}>
-                <button
-                  type="button"
-                  className={`ed-hero__dot${i === active ? ' is-active' : ''}`}
-                  aria-label={`Show slide ${i + 1}`}
-                  aria-current={i === active ? 'true' : undefined}
-                  onClick={() => go(i)}
-                >
-                  <span className="ed-hero__num">{pad(i + 1)}</span>
-                  <span className="ed-hero__bar" aria-hidden="true">
-                    <span
-                      key={i === active ? `run-${active}` : 'idle'}
-                      className={`ed-hero__fill${autoplay ? ' is-running' : ''}`}
-                    />
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </div>
-      )}
     </section>
   );
 }

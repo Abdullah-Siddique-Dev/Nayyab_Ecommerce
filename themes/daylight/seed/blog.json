@@ -44,7 +44,7 @@
         "Making"
       ],
       "short_description": "A third more cloth, twice the skill, and the only way a dress moves properly.",
-      "meta_title": "Why we cut on the bias | Daylight journal",
+      "meta_title": "Why we cut on the bias | Imara journal",
       "meta_description": "A third more cloth, twice the skill, and the only way a dress moves properly.",
       "content": [
         {
@@ -88,7 +88,7 @@
         }
       ],
       "comments": [],
-      "thumbnail": "demo/catalog/why-we-cut-on-the-bias-journal.jpg"
+      "thumbnail": "/assets/imara/journal/why-we-cut-on-the-bias.jpg"
     },
     {
       "name": "Living with linen",
@@ -100,7 +100,7 @@
         "Care"
       ],
       "short_description": "It creases. Here is what that actually means and what to do about it.",
-      "meta_title": "Living with linen | Daylight journal",
+      "meta_title": "Living with linen | Imara journal",
       "meta_description": "It creases. Here is what that actually means and what to do about it.",
       "content": [
         {
@@ -144,7 +144,7 @@
         }
       ],
       "comments": [],
-      "thumbnail": "demo/catalog/living-with-linen-journal.jpg"
+      "thumbnail": "/assets/imara/journal/living-with-linen.jpg"
     },
     {
       "name": "The dress we never stopped making",
@@ -155,7 +155,7 @@
         "Making"
       ],
       "short_description": "Eleven years, four re-cuts, one pattern.",
-      "meta_title": "The dress we never stopped making | Daylight journal",
+      "meta_title": "The dress we never stopped making | Imara journal",
       "meta_description": "Eleven years, four re-cuts, one pattern.",
       "content": [
         {
@@ -199,7 +199,7 @@
         }
       ],
       "comments": [],
-      "thumbnail": "demo/catalog/the-dress-we-never-stopped-making-journal.jpg"
+      "thumbnail": "/assets/imara/journal/the-dress-we-never-stopped-making.jpg"
     }
   ]
 }

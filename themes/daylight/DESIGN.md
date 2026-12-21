@@ -52,31 +52,31 @@ Contrast measured with the WCAG formula, against `--paper` unless noted.
   "An Amazing EverShop Store"; `Logo.tsx` and `FooterBrand.tsx` show "Imara"
   instead.
 
-## Homepage (theme.json, all editable in the page builder)
+## Homepage (theme.json 0.3.0, all editable in the page builder)
 
-| Order | Widget                    | Type                      | Source of the form |
-|-------|---------------------------|---------------------------|--------------------|
-| top   | Announcement bar          | `announcement_bar` (core) | core               |
-| 10    | Editorial hero            | `editorial_hero`          | core slideshow form |
-| 20    | Product tabs              | `editorial_product_tabs`  | core collection-stack form |
-| 30    | Editorial tiles           | `editorial_tiles`         | core bento-grid form |
-| 40    | The atelier               | `brand_story` (core)      | core               |
-| 50    | From the journal          | `featured_blogs` (core)   | core               |
+| Order | Section                | Type                      | Notes |
+|-------|------------------------|---------------------------|-------|
+| top   | Announcement bar       | `announcement_bar` (core) | oxblood band |
+| 10    | Editorial hero         | `editorial_hero`          | autoplays every 7 s, no index; swipe on phones |
+| 15    | Service promises       | `trust_strip` (core)      | delivery, cash on delivery, exchanges, stitching |
+| 20    | Product tabs           | `editorial_product_tabs`  | New in / The edit / Everything |
+| 30    | Editorial tiles        | `editorial_tiles`         | three photo panels |
+| 40    | The atelier            | `brand_story` (core)      | |
+| 50    | Journal                | `featured_blogs` (core)   | newest three posts |
+| 60    | Contact band           | `split_feature` (core)    | links to the Contact landing page |
 
-The three `editorial_*` widgets live in `extensions/editorial-widgets`. Each
-pairs a new storefront component with an existing core admin form and GraphQL
-resolver, so there is no custom backend.
+Hero autoplay stops only in the page builder, while keyboard focus is inside
+it, and while the tab is hidden; not on mouse hover. Reduced-motion users get
+the slide change without the zoom.
 
-Widget notes:
+## Images that ship in git
 
-- **Editorial hero**: per slide eyebrow, headline (line breaks kept), sub
-  text, primary button (oxblood), secondary text link, desktop + mobile image.
-  "Overlay tint: dark" on a slide switches to light type on a dark wash.
-  Autoplay pauses on hover, focus, hidden tab, page builder and reduced motion.
-- **Product tabs**: up to three collections (core limit). Row title = tab
-  label; row "view all" link/label = the button under the grid.
-- **Editorial tiles**: 2–4 tiles; each needs a heading and a link (core drops
-  tiles without them). Text colour "dark" switches to ink on an ivory wash.
+- Product photos: `public/demo/catalog/*.webp` in this theme, stored on
+  products as `/assets/demo/catalog/...` (the `/images` resizer reads the
+  active theme's `public/`). Attached by the `imara-brand` 1.1.0 migration.
+- Journal photos: `/public/imara/journal/*.jpg` at the project root, stored as
+  `/assets/imara/journal/...` (blog cards use the URL directly, and `/assets`
+  static serving reads the root `public/`). `seed/blog.json` points there.
 
 ## Build
 

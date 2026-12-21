@@ -1,6 +1,6 @@
 {
   "theme_name": "Daylight",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "widgets": [
     {
       "uuid": "68390b60-6845-4b78-9062-f8fc66d19dda",
@@ -122,9 +122,9 @@
       "type": "featured_blogs",
       "name": "From the journal",
       "settings": {
-        "eyebrow": "",
-        "heading": "From the journal",
-        "subText": "Notes on cloth, craft and the women who wear it.",
+        "eyebrow": "The journal",
+        "heading": "Notes from the atelier",
+        "subText": "On cloth, craft and the women who wear it.",
         "count": 3,
         "columns": 3
       }
@@ -414,6 +414,72 @@
         "pullQuote": null,
         "imageSize": 50
       }
+    },
+    {
+      "uuid": "e5b1c0d4-3a2f-4e8b-9c17-2d4f6a8b0c51",
+      "type": "trust_strip",
+      "name": "Service promises",
+      "settings": {
+        "items": [
+          {
+            "id": "ts-delivery",
+            "icon": null,
+            "title": "Nationwide delivery",
+            "description": "Delivered to your door, anywhere in Pakistan.",
+            "link": null
+          },
+          {
+            "id": "ts-cod",
+            "icon": null,
+            "title": "Cash on delivery",
+            "description": "Pay when your order arrives.",
+            "link": null
+          },
+          {
+            "id": "ts-exchange",
+            "icon": null,
+            "title": "Easy exchanges",
+            "description": "Swap a size or a style without fuss.",
+            "link": null
+          },
+          {
+            "id": "ts-stitching",
+            "icon": null,
+            "title": "Custom stitching",
+            "description": "Unstitched cloth, tailored to your measurements.",
+            "link": null
+          }
+        ],
+        "columns": 4,
+        "showIcons": false,
+        "iconSize": "md",
+        "alignment": "center",
+        "divider": true
+      }
+    },
+    {
+      "uuid": "f6c2d1e5-4b3a-4f9c-8d28-3e5a7b9c1d61",
+      "type": "split_feature",
+      "name": "Contact band",
+      "settings": {
+        "image": "theme-asset:demo/hero-m-2.jpg",
+        "imageAlt": "Pieces from the current collection",
+        "imagePosition": "right",
+        "width": 1080,
+        "height": 1350,
+        "eyebrow": "Visit & write",
+        "heading": "Need help choosing?",
+        "body": "Tell us the occasion, your size and the colours you love. We will help you find the right piece, or have one stitched to your measurements.",
+        "cta": {
+          "label": "Contact us",
+          "url": "urn:evershop:promotion:landing_page:a86f3cb2-2b9e-497f-a989-38aac740d9a3",
+          "kind": "custom",
+          "newTab": false,
+          "style": "primary"
+        },
+        "verticalAlign": "center",
+        "imageFit": "cover"
+      }
     }
   ],
   "placements": [
@@ -472,6 +538,20 @@
       "route": "homepage",
       "area": "content",
       "sort_order": 40
+    },
+    {
+      "uuid": "e5b1c0d4-3a2f-4e8b-9c17-2d4f6a8b0c52",
+      "widget_instance_uuid": "e5b1c0d4-3a2f-4e8b-9c17-2d4f6a8b0c51",
+      "route": "homepage",
+      "area": "content",
+      "sort_order": 15
+    },
+    {
+      "uuid": "f6c2d1e5-4b3a-4f9c-8d28-3e5a7b9c1d62",
+      "widget_instance_uuid": "f6c2d1e5-4b3a-4f9c-8d28-3e5a7b9c1d61",
+      "route": "homepage",
+      "area": "content",
+      "sort_order": 60
     }
   ],
   "landingPages": [
