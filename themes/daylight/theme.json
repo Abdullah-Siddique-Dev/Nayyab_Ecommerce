@@ -1,6 +1,6 @@
 {
   "theme_name": "Daylight",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "widgets": [
     {
       "uuid": "68390b60-6845-4b78-9062-f8fc66d19dda",
@@ -142,15 +142,6 @@
         "submitLabel": "Send",
         "consentEnabled": false,
         "successMessage": "Thank you. We will be in touch within one working day."
-      }
-    },
-    {
-      "uuid": "8954d6e6-6508-47af-b40a-6ce3cb74a9e5",
-      "type": "text_block",
-      "name": "Behind the brand",
-      "settings": {
-        "text": "[{\"id\":\"r-about\",\"size\":1,\"className\":\"md:grid-cols-1\",\"columns\":[{\"id\":\"c-about\",\"size\":1,\"className\":\"md:col-span-1\",\"data\":{\"time\":1780000000000,\"version\":\"2.31.1\",\"blocks\":[{\"id\":\"429096ef-d034-4dfe-ac4f-8cfa48c77095\",\"type\":\"paragraph\",\"data\":{\"text\":\"Imara is a small dress label for ordinary days.\"}},{\"id\":\"45b6d878-3d3e-429e-97e5-0ce367a19b1c\",\"type\":\"paragraph\",\"data\":{\"text\":\"We make dresses you can wear to work, to a wedding or to the market: simple shapes in cloth that looks better after the tenth wash than the first. Linen, cotton, silk and wool, and not much else.\"}},{\"id\":\"549f27fc-041a-4d22-a01f-7d0324fda51f\",\"type\":\"paragraph\",\"data\":{\"text\":\"Each season is a handful of shapes in a handful of colours. We photograph them in plain light, on a plain floor, so what you see is what arrives.\"}},{\"id\":\"04866bc0-cd10-4e92-8096-2121fdf86364\",\"type\":\"header\",\"data\":{\"text\":\"How we work\",\"level\":3}},{\"id\":\"f21a6a61-718e-410a-9602-bcbfa4a32c06\",\"type\":\"paragraph\",\"data\":{\"text\":\"Every dress is cut and sewn in small runs. When a cloth sells out, it sells out; we would rather have a gap on the rail than a substitute on it.\"}}]}}]}]",
-        "className": ""
       }
     },
     {
@@ -480,6 +471,126 @@
         "verticalAlign": "center",
         "imageFit": "cover"
       }
+    },
+    {
+      "uuid": "a7d3e2f6-5c4b-4a1d-9e39-4f6b8c0d2e71",
+      "type": "editorial_cover",
+      "name": "Our story cover",
+      "settings": {
+        "src": "theme-asset:demo/hero-2.jpg",
+        "width": 2252,
+        "height": 1212,
+        "alt": "Velvet and silk evening pieces on dress forms",
+        "mobileImage": "theme-asset:demo/hero-m-2.jpg",
+        "mobileImageWidth": 1080,
+        "mobileImageHeight": 1350,
+        "eyebrow": "Our story",
+        "heading": "Made slowly.\nWorn for years.",
+        "subText": "Imara makes unstitched, pret and festive wear for women across Pakistan: cloth chosen by hand, cut in small runs and finished with care.",
+        "contentPosition": "bl",
+        "overlayTint": "gradient",
+        "overlayOpacity": 0.55,
+        "alignment": "center",
+        "link": null,
+        "cta": null,
+        "cta2": null
+      }
+    },
+    {
+      "uuid": "b8e4f3a7-6d5c-4b2e-8f4a-5a7c9d1e3f81",
+      "type": "editorial_story",
+      "name": "Our story timeline",
+      "settings": {
+        "gap": "md",
+        "minHeight": 360,
+        "tiles": [
+          {
+            "id": "story-1",
+            "image": "/assets/imara/journal/why-we-cut-on-the-bias.jpg",
+            "imageAlt": "Folded lengths of cloth in soft colours",
+            "imageWidth": 800,
+            "imageHeight": 800,
+            "eyebrow": "The cloth",
+            "heading": "It begins with the cloth",
+            "body": "Lawn for long summers, khaddar for the cold months, chiffon and organza for the evenings. Every piece starts as cloth we chose by hand.\n\nWe look for weight, drape and colour that holds after the first wash, because a suit can only be as good as the cloth it is cut from.",
+            "link": {
+              "label": "Our materials",
+              "url": "urn:evershop:promotion:landing_page:63990607-be41-4280-be49-068557021d68",
+              "newTab": false
+            },
+            "textColor": "light",
+            "backgroundColor": "#1d1a16"
+          },
+          {
+            "id": "story-2",
+            "image": "theme-asset:demo/hero-m-4.jpg",
+            "imageAlt": "Printed summer pieces on dress forms",
+            "imageWidth": 1080,
+            "imageHeight": 1350,
+            "eyebrow": "The design",
+            "heading": "Drawn for the days you dress for",
+            "body": "Prints, borders and embroidery are planned around real occasions: a working day, a dholki, a wedding, a quiet Eid morning.\n\nWe keep each collection to a few colours, chosen to sit well with what is already in your wardrobe.",
+            "link": {
+              "label": "Shop the collection",
+              "url": "/products",
+              "newTab": false
+            },
+            "textColor": "light",
+            "backgroundColor": "#1d1a16"
+          },
+          {
+            "id": "story-3",
+            "image": "/assets/imara/journal/the-dress-we-never-stopped-making.jpg",
+            "imageAlt": "Garments and pattern paper on the cutting table",
+            "imageWidth": 512,
+            "imageHeight": 512,
+            "eyebrow": "The stitch",
+            "heading": "Unstitched, or made to measure",
+            "body": "Take an unstitched suit to your own tailor, or send us your measurements and we will stitch it for you.\n\nPret pieces are cut in small runs and finished by hand, so what reaches you is made to be worn, washed and worn again.",
+            "link": {
+              "label": "Ask about stitching",
+              "url": "urn:evershop:promotion:landing_page:a86f3cb2-2b9e-497f-a989-38aac740d9a3",
+              "newTab": false
+            },
+            "textColor": "light",
+            "backgroundColor": "#1d1a16"
+          },
+          {
+            "id": "story-4",
+            "image": "theme-asset:demo/hero-m-3.jpg",
+            "imageAlt": "Evening pieces on dress forms",
+            "imageWidth": 1080,
+            "imageHeight": 1350,
+            "eyebrow": "The fit",
+            "heading": "Cut for a body, not a mannequin",
+            "body": "Our sizes run true. The difference shows in the armhole and the waist, where a garment either moves with you or pulls.\n\nBetween sizes? Write to us before you order and we will tell you honestly which one to choose.",
+            "link": {
+              "label": "Size guide",
+              "url": "urn:evershop:promotion:landing_page:f2fc6742-5703-4371-8b60-23b737507ba7",
+              "newTab": false
+            },
+            "textColor": "light",
+            "backgroundColor": "#1d1a16"
+          },
+          {
+            "id": "story-5",
+            "image": "/assets/imara/journal/living-with-linen.jpg",
+            "imageAlt": "Pressed shirts hanging on a rail",
+            "imageWidth": 736,
+            "imageHeight": 736,
+            "eyebrow": "To your door",
+            "heading": "Delivered across Pakistan",
+            "body": "Every order is pressed, checked and folded by hand before it leaves us.\n\nWe deliver nationwide, you can pay in cash when it arrives, and a size or style can be exchanged without fuss.",
+            "link": {
+              "label": "Delivery details",
+              "url": "urn:evershop:promotion:landing_page:1225637f-829f-4cea-826c-a8b67d40e39c",
+              "newTab": false
+            },
+            "textColor": "light",
+            "backgroundColor": "#1d1a16"
+          }
+        ]
+      }
     }
   ],
   "placements": [
@@ -573,17 +684,29 @@
     },
     {
       "uuid": "0ead2db6-957f-4788-87ff-058ea1f84b3c",
-      "name": "Behind the brand",
-      "description": "A small dress label for ordinary days: linen, cotton, silk and wool, cut simply and photographed in plain light.",
-      "meta_title": "Behind the brand | Imara",
-      "meta_description": "A small dress label for ordinary days: linen, cotton, silk and wool, cut simply and photographed in plain light.",
+      "name": "Our story",
+      "description": "How Imara makes unstitched, pret and festive wear: cloth chosen by hand, cut in small runs, stitched to measure and delivered across Pakistan.",
+      "meta_title": "Our story | Imara",
+      "meta_description": "How Imara makes unstitched, pret and festive wear: cloth chosen by hand, cut in small runs, stitched to measure and delivered across Pakistan.",
       "status": true,
       "placements": [
         {
-          "uuid": "4c265d64-3d36-4977-bdf2-ff6a25bb05a7",
-          "widget_instance_uuid": "8954d6e6-6508-47af-b40a-6ce3cb74a9e5",
+          "uuid": "c9f5a4b8-7e6d-4c3f-9a5b-6b8d0e2f4a91",
+          "widget_instance_uuid": "a7d3e2f6-5c4b-4a1d-9e39-4f6b8c0d2e71",
           "area": "landing_page_content",
           "sort_order": 10
+        },
+        {
+          "uuid": "d0a6b5c9-8f7e-4d4a-8b6c-7c9e1f3a5b02",
+          "widget_instance_uuid": "b8e4f3a7-6d5c-4b2e-8f4a-5a7c9d1e3f81",
+          "area": "landing_page_content",
+          "sort_order": 20
+        },
+        {
+          "uuid": "e1b7c6d0-9a8f-4e5b-9c7d-8d0f2a4b6c13",
+          "widget_instance_uuid": "f6c2d1e5-4b3a-4f9c-8d28-3e5a7b9c1d61",
+          "area": "landing_page_content",
+          "sort_order": 30
         }
       ]
     },

@@ -69,6 +69,23 @@ Hero autoplay stops only in the page builder, while keyboard focus is inside
 it, and while the tab is hidden; not on mouse hover. Reduced-motion users get
 the slide change without the zoom.
 
+## Our story page (landing page `behind-the-brand`, theme.json 0.4.0)
+
+| Order | Section          | Type                    | Form it uses (core) |
+|-------|------------------|-------------------------|---------------------|
+| 10    | Cover            | `editorial_cover`       | Banner: image, mobile image, eyebrow, heading, text, 2 CTAs, position, overlay |
+| 20    | Story timeline   | `editorial_story`       | Bento grid: per chapter label, heading, text, photo, link (max 5) |
+| 30    | Contact band     | `split_feature` (core)  | same widget as the homepage band |
+
+- Cover: position "bottom-left" puts the heading left and the text right;
+  overlay "gradient" darkens from the bottom, "overlay opacity" sets how much.
+- Timeline: the tile's eyebrow is the stop's label. Chapters now ("The cloth"
+  ... "To your door"); put years there ("2019") when the real dates are known.
+  A blank line in the text splits it: first paragraph under the heading, the
+  rest in the right column. Core requires a link on every chapter.
+- Chapters advance every 10 s; they hold while keyboard focus is inside, in a
+  hidden tab and in the page builder, never on mouse hover.
+
 ## Images that ship in git
 
 - Product photos: `public/demo/catalog/*.webp` in this theme, stored on

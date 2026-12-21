@@ -748,6 +748,623 @@ a {
   border-bottom: 1px solid currentColor;
 }
 
+/* --- Editorial cover (extension widget) ------------------------------------ */
+
+.ed-cover {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: clamp(540px, calc(100svh - var(--header-h) - 2.6rem), 860px);
+  overflow: hidden;
+  background: var(--night);
+  color: var(--paper);
+  isolation: isolate;
+}
+
+.ed-cover__media,
+.ed-cover__media img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ed-cover__img {
+  object-fit: cover;
+  object-position: center 40%;
+  animation: ed-cover-drift 18s var(--ease) both;
+}
+
+.ed-cover__media--empty {
+  background: var(--stone);
+}
+
+@keyframes ed-cover-drift {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+
+/* The veil. --ed-cover-veil (0-1) is the merchant's "overlay opacity". */
+.ed-cover__veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ed-cover--tint-gradient .ed-cover__veil {
+  background:
+    linear-gradient(
+      0deg,
+      rgba(20, 17, 14, calc(0.5 + var(--ed-cover-veil) * 0.45)) 0%,
+      rgba(20, 17, 14, calc(var(--ed-cover-veil) * 0.7)) 45%,
+      rgba(20, 17, 14, calc(var(--ed-cover-veil) * 0.38)) 100%
+    );
+}
+
+.ed-cover--tint-dark .ed-cover__veil {
+  background: rgba(20, 17, 14, var(--ed-cover-veil));
+}
+
+.ed-cover--tint-light {
+  color: var(--ink);
+}
+
+.ed-cover--tint-light .ed-cover__veil {
+  background: rgba(247, 243, 236, var(--ed-cover-veil));
+}
+
+.ed-cover__inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4.5rem) var(--page-gutter);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1.75rem;
+  animation: ed-fade 1.1s var(--ease) 0.15s both;
+}
+
+/* Anchors: first letter t/m/b = vertical, second l/c/r = horizontal. */
+.ed-cover--tl .ed-cover__inner,
+.ed-cover--tc .ed-cover__inner,
+.ed-cover--tr .ed-cover__inner { justify-content: flex-start; }
+.ed-cover--ml .ed-cover__inner,
+.ed-cover--mc .ed-cover__inner,
+.ed-cover--mr .ed-cover__inner { justify-content: center; }
+.ed-cover--tc .ed-cover__inner,
+.ed-cover--mc .ed-cover__inner,
+.ed-cover--bc .ed-cover__inner { align-items: center; text-align: center; }
+.ed-cover--tr .ed-cover__inner,
+.ed-cover--mr .ed-cover__inner,
+.ed-cover--br .ed-cover__inner { align-items: flex-end; text-align: right; }
+
+/* Bottom-left: heading left, text right, both on the bottom edge. */
+.ed-cover--split .ed-cover__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-content: end;
+  align-items: end;
+  column-gap: clamp(2rem, 6vw, 6rem);
+}
+
+.ed-cover__eyebrow {
+  @include label;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 1.25rem;
+  color: inherit;
+  opacity: 0.92;
+}
+
+.ed-cover__eyebrow::before {
+  content: '';
+  width: 2.5rem;
+  height: 1px;
+  background: var(--gold);
+}
+
+.ed-cover--tc .ed-cover__eyebrow,
+.ed-cover--mc .ed-cover__eyebrow,
+.ed-cover--bc .ed-cover__eyebrow { justify-content: center; }
+
+.ed-cover__heading {
+  @include display(clamp(2.6rem, 6.2vw, 6rem));
+  margin: 0;
+  color: inherit;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  white-space: pre-line;
+  text-wrap: balance;
+  max-width: 14ch;
+}
+
+.ed-cover--tc .ed-cover__heading,
+.ed-cover--mc .ed-cover__heading,
+.ed-cover--bc .ed-cover__heading { margin-inline: auto; }
+
+.ed-cover__sub {
+  margin: 0;
+  max-width: 30rem;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.7;
+  color: inherit;
+  opacity: 0.9;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+
+.ed-cover--split .ed-cover__aside {
+  padding-bottom: 0.6rem;
+  border-left: 1px solid rgba(236, 228, 214, 0.35);
+  padding-left: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.ed-cover__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.ed-cover__btn {
+  @include label;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1.6rem;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.ed-cover__btn:hover {
+  background: var(--oxblood);
+  color: var(--paper);
+}
+
+.ed-cover__link {
+  @include label;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.ed-cover--tint-light .ed-cover__btn {
+  background: var(--oxblood);
+  color: var(--paper);
+}
+
+@media (max-width: 767px) {
+  .ed-cover {
+    height: clamp(520px, calc(100svh - var(--header-h) - 2.4rem), 760px);
+  }
+
+  .ed-cover--split .ed-cover__inner {
+    grid-template-columns: 1fr;
+    row-gap: 1.25rem;
+  }
+
+  .ed-cover--split .ed-cover__aside {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .ed-cover__inner {
+    padding-bottom: 2.5rem;
+  }
+
+  .ed-cover__heading {
+    font-size: clamp(2.5rem, 11vw, 3.4rem);
+  }
+}
+
+/* --- Story timeline (extension widget) ------------------------------------- */
+
+.ed-story {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  background: var(--night);
+  color: var(--night-text);
+}
+
+.ed-story__inner {
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: clamp(3.5rem, 7vw, 6.5rem) var(--page-gutter) clamp(3rem, 6vw, 5.5rem);
+}
+
+/* Top line: 01 / 05  LABEL  ───────────  (←) (→) */
+.ed-story__top {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.ed-story__count {
+  @include label;
+  display: flex;
+  align-items: baseline;
+  gap: 0.15rem;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.ed-story__num {
+  color: var(--gold);
+}
+
+.ed-story__of {
+  opacity: 0.6;
+}
+
+.ed-story__count {
+  min-width: 0;
+}
+
+/* on narrow phones the chapter name gives way, never the arrows */
+.ed-story__label {
+  margin-left: 1rem;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ed-story__arrows {
+  flex-shrink: 0;
+}
+
+.ed-story__rule {
+  min-width: 0;
+}
+
+.ed-story__rule {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: rgba(236, 228, 214, 0.22);
+  overflow: hidden;
+}
+
+.ed-story__rule-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform-origin: left center;
+  animation: ed-story-run var(--ed-story-interval) linear both;
+}
+
+.ed-story.is-paused .ed-story__rule-fill {
+  animation: none;
+  transform: scaleX(0);
+}
+
+@keyframes ed-story-run {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.ed-story__arrows {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.ed-story__arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 1px solid rgba(236, 228, 214, 0.35);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.ed-story__arrow:hover {
+  background: var(--night-text);
+  border-color: var(--night-text);
+  color: var(--night);
+}
+
+.ed-story :focus-visible {
+  outline-color: var(--night-text);
+}
+
+/* All chapters share one grid cell, so the block is as tall as the tallest
+ * chapter and nothing below it jumps when the chapter changes. */
+.ed-story__stage {
+  display: grid;
+}
+
+.ed-story__chapter {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 1fr);
+  column-gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: start;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.7s var(--ease), visibility 0s linear 0.7s;
+}
+
+.ed-story__chapter.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.9s var(--ease) 0.1s, visibility 0s;
+}
+
+.ed-story__chapter > * {
+  transform: translateY(14px);
+  transition: transform 0.9s var(--ease);
+}
+
+.ed-story__chapter.is-active > * {
+  transform: none;
+}
+
+.ed-story__chapter.is-active > .ed-story__figure { transition-delay: 0.08s; }
+.ed-story__chapter.is-active > .ed-story__aside { transition-delay: 0.16s; }
+
+.ed-story__heading {
+  @include display(clamp(2.4rem, 4.6vw, 4.5rem));
+  margin: 0 0 1.75rem;
+  color: var(--paper);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.ed-story__intro,
+.ed-story__body {
+  margin: 0;
+  font-size: clamp(1rem, 1.1vw, 1.0625rem);
+  line-height: 1.75;
+  color: var(--night-text);
+  opacity: 0.86;
+  max-width: 30rem;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+
+.ed-story__figure {
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #2a2520;
+}
+
+.ed-story__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  transition: transform 6s var(--ease);
+}
+
+.ed-story__chapter.is-active .ed-story__img {
+  transform: scale(1);
+}
+
+.ed-story__img--empty {
+  background: #2a2520;
+}
+
+.ed-story__aside {
+  align-self: end;
+  padding-bottom: 0.25rem;
+}
+
+.ed-story__link {
+  @include label;
+  display: inline-flex;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+  color: var(--paper);
+  text-decoration: none;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--gold);
+}
+
+.ed-story__link:hover {
+  color: var(--gold);
+}
+
+/* Timeline: stops placed by --ed-stop-x along one rule; gold fills up to the
+ * current chapter. First label left-aligned, last right-aligned. */
+.ed-story__timeline {
+  --ed-story-line: 2.35rem;
+  position: relative;
+  list-style: none;
+  margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+  padding: 0;
+  height: calc(var(--ed-story-line) + 1.25rem);
+}
+
+.ed-story__timeline::before,
+.ed-story__timeline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--ed-story-line);
+  height: 1px;
+}
+
+.ed-story__timeline::before {
+  right: 0;
+  background: rgba(236, 228, 214, 0.22);
+}
+
+.ed-story__timeline::after {
+  width: var(--ed-story-fill);
+  background: var(--gold);
+  transition: width 0.8s var(--ease);
+}
+
+.ed-story__stop {
+  position: absolute;
+  top: 0;
+  left: var(--ed-stop-x);
+  transform: translateX(-50%);
+}
+
+.ed-story__stop:first-child { transform: none; }
+.ed-story__stop:last-child { transform: translateX(-100%); }
+
+.ed-story__stop-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.ed-story__stop:first-child .ed-story__stop-btn { align-items: flex-start; }
+.ed-story__stop:last-child .ed-story__stop-btn { align-items: flex-end; }
+
+.ed-story__stop-label {
+  @include label;
+  height: calc(var(--ed-story-line) - 0.4rem);
+  display: flex;
+  align-items: flex-start;
+  white-space: nowrap;
+  opacity: 0.55;
+  transition: opacity 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.ed-story__stop-btn:hover .ed-story__stop-label,
+.ed-story__stop.is-active .ed-story__stop-label {
+  opacity: 1;
+}
+
+.ed-story__stop.is-active .ed-story__stop-label {
+  color: var(--paper);
+}
+
+.ed-story__dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  margin-top: calc(0.4rem - 4.5px);
+  border-radius: 50%;
+  background: var(--night);
+  box-shadow: inset 0 0 0 1px rgba(236, 228, 214, 0.6);
+  transition: background-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+
+.ed-story__stop.is-past .ed-story__dot {
+  background: var(--gold);
+  box-shadow: none;
+}
+
+.ed-story__stop.is-active .ed-story__dot {
+  background: var(--paper);
+  box-shadow: 0 0 0 5px rgba(168, 131, 75, 0.35);
+}
+
+@media (max-width: 1023px) {
+  .ed-story__chapter {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    grid-template-areas:
+      'lead figure'
+      'aside figure';
+    row-gap: 1.5rem;
+  }
+
+  .ed-story__lead { grid-area: lead; }
+  .ed-story__figure { grid-area: figure; }
+  .ed-story__aside { grid-area: aside; align-self: start; }
+}
+
+@media (max-width: 767px) {
+  .ed-story__top {
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .ed-story__label {
+    margin-left: 0.75rem;
+  }
+
+  .ed-story__arrow {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .ed-story__chapter {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'figure'
+      'lead'
+      'aside';
+    row-gap: 0;
+  }
+
+  .ed-story__figure {
+    margin-bottom: 1.75rem;
+  }
+
+  .ed-story__heading {
+    font-size: clamp(2.1rem, 9.5vw, 2.6rem);
+    margin-bottom: 1.1rem;
+  }
+
+  .ed-story__body {
+    margin-top: 1rem;
+  }
+
+  /* Phones: dots only; the current chapter's name is in the top line. */
+  .ed-story__timeline {
+    --ed-story-line: 1.4rem;
+    height: 2.8rem;
+    margin-top: 2.5rem;
+  }
+
+  .ed-story__stop-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .ed-story__stop-btn {
+    padding: calc(var(--ed-story-line) - 1rem) 0.75rem 0.75rem;
+    margin: 0 -0.75rem;
+  }
+
+  .ed-story__stop:first-child .ed-story__stop-btn { margin-left: -0.75rem; }
+
+  .ed-story__dot {
+    margin-top: calc(1rem - 4.5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-cover__img,
+  .ed-cover__inner,
+  .ed-story__img,
+  .ed-story__chapter > * {
+    animation: none;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* --- Core widgets on the page ---------------------------------------------- */
 
 /* Every core widget heading shares these hooks. */

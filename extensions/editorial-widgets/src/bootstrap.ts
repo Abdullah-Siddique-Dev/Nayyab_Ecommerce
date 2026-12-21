@@ -12,6 +12,8 @@ import { registerWidget } from '@evershop/evershop/lib/widget';
  *   editorial_hero          slideshow form + slideshowWidget resolver
  *   editorial_product_tabs  collection-stack form + collectionStackWidget resolver
  *   editorial_tiles         bento-grid form + bentoGridWidget resolver
+ *   editorial_cover         banner form + bannerWidget resolver
+ *   editorial_story         bento-grid form + bentoGridWidget resolver
  *
  * Paths point at dist/ at runtime: EverShop always loads dist/bootstrap.js.
  */
@@ -127,6 +129,90 @@ export default function bootstrap() {
         }
       `,
       settingsType: 'EditorialTilesSettings'
+    }
+  });
+
+  registerWidget({
+    type: 'editorial_cover',
+    name: 'Editorial cover',
+    description: 'Full-bleed photograph with a large serif heading and text set over it.',
+    category: 'marketing',
+    icon: 'Image',
+    settingComponent: core('cms/components/BannerSetting.js'),
+    component: here('EditorialCover.js'),
+    previewComponent: here('EditorialCoverPreview.js'),
+    enabled: true,
+    defaultSettings: {
+      contentPosition: 'bl',
+      overlayTint: 'gradient',
+      overlayOpacity: 0.5
+    },
+    schema: {
+      type: 'object',
+      additionalProperties: true,
+      properties: {
+        src: { type: ['string', 'null'] },
+        mobileImage: { type: ['string', 'null'] },
+        eyebrow: { type: ['string', 'null'] },
+        heading: { type: ['string', 'null'] },
+        subText: { type: ['string', 'null'] },
+        contentPosition: { type: 'string' },
+        overlayTint: { type: 'string' },
+        overlayOpacity: { type: 'number', minimum: 0, maximum: 1 }
+      }
+    },
+    graphql: {
+      typeDefs: `
+        type EditorialCoverSettings {
+          src: String
+          mobileImage: String
+          eyebrow: String
+          heading: String
+          subText: String
+          contentPosition: String
+          overlayTint: String
+          overlayOpacity: Float
+          cta: JSON
+          cta2: JSON
+        }
+      `,
+      settingsType: 'EditorialCoverSettings'
+    }
+  });
+
+  registerWidget({
+    type: 'editorial_story',
+    name: 'Story timeline',
+    description: 'Up to five chapters (a year or a name each) that advance on their own along a timeline.',
+    category: 'marketing',
+    icon: 'BookOpen',
+    settingComponent: core('cms/components/BentoGridSetting.js'),
+    component: here('EditorialStory.js'),
+    previewComponent: here('EditorialStoryPreview.js'),
+    enabled: true,
+    defaultSettings: {
+      tiles: [],
+      gap: 'md',
+      minHeight: 360
+    },
+    schema: {
+      type: 'object',
+      additionalProperties: true,
+      properties: {
+        tiles: { type: 'array', items: { type: 'object' } },
+        gap: { type: 'string', enum: ['sm', 'md', 'lg'] },
+        minHeight: { type: 'integer', minimum: 240, maximum: 640 }
+      }
+    },
+    graphql: {
+      typeDefs: `
+        type EditorialStorySettings {
+          tiles: JSON
+          gap: String
+          minHeight: Int
+        }
+      `,
+      settingsType: 'EditorialStorySettings'
     }
   });
 }
