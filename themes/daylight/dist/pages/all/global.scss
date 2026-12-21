@@ -1695,28 +1695,24 @@ a {
   height: 100% !important;
   object-fit: cover;
   object-position: center;
-  transition: opacity 0.6s var(--ease);
 }
 
 /* Hover photo (second gallery image, see ProductListItemRender). The catalog
-   photos are transparent cut-outs, so the hover photo gets the card colour and
-   the main photo fades out: only one photo is ever visible. */
+   photos are transparent cut-outs, so the hover photo carries the card colour
+   and fades in over the main photo, which stays put: a true crossfade, never
+   two photos at once. Symmetric easing so in and out feel the same. */
 .product__list__alt {
   position: absolute;
   inset: 0;
   background: var(--paper-2);
   opacity: 0;
-  transition: opacity 0.6s var(--ease);
+  transition: opacity 0.5s ease-in-out;
+  will-change: opacity;
   pointer-events: none;
 }
 
 .product__list__item__inner:hover .product__list__image.has-alt .product__list__alt {
   opacity: 1;
-}
-
-.product__list__item__inner:hover .product__list__image.has-alt > img,
-.product__list__item__inner:hover .product__list__image.has-alt > picture {
-  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

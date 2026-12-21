@@ -39,9 +39,11 @@ function Price({ price }: { price: ProductData['price'] }) {
 }
 
 /**
- * Hover photo. Lists only carry the main image, so on the first mouse-over the
- * card asks /api/graphql for the product's other photos and keeps the first
- * uploaded one (lowest id): for the catalog that is the "-2" model shot.
+ * Hover photo. Lists only carry the main image, so the card asks /api/graphql
+ * for the product's other photos and keeps the first uploaded one (lowest id):
+ * for the catalog that is the model shot. On mouse devices this starts when the
+ * card comes near the viewport, so the photo is downloaded and decoded before
+ * the first hover; the hover state is only enabled once it has loaded.
  * Cached per product for the page's life; touch screens never fetch (no hover).
  */
 const altCache = new Map<number, Promise<string | null>>();
@@ -81,10 +83,32 @@ export const ProductListItemRender = ({
 }: Props) => {
   const soldOut = !product.inventory.isInStock;
   const [altSrc, setAltSrc] = React.useState<string | null>(null);
-  const wantAlt = (e: React.PointerEvent) => {
-    if (e.pointerType === 'touch' || altSrc || !product.image) return;
+  const [altReady, setAltReady] = React.useState(false);
+  const cardRef = React.useRef<HTMLDivElement>(null);
+  const requestAlt = React.useCallback(() => {
+    if (!product.image) return;
     loadAltImage(product.productId).then((url) => url && setAltSrc(url));
+  }, [product.productId, product.image]);
+  const wantAlt = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'touch' && !altSrc) requestAlt();
   };
+  // Mouse devices: fetch ahead, when the card is about to scroll into view.
+  React.useEffect(() => {
+    const el = cardRef.current;
+    if (!el || layout !== 'grid' || typeof IntersectionObserver === 'undefined') return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((en) => en.isIntersecting)) {
+          io.disconnect();
+          requestAlt();
+        }
+      },
+      { rootMargin: '300px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [layout, requestAlt]);
 
   const addToCart = showAddToCart && (
     <div className="product__list__actions">
@@ -136,9 +160,9 @@ export const ProductListItemRender = ({
   }
 
   return (
-    <div className="product__list__item__inner group overflow-hidden" onPointerEnter={wantAlt}>
+    <div ref={cardRef} className="product__list__item__inner group overflow-hidden" onPointerEnter={wantAlt}>
       <a href={product.url} className="product__list__link block">
-        <div className={`product__list__image${altSrc ? ' has-alt' : ''}`}>
+        <div className={`product__list__image${altReady ? ' has-alt' : ''}`}>
           {product.image ? (
             <Image
               src={product.image.url}
@@ -155,6 +179,7 @@ export const ProductListItemRender = ({
               <Image
                 src={altSrc}
                 alt=""
+                onLoad={() => setAltReady(true)}
                 width={imageWidth || 120}
                 height={imageHeight || 120}
                 sizes="(max-width: 768px) 100vw, 33vw"
