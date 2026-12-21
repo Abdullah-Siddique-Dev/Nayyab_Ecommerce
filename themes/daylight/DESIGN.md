@@ -86,6 +86,21 @@ the slide change without the zoom.
 - Chapters advance every 10 s; they hold while keyboard focus is inside, in a
   hidden tab and in the page builder, never on mouse hover.
 
+## Customer account (theme overrides of core pages)
+
+| File (src/pages)                    | Replaces core            | What it shows |
+|-------------------------------------|--------------------------|---------------|
+| account/MyAccount, orderList/OrderList | page shells           | header across, menu left, sections right; one column under 900px |
+| account+orderList/AccountHeader     | "My account" title       | "Welcome back, {first name}", member since, orders / addresses / latest status |
+| account+orderList/AccountNav        | Dashboard / Orders tabs  | Overview, Orders, Addresses, Profile, Sign out; tab row on phones |
+| account/AccountRecentOrders         | order rows               | 3 latest orders as cards (components/imara/OrderCard) |
+| orderList/CustomerOrders            | order rows               | every order as a card |
+| account/AccountInfo, AccountAddressBook | section wrappers     | cards around core's own edit forms (#profile, #addresses) |
+| login/LoginPage, register/RegisterPage | centred card          | photo left (public/demo hero-m-2 / hero-m-4), form right |
+
+Order status colours follow core's badge names: success green, warning amber,
+destructive red, default sand.
+
 ## Images that ship in git
 
 - Product photos: `public/demo/catalog/*.webp` in this theme, stored on
