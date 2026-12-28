@@ -2,7 +2,7 @@ import { useAppState } from '@components/common/context/app.js';
 import { toast } from '@components/common/ui/Sonner.js';
 import { useCustomerDispatch } from '@components/frontStore/customer/CustomerContext.jsx';
 import { _ } from '@evershop/evershop/lib/locale/translate/_';
-import { LayoutDashboard, LogOut, MapPin, Package, UserRound } from 'lucide-react';
+import { Heart, LayoutDashboard, LogOut, MapPin, Package, UserRound } from 'lucide-react';
 import React from 'react';
 
 /**
@@ -13,6 +13,7 @@ export default function AccountNav() {
   const routeId = (useAppState() as any)?.config?.pageMeta?.route?.id;
   const { logout } = useCustomerDispatch() as { logout: () => Promise<void> };
   const onOrders = routeId === 'orderList';
+  const onFavorites = routeId === 'favorites';
   const signOut = async () => {
     try {
       await logout();
@@ -29,8 +30,9 @@ export default function AccountNav() {
   );
   return (
     <nav className="imara-acc-nav" aria-label={_('Account')}>
-      {item('/account', _('Overview'), LayoutDashboard, !onOrders)}
+      {item('/account', _('Overview'), LayoutDashboard, !onOrders && !onFavorites)}
       {item('/account/orders', _('Orders'), Package, onOrders)}
+      {item('/account/favorites', _('Favorites'), Heart, onFavorites)}
       {item('/account#addresses', _('Addresses'), MapPin, false)}
       {item('/account#profile', _('Profile'), UserRound, false)}
       <button type="button" className="imara-acc-nav__item imara-acc-nav__out" onClick={signOut}>

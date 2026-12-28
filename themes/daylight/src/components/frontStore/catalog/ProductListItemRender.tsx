@@ -4,6 +4,7 @@ import { ProductData } from '@components/frontStore/catalog/ProductContext.js';
 import { ProductListAddToCart } from '@components/frontStore/catalog/ProductListAddToCart.js';
 import { _ } from '@evershop/evershop/lib/locale/translate/_';
 import React, { ReactNode } from 'react';
+import { FavoriteButton } from '../../imara/FavoriteButton.js';
 
 /**
  * Daylight — product card (component override, re-skin ladder rung 4).
@@ -193,6 +194,7 @@ export const ProductListItemRender = ({
           <Price price={product.price} />
         </div>
       </a>
+      <FavoriteButton productId={product.productId} productName={product.name} />
       {addToCart}
     </div>
   );

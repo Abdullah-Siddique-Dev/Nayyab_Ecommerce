@@ -3,6 +3,7 @@ import { ProductNoThumbnail } from '@components/common/ProductNoThumbnail.js';
 import { ProductListAddToCart } from '@components/frontStore/catalog/ProductListAddToCart.js';
 import { _ } from '@evershop/evershop/lib/locale/translate/_';
 import React from 'react';
+import { FavoriteButton } from '../../imara/FavoriteButton.js';
 function Price({ price }) {
     return (React.createElement("div", { className: "product__list__price" },
         React.createElement("span", { className: "regular-price" }, price.regular.text)));
@@ -95,5 +96,6 @@ export const ProductListItemRender = ({ product, imageWidth, imageHeight, layout
             React.createElement("div", { className: "product__list__info" },
                 React.createElement("h3", { className: "product__list__name" }, product.name),
                 React.createElement(Price, { price: product.price }))),
+        React.createElement(FavoriteButton, { productId: product.productId, productName: product.name }),
         addToCart));
 };

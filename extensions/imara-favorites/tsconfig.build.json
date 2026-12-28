@@ -1,0 +1,8 @@
+{
+  "$comment": "Build config: drop the editor-only @components path mapping (same reason as themes/daylight/tsconfig.build.json) and skip type-checking.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {}
+  },
+  "include": ["src"]
+}

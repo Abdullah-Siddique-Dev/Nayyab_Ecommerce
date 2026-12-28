@@ -1,0 +1,6 @@
+extend type Customer {
+  """Ids of the products this customer has saved, newest first."""
+  favoriteProductIds: [Int!]!
+  """The saved products that are still enabled, newest first."""
+  favorites: [Product!]!
+}

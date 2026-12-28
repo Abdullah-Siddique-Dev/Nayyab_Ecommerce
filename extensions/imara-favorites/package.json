@@ -1,0 +1,10 @@
+{
+  "name": "imara-favorites",
+  "version": "1.0.0",
+  "description": "Customer favorites (wishlist): saved products for signed-in customers.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json --noCheck && node ./scripts/copy-graphql.mjs"
+  }
+}

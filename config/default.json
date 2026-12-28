@@ -19,6 +19,11 @@
         "name": "imara-brand",
         "resolve": "extensions/imara-brand",
         "enabled": true
+      },
+      {
+        "name": "imara-favorites",
+        "resolve": "extensions/imara-favorites",
+        "enabled": true
       }
     ],
     "theme": "daylight"

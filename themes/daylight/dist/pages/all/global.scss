@@ -3272,3 +3272,167 @@ html[dir='rtl'] .daylight-logo,
 html[dir='rtl'] .daylight-footer-brand__name {
   direction: ltr;
 }
+
+/* --- Favorites ------------------------------------------------------------- */
+
+/* Card heart: round paper button on the photo's top corner. Sits outside the
+ * card link (a button inside <a> is invalid), positioned over the image. */
+.product__list__item__inner {
+  position: relative;
+}
+
+.imara-fav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease), border-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.imara-fav-btn svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  stroke-width: 1.5;
+  transition: fill 0.2s var(--ease), transform 0.25s var(--ease);
+}
+
+.imara-fav-btn.is-saved svg {
+  fill: var(--oxblood);
+  color: var(--oxblood);
+}
+
+.imara-fav-btn:disabled {
+  cursor: progress;
+}
+
+.imara-fav-btn--icon {
+  position: absolute;
+  top: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 2;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  box-shadow: 0 2px 10px rgba(29, 26, 22, 0.08);
+}
+
+.imara-fav-btn--icon:hover,
+.imara-fav-btn--icon:focus-visible {
+  color: var(--oxblood);
+  transform: scale(1.06);
+}
+
+.imara-fav-btn.is-saved:not(:disabled) svg {
+  animation: imara-fav-pop 0.3s var(--ease);
+}
+
+/* Product page: wide outlined button under Add to cart. */
+.imara-fav-pdp {
+  margin-top: 0.75rem;
+}
+
+.imara-fav-btn--full {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  background: transparent;
+  border: 1px solid var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.imara-fav-btn--full:hover,
+.imara-fav-btn--full:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.imara-fav-btn--full:hover.is-saved svg,
+.imara-fav-btn--full:focus-visible.is-saved svg {
+  fill: var(--paper);
+  color: var(--paper);
+}
+
+/* Header heart with a count badge. */
+.imara-fav-link {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--ink);
+  transition: color 0.2s var(--ease);
+}
+
+.imara-fav-link:hover,
+.imara-fav-link:focus-visible {
+  color: var(--oxblood);
+}
+
+.imara-fav-link svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.imara-fav-link__count {
+  position: absolute;
+  top: 0.2rem;
+  inset-inline-end: 0.1rem;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: var(--oxblood);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 500;
+  line-height: 1.1rem;
+  text-align: center;
+}
+
+/* Favorites page grid. */
+.imara-fav__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@keyframes imara-fav-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+@media (max-width: 599px) {
+  .imara-fav__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .imara-fav-btn--icon {
+    top: 0.5rem;
+    inset-inline-end: 0.5rem;
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .imara-fav-btn,
+  .imara-fav-btn svg {
+    transition: none;
+    animation: none !important;
+  }
+}
