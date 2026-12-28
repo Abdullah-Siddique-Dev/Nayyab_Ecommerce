@@ -1,7 +1,10 @@
+import { useAppState } from '@components/common/context/app.js';
 import React from 'react';
 
 /**
  * Webfonts: Cormorant Garamond (display) and Jost (text), from Google Fonts.
+ * Urdu and Arabic pages add Noto Naskh Arabic (one face that renders both
+ * scripts cleanly at UI sizes) and turn the document right-to-left.
  *
  * Preconnect first so the TLS handshake to both hosts starts before the
  * stylesheet is parsed. `display=swap` shows the metric-matched fallback
@@ -10,12 +13,26 @@ import React from 'react';
 const FONTS_URL =
   'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap';
 
+const ARABIC_SCRIPT_URL =
+  'https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600&display=swap';
+
+const RTL_LOCALES = ['ur', 'ar'];
+
+/* Sets dir="rtl" on <html> before the body paints. Core writes only lang. */
+const DIR_SCRIPT = `(function(){var h=document.documentElement;if(${JSON.stringify(
+  RTL_LOCALES
+)}.indexOf(h.lang)>-1){h.dir='rtl';}})();`;
+
 export default function FontPreload(): React.ReactElement {
+  const locale = ((useAppState() as any)?.locale || '') as string;
+  const rtl = RTL_LOCALES.includes(locale);
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: DIR_SCRIPT }} />
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       <link rel="stylesheet" href={FONTS_URL} />
+      {rtl ? <link rel="stylesheet" href={ARABIC_SCRIPT_URL} /> : null}
     </>
   );
 }
