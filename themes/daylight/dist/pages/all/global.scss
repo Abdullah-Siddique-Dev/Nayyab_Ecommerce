@@ -3868,19 +3868,36 @@ html:lang(ar) .imara-lightbox__nav svg {
 
   .ed-hero__wash,
   .ed-hero__slide.is-dark .ed-hero__wash {
-    background: linear-gradient(
-      0deg,
-      rgba(29, 26, 22, 0.82) 0%,
-      rgba(29, 26, 22, 0.55) 34%,
-      rgba(29, 26, 22, 0.12) 62%,
-      rgba(29, 26, 22, 0) 78%
-    );
+    /* Dark on the text side, so light type reads on a near-white photo;
+     * the other side stays clear for the garments. */
+    background:
+      linear-gradient(
+        90deg,
+        rgba(29, 26, 22, 0.76) 0%,
+        rgba(29, 26, 22, 0.7) 26%,
+        rgba(29, 26, 22, 0.52) max(42%, 36rem),
+        rgba(29, 26, 22, 0) max(68%, 54rem)
+      ),
+      linear-gradient(0deg, rgba(29, 26, 22, 0.55) 0%, rgba(29, 26, 22, 0) 55%);
   }
 
-  .ed-hero__eyebrow,
-  .ed-hero__headline,
-  .ed-hero__sub {
-    color: var(--paper);
+  html:lang(ur) .ed-hero .ed-hero__slide .ed-hero__wash,
+  html:lang(ar) .ed-hero .ed-hero__slide .ed-hero__wash {
+    background:
+      linear-gradient(
+        270deg,
+        rgba(29, 26, 22, 0.76) 0%,
+        rgba(29, 26, 22, 0.7) 26%,
+        rgba(29, 26, 22, 0.52) max(42%, 36rem),
+        rgba(29, 26, 22, 0) max(68%, 54rem)
+      ),
+      linear-gradient(0deg, rgba(29, 26, 22, 0.55) 0%, rgba(29, 26, 22, 0) 55%);
+  }
+
+  .ed-hero .ed-hero__eyebrow,
+  .ed-hero .ed-hero__headline,
+  .ed-hero .ed-hero__sub {
+    color: #e6e6e6;
   }
 
   .ed-hero__eyebrow {
