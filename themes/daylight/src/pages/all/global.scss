@@ -47,6 +47,14 @@ body {
   overflow-x: clip;
 }
 
+/* Trims the scrollbar-width overhang of the 100vw sections. The body rule above
+ * is handed to the viewport by the browser, so it does not clip by itself.
+ * Full-bleed sections set both side margins: the browser then uses the side
+ * that fits the page direction, whatever direction the section itself has. */
+.wrapper {
+  overflow-x: clip;
+}
+
 .page-width {
   max-width: var(--page-max-width);
   padding-left: var(--page-gutter);
@@ -388,7 +396,8 @@ a {
   position: relative;
   /* full bleed out of whatever column the content area sets */
   width: 100vw;
-  margin-inline-start: calc(50% - 50vw);
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
   background: var(--paper-2);
   overflow: hidden;
 }
@@ -623,7 +632,8 @@ a {
 .ed-tiles {
   display: grid;
   width: 100vw;
-  margin-inline-start: calc(50% - 50vw);
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
   margin-top: clamp(4.5rem, 9vw, 7.5rem);
   gap: 3px;
 }
@@ -753,7 +763,8 @@ a {
 .ed-cover {
   position: relative;
   width: 100vw;
-  margin-inline-start: calc(50% - 50vw);
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
   height: clamp(540px, calc(100svh - var(--header-h) - 2.6rem), 860px);
   overflow: hidden;
   background: var(--night);
@@ -969,7 +980,8 @@ a {
 
 .ed-story {
   width: 100vw;
-  margin-inline-start: calc(50% - 50vw);
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
   background: var(--night);
   color: var(--night-text);
 }
@@ -1511,7 +1523,8 @@ a {
  * edge, closing the page before the footer. */
 .evershop-split-feature {
   width: 100vw;
-  margin-inline-start: calc(50% - 50vw);
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
   margin-top: clamp(4.5rem, 9vw, 7.5rem);
   padding: 0 !important;
   background: var(--paper-2);
@@ -2607,7 +2620,8 @@ body:has(.evershop-split-feature) .footer {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
   width: 100vw;
-  margin-inline-start: calc(50% - 50vw);
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
   min-height: calc(100svh - var(--header-h) - 2.6rem);
   background: var(--paper);
 }
@@ -4136,7 +4150,8 @@ html[dir='rtl'] .ed-rail__arrow svg {
 /* Membership band */
 .imara-member {
   width: 100vw;
-  margin-inline-start: calc(50% - 50vw);
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
   margin-top: clamp(4.5rem, 9vw, 7.5rem);
   background: var(--oxblood);
   color: var(--paper);
