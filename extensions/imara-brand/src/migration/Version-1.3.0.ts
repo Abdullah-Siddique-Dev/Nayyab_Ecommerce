@@ -8,7 +8,12 @@
  * Writes the same setting the admin's Store settings > Additional languages
  * writes. If that setting already exists (chosen in the admin), it is left
  * alone. Runs once per database.
+ *
+ * Core warms its in-memory setting cache at boot, before migrations run, so
+ * the cache is refreshed here; otherwise /ur and /ar 404 until the next restart.
  */
+import { refreshSetting } from '@evershop/evershop/setting/services';
+
 interface Queryable {
   query: (sql: string, params?: unknown[]) => Promise<{ rows: any[]; rowCount: number | null }>;
 }
@@ -24,4 +29,9 @@ export default async function migrate(db: Queryable): Promise<void> {
      ON CONFLICT (name) DO NOTHING`,
     [JSON.stringify(['ur', 'ar'])]
   );
+  try {
+    await refreshSetting();
+  } catch {
+    /* cache will load lazily on first use */
+  }
 }
