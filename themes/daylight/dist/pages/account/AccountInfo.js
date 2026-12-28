@@ -1,12 +1,9 @@
-import AccountInfo from '@components/frontStore/customer/AccountInfo.js';
-import { _ } from '@evershop/evershop/lib/locale/translate/_';
-import React from 'react';
-/** Imara overview: profile card around core's account information form. */
+/**
+ * Name and email moved to Account settings. This file stays, empty, because
+ * without it core's own version of the block would come back on this page.
+ */
 export default function AccountInfoBlock() {
-    return (React.createElement("section", { className: "imara-card", id: "profile" },
-        React.createElement("div", { className: "imara-card__head" },
-            React.createElement("h2", { className: "imara-card__title" }, _('Profile'))),
-        React.createElement(AccountInfo, null)));
+    return null;
 }
 export const layout = {
     areaId: 'accountPageContent',

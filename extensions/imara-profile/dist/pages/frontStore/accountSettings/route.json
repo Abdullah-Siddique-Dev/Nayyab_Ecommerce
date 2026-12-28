@@ -1,0 +1,5 @@
+{
+  "methods": ["GET"],
+  "path": "/account/settings",
+  "name": "Account settings"
+}

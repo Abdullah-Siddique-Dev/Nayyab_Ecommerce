@@ -24,6 +24,11 @@
         "name": "imara-favorites",
         "resolve": "extensions/imara-favorites",
         "enabled": true
+      },
+      {
+        "name": "imara-profile",
+        "resolve": "extensions/imara-profile",
+        "enabled": true
       }
     ],
     "theme": "daylight"

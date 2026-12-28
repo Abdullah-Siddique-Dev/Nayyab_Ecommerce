@@ -1,0 +1,20 @@
+"""One thing a customer can say they like: an occasion, a fabric or a length."""
+type Interest {
+  code: String!
+  name: String!
+  """occasion, fabric or length"""
+  group: String!
+  """Photo of a matching product, if there is one."""
+  image: String
+}
+
+extend type Query {
+  """Every interest a customer can choose."""
+  interests: [Interest!]!
+}
+
+extend type Customer {
+  interests: [Interest!]!
+  """Products not saved yet, best match with the customer's interests first, then newest."""
+  recommendedProducts(limit: Int): [Product!]!
+}

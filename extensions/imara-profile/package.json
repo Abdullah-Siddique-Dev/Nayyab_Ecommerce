@@ -1,0 +1,10 @@
+{
+  "name": "imara-profile",
+  "version": "1.0.0",
+  "description": "Customer profile: interests, recommendations, account settings and the admin interests report.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json --noCheck && node ./scripts/copy-graphql.mjs"
+  }
+}

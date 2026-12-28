@@ -1,0 +1,5 @@
+{
+  "methods": ["PUT"],
+  "path": "/customers/me/interests",
+  "access": "public"
+}

@@ -1,14 +1,6 @@
-import Area from '@components/common/Area.js';
-import { MyAddresses } from '@components/frontStore/customer/MyAddresses.js';
-import { _ } from '@evershop/evershop/lib/locale/translate/_';
-import React from 'react';
-/** Imara overview: address card around core's address book. */
+/** Addresses moved to Account settings; kept empty for the reason given in AccountInfo.tsx. */
 export default function AccountAddressBook() {
-    return (React.createElement("section", { className: "imara-card", id: "addresses" },
-        React.createElement("div", { className: "imara-card__head" },
-            React.createElement("h2", { className: "imara-card__title" }, _('Addresses'))),
-        React.createElement(MyAddresses, null),
-        React.createElement(Area, { id: "accountPageAddressBook", noOuter: true })));
+    return null;
 }
 export const layout = {
     areaId: 'accountPageContent',

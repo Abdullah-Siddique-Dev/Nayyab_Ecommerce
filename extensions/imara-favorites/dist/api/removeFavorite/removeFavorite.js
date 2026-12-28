@@ -4,7 +4,8 @@ import { error } from '@evershop/evershop/lib/log';
  * DELETE /api/customers/me/favorites/:product_id
  * Removes a saved product for the signed-in customer only.
  */
-export default async (request, response) => {
+/* Three arguments on purpose: with two, EverShop moves on by itself and sends a second response. */
+export default async (request, response, _next) => {
     var _a;
     const customer = request.getCurrentCustomer();
     if (!customer) {

@@ -3,20 +3,28 @@ import { _ } from '@evershop/evershop/lib/locale/translate/_';
 import React from 'react';
 
 /**
- * Imara account header (overrides core): greeting with the customer's first
- * name, member-since date, and three figures: orders, saved addresses and the
+ * Imara account header (overrides core): initials, greeting with the customer's
+ * first name, member-since date, and three figures: orders, saved addresses and the
  * latest order's delivery status.
  */
 export default function AccountHeader() {
   const { customer } = useCustomer() as { customer?: any };
-  const first = (customer?.fullName || '').trim().split(/\s+/)[0];
+  const names = (customer?.fullName || '').trim().split(/\s+/).filter(Boolean);
+  const first = names[0];
+  /* First letters of the first and last name. */
+  const initials = [names[0], names.length > 1 ? names[names.length - 1] : '']
+    .map((n) => Array.from(n || '')[0] || '')
+    .join('')
+    .toUpperCase();
   const orders = customer?.orders || [];
   const addresses = customer?.addresses || [];
   const latest = orders[0];
   const latestStatus = latest?.shipmentStatus?.name || latest?.status?.name;
   return (
     <header className="imara-acc-head">
-      <div className="imara-acc-head__intro">
+      <div className="imara-acc-head__who">
+        {initials && <span className="imara-acc-head__avatar" aria-hidden="true">{initials}</span>}
+        <div className="imara-acc-head__intro">
         <p className="imara-acc-head__eyebrow">{_('My account')}</p>
         <h1 className="imara-acc-head__title">
           {first ? _('Welcome back, ${name}', { name: first }) : _('Welcome back')}
@@ -27,6 +35,7 @@ export default function AccountHeader() {
             {customer?.email && <> · {customer.email}</>}
           </p>
         )}
+        </div>
       </div>
       <dl className="imara-acc-head__stats">
         <div>

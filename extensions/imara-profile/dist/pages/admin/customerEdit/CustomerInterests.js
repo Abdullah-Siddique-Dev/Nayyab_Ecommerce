@@ -1,0 +1,29 @@
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@components/common/ui/Card.js';
+import { _ } from '@evershop/evershop/lib/locale/translate/_';
+import React from 'react';
+/** Customer page: what this customer said they like, and how many pieces they saved. */
+export default function CustomerInterests({ customer }) {
+    var _a;
+    const interests = (customer === null || customer === void 0 ? void 0 : customer.interests) || [];
+    const saved = ((_a = customer === null || customer === void 0 ? void 0 : customer.favoriteProductIds) === null || _a === void 0 ? void 0 : _a.length) || 0;
+    return (React.createElement(Card, null,
+        React.createElement(CardHeader, null,
+            React.createElement(CardTitle, null, _('Interests')),
+            React.createElement(CardDescription, null, saved === 1 ? _('1 saved favorite') : _('${count} saved favorites', { count: String(saved) }))),
+        React.createElement(CardContent, null, interests.length === 0 ? (React.createElement("div", null, _('This customer has not chosen any interests.'))) : (React.createElement("div", { style: { display: 'flex', flexWrap: 'wrap', gap: 8 } }, interests.map((i) => (React.createElement("span", { key: i.code, style: { padding: '4px 12px', borderRadius: 999, background: 'rgba(125, 42, 49, 0.1)' } }, _(i.name)))))))));
+}
+export const layout = {
+    areaId: 'rightSide',
+    sortOrder: 20
+};
+export const query = `
+  query Query {
+    customer(id: getContextValue("customerUuid", null)) {
+      interests {
+        code
+        name
+      }
+      favoriteProductIds
+    }
+  }
+`;

@@ -1,0 +1,34 @@
+type InterestReportRow {
+  name: String!
+  group: String!
+  customers: Int!
+}
+
+type InterestReportFavorite {
+  name: String!
+  sku: String!
+  saves: Int!
+  editUrl: String!
+}
+
+type InterestReportMonth {
+  """First day of the month, YYYY-MM-DD"""
+  month: String!
+  customers: Int!
+}
+
+"""Totals behind the admin Interests page. Admin schema only."""
+type InterestReport {
+  customers: Int!
+  customersWithInterests: Int!
+  choices: Int!
+  favorites: Int!
+  interests: [InterestReportRow!]!
+  topFavorites: [InterestReportFavorite!]!
+  """Accounts created in each of the last six months, oldest first."""
+  signups: [InterestReportMonth!]!
+}
+
+extend type Query {
+  interestReport: InterestReport!
+}

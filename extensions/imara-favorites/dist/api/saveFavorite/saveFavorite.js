@@ -5,7 +5,8 @@ import { error } from '@evershop/evershop/lib/log';
  * Saves a product for the signed-in customer. The customer always comes from
  * the session/JWT, never from the body. Saving twice is a no-op.
  */
-export default async (request, response) => {
+/* Three arguments on purpose: with two, EverShop moves on by itself and sends a second response. */
+export default async (request, response, _next) => {
     var _a;
     const customer = request.getCurrentCustomer();
     if (!customer) {
