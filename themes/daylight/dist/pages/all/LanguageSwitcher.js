@@ -4,51 +4,17 @@ import { _ } from '@evershop/evershop/lib/locale/translate/_';
 import { Globe, X } from 'lucide-react';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-const LANG_LABEL = { en: 'English', ur: 'اردو', ar: 'العربية' };
-const COUNTRY = {
-    PK: { en: 'Pakistan', ur: 'پاکستان', ar: 'باكستان' },
-    AE: { en: 'United Arab Emirates', ur: 'متحدہ عرب امارات', ar: 'الإمارات العربية المتحدة' },
-    SA: { en: 'Saudi Arabia', ur: 'سعودی عرب', ar: 'المملكة العربية السعودية' },
-    QA: { en: 'Qatar', ur: 'قطر', ar: 'قطر' },
-    KW: { en: 'Kuwait', ur: 'کویت', ar: 'الكويت' },
-    OM: { en: 'Oman', ur: 'عمان', ar: 'عُمان' },
-    GB: { en: 'United Kingdom', ur: 'برطانیہ', ar: 'المملكة المتحدة' },
-    US: { en: 'United States', ur: 'امریکہ', ar: 'الولايات المتحدة' },
-    CA: { en: 'Canada', ur: 'کینیڈا', ar: 'كندا' }
-};
-const REGIONS = [
-    { title: 'Asia', entries: [['PK', 'en'], ['PK', 'ur']] },
-    {
-        title: 'Middle East',
-        entries: [
-            ['AE', 'en'], ['AE', 'ar'],
-            ['SA', 'en'], ['SA', 'ar'],
-            ['QA', 'en'], ['QA', 'ar'],
-            ['KW', 'en'], ['KW', 'ar'],
-            ['OM', 'en'], ['OM', 'ar']
-        ]
-    },
-    { title: 'Europe', entries: [['GB', 'en']] },
-    { title: 'North America', entries: [['US', 'en'], ['CA', 'en']] }
-];
-const STORAGE_KEY = 'imara.location';
-function readSaved() {
-    try {
-        const raw = window.localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : null;
-    }
-    catch (_a) {
-        return null;
-    }
-}
-function writeSaved(value) {
-    try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
-    }
-    catch (_a) {
-        /* private mode: the sheet will simply show again next visit */
-    }
-}
+/**
+ * Location picker. Replaces core's language <select> (same key
+ * `all/LanguageSwitcher`, header right cluster).
+ *
+ * First visit: a full-screen sheet asks for the visitor's country. Each card is
+ * one country + one language; choosing it moves to the same page under that
+ * locale (/ur/..., /ar/..., English unprefixed) via core's switchLocalePath.
+ * The choice is kept in localStorage, so the sheet shows once; the globe
+ * button in the header reopens it. Country does not change currency.
+ */
+import { COUNTRY, LANG_LABEL, OPEN_LOCATION_EVENT, readSaved, REGIONS, writeSaved } from '../../components/imara/location.js';
 export default function LanguageSwitcher() {
     const state = useAppState();
     const availableLocales = (state === null || state === void 0 ? void 0 : state.availableLocales) || [];
@@ -69,6 +35,9 @@ export default function LanguageSwitcher() {
         else {
             setOpen(true);
         }
+        const reopen = () => setOpen(true);
+        window.addEventListener(OPEN_LOCATION_EVENT, reopen);
+        return () => window.removeEventListener(OPEN_LOCATION_EVENT, reopen);
     }, []);
     const close = useCallback(() => {
         var _a;

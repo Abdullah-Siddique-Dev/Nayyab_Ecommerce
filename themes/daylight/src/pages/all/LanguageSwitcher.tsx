@@ -16,61 +16,15 @@ import { createPortal } from 'react-dom';
  * button in the header reopens it. Country does not change currency.
  */
 
-type Loc = 'en' | 'ur' | 'ar';
-
-const LANG_LABEL: Record<Loc, string> = { en: 'English', ur: 'اردو', ar: 'العربية' };
-
-const COUNTRY: Record<string, Record<Loc, string>> = {
-  PK: { en: 'Pakistan', ur: 'پاکستان', ar: 'باكستان' },
-  AE: { en: 'United Arab Emirates', ur: 'متحدہ عرب امارات', ar: 'الإمارات العربية المتحدة' },
-  SA: { en: 'Saudi Arabia', ur: 'سعودی عرب', ar: 'المملكة العربية السعودية' },
-  QA: { en: 'Qatar', ur: 'قطر', ar: 'قطر' },
-  KW: { en: 'Kuwait', ur: 'کویت', ar: 'الكويت' },
-  OM: { en: 'Oman', ur: 'عمان', ar: 'عُمان' },
-  GB: { en: 'United Kingdom', ur: 'برطانیہ', ar: 'المملكة المتحدة' },
-  US: { en: 'United States', ur: 'امریکہ', ar: 'الولايات المتحدة' },
-  CA: { en: 'Canada', ur: 'کینیڈا', ar: 'كندا' }
-};
-
-const REGIONS: { title: string; entries: [string, Loc][] }[] = [
-  { title: 'Asia', entries: [['PK', 'en'], ['PK', 'ur']] },
-  {
-    title: 'Middle East',
-    entries: [
-      ['AE', 'en'], ['AE', 'ar'],
-      ['SA', 'en'], ['SA', 'ar'],
-      ['QA', 'en'], ['QA', 'ar'],
-      ['KW', 'en'], ['KW', 'ar'],
-      ['OM', 'en'], ['OM', 'ar']
-    ]
-  },
-  { title: 'Europe', entries: [['GB', 'en']] },
-  { title: 'North America', entries: [['US', 'en'], ['CA', 'en']] }
-];
-
-const STORAGE_KEY = 'imara.location';
-
-interface Saved {
-  country: string | null;
-  locale: string;
-}
-
-function readSaved(): Saved | null {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as Saved) : null;
-  } catch {
-    return null;
-  }
-}
-
-function writeSaved(value: Saved): void {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
-  } catch {
-    /* private mode: the sheet will simply show again next visit */
-  }
-}
+import {
+  COUNTRY,
+  LANG_LABEL,
+  type Loc,
+  OPEN_LOCATION_EVENT,
+  readSaved,
+  REGIONS,
+  writeSaved
+} from '../../components/imara/location.js';
 
 export default function LanguageSwitcher(): React.ReactElement | null {
   const state = useAppState() as any;
@@ -93,6 +47,9 @@ export default function LanguageSwitcher(): React.ReactElement | null {
     } else {
       setOpen(true);
     }
+    const reopen = () => setOpen(true);
+    window.addEventListener(OPEN_LOCATION_EVENT, reopen);
+    return () => window.removeEventListener(OPEN_LOCATION_EVENT, reopen);
   }, []);
 
   const close = useCallback(() => {
