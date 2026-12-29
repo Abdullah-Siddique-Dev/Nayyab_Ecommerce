@@ -2178,87 +2178,49 @@ body:has(.evershop-split-feature) .footer {
 .imara-account__body {
   grid-area: body;
   display: grid;
+  /* a wide tab row must scroll inside its card, not widen the card */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   align-content: start;
   min-width: 0;
 }
 
-/* Welcome header: dark ink band, greeting left, three figures right */
+/* Header: initials, full name, member since; plain, on the page's own colour */
 .imara-acc-head {
   grid-area: head;
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 2rem 3rem;
-  padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.5rem, 4vw, 3rem);
-  background: var(--night);
-  color: var(--night-text);
-}
-
-.imara-acc-head__eyebrow {
-  @include label;
-  display: flex;
   align-items: center;
-  gap: 0.8rem;
-  margin: 0 0 0.9rem;
-  color: var(--gold);
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  min-width: 0;
 }
 
-.imara-acc-head__eyebrow::before {
-  content: '';
-  width: 2rem;
-  height: 1px;
-  background: var(--gold);
+.imara-acc-head__avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: clamp(4.25rem, 8vw, 7rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e6dccc;
+  color: var(--oxblood);
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  line-height: 1;
+}
+
+.imara-acc-head__intro {
+  min-width: 0;
 }
 
 .imara-acc-head__title {
-  @include display(clamp(2rem, 3.4vw, 2.75rem));
+  @include display(clamp(1.75rem, 3.4vw, 2.75rem));
   margin: 0;
-  color: #fff;
-}
-
-.imara-acc-head__since {
-  margin: 0.75rem 0 0;
-  color: rgba(236, 228, 214, 0.68);
-  font-size: 0.9375rem;
   overflow-wrap: anywhere;
 }
 
-.imara-acc-head__stats {
-  display: flex;
-  margin: 0;
-}
-
-.imara-acc-head__stats > div {
-  padding: 0 clamp(1rem, 2.5vw, 2rem);
-  border-left: 1px solid rgba(236, 228, 214, 0.18);
-}
-
-.imara-acc-head__stats > div:first-child {
-  border-left: 0;
-  padding-left: 0;
-}
-
-.imara-acc-head__stats dt {
-  @include label;
-  font-size: 0.75rem;
-  color: rgba(236, 228, 214, 0.6);
-  margin-bottom: 0.45rem;
-}
-
-.imara-acc-head__stats dd {
-  font-variant-numeric: lining-nums tabular-nums;
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 2.1rem;
-  line-height: 1;
-  color: #fff;
-}
-
-.imara-acc-head__stats dd.imara-acc-head__status {
-  font-size: 1.35rem;
-  line-height: 1.55;
+.imara-acc-head__since {
+  margin: 0.35rem 0 0;
+  color: var(--ink-soft);
 }
 
 /* Side menu */
@@ -2530,14 +2492,6 @@ body:has(.evershop-split-feature) .footer {
     padding-top: 1.25rem;
   }
 
-  .imara-acc-head__stats {
-    width: 100%;
-  }
-
-  .imara-acc-head__stats > div {
-    flex: 1;
-  }
-
   /* menu becomes a scrolling tab row */
   .imara-acc-nav {
     position: sticky;
@@ -2579,14 +2533,6 @@ body:has(.evershop-split-feature) .footer {
 }
 
 @media (max-width: 599px) {
-  .imara-acc-head__stats dd {
-    font-size: 1.7rem;
-  }
-
-  .imara-acc-head__stats dd.imara-acc-head__status {
-    font-size: 1.05rem;
-  }
-
   .imara-order {
     grid-template-columns: auto minmax(0, 1fr);
     gap: 0.9rem;
@@ -3282,11 +3228,12 @@ html:lang(ar) .imara-loc__card.is-current {
 }
 
 /* The wordmark and prices stay left-to-right inside RTL text. */
-html[dir='rtl'] .daylight-logo,
-html[dir='rtl'] .daylight-footer-brand__name {
+html:is(:lang(ur), :lang(ar)) .daylight-logo,
+html:is(:lang(ur), :lang(ar)) .daylight-footer-brand__name {
   direction: ltr;
   /* the Arabic font's Latin letters are wider and cut the logo off on phones */
   font-family: 'Cormorant Garamond', Georgia, serif;
+  text-overflow: clip;
 }
 
 /* --- Favorites ------------------------------------------------------------- */
@@ -3743,7 +3690,7 @@ html[dir='rtl'] .daylight-footer-brand__name {
 }
 
 /* RTL: arrows point the reading direction. */
-html[dir='rtl'] .imara-lightbox__nav svg,
+html:is(:lang(ur), :lang(ar)) .imara-lightbox__nav svg,
 html:lang(ur) .imara-lightbox__nav svg,
 html:lang(ar) .imara-lightbox__nav svg {
   transform: scaleX(-1);
@@ -4060,7 +4007,7 @@ html:lang(ar) .imara-lightbox__nav svg {
   stroke-linejoin: round;
 }
 
-html[dir='rtl'] .ed-rail__arrow svg {
+html:is(:lang(ur), :lang(ar)) .ed-rail__arrow svg {
   transform: scaleX(-1);
 }
 
@@ -4460,32 +4407,6 @@ html[dir='rtl'] .ed-rail__arrow svg {
   box-shadow: inset 0 -2px 0 var(--oxblood);
 }
 
-/* Profile header: initials beside the greeting */
-.imara-acc-head__who {
-  display: flex;
-  align-items: center;
-  gap: clamp(1rem, 2.5vw, 1.75rem);
-  min-width: 0;
-}
-
-.imara-acc-head__intro {
-  min-width: 0;
-}
-
-.imara-acc-head__avatar {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: clamp(3.75rem, 7vw, 5.5rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--paper-2);
-  color: var(--oxblood);
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
-  line-height: 1;
-}
-
 button.imara-card__link {
   border-width: 0 0 1px;
   background: none;
@@ -4789,11 +4710,6 @@ button.imara-card__link {
 }
 
 @media (max-width: 599px) {
-  .imara-acc-head__who {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
   .imara-interests {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

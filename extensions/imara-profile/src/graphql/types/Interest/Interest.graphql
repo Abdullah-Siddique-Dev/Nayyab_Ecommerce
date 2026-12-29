@@ -14,6 +14,8 @@ extend type Query {
 }
 
 extend type Customer {
+  """Month and year the account was created, in the page's language: December 2026"""
+  memberSince: String
   interests: [Interest!]!
   """Products not saved yet, best match with the customer's interests first, then newest."""
   recommendedProducts(limit: Int): [Product!]!

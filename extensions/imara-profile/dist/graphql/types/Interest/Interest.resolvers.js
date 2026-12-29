@@ -1,5 +1,7 @@
 import { getProductsBaseQuery } from '@evershop/evershop/catalog/services';
+import { getActiveLocale } from '@evershop/evershop/lib/locale/localeContext';
 import { camelCase } from '@evershop/evershop/lib/util/camelCase';
+import { getStoreTimezone } from '@evershop/evershop/setting/services';
 /* Does product p (name d, category cd) belong to interest i? */
 const MATCHES = `(
   (i."category_url_key" IS NOT NULL AND i."category_url_key" = cd."url_key")
@@ -26,6 +28,17 @@ export default {
     /* Parent is the camel-cased customer row: the signed-in customer on the
      * storefront, the customer being edited in the admin. */
     Customer: {
+        memberSince: (customer) => {
+            const joined = new Date(customer === null || customer === void 0 ? void 0 : customer.createdAt);
+            if (!(customer === null || customer === void 0 ? void 0 : customer.createdAt) || Number.isNaN(joined.getTime()))
+                return null;
+            /* nu-latn: Western digits in every language, as in the rest of the shop. */
+            return new Intl.DateTimeFormat(`${getActiveLocale() || 'en'}-u-nu-latn`, {
+                month: 'long',
+                year: 'numeric',
+                timeZone: getStoreTimezone()
+            }).format(joined);
+        },
         interests: async (customer, _args, { pool }) => {
             if (!(customer === null || customer === void 0 ? void 0 : customer.customerId))
                 return [];
